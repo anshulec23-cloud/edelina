@@ -3,6 +3,7 @@
 Written and committed on 2026-12-31, before any search for a niche (PLAN.md section 12). The author had not seen any content of the sealed map.
 The owner chose the seven measures and the 0-5 scale. The bands, the handling of gaps and the tests below are Claude's
 judgement. They do not change once wave 1 starts; a mistake is fixed only by a dated note in the change log, with results under both versions.
+Two points were made clearer after the first commit but before any niche was scored: the OpenAlex years, and what counts as "an item" in a list.
 
 **What a high score means:** strong evidence of fast change and tight supply. It does not mean a niche is good, profitable, easy to enter or
 right for anyone. Falling costs can shrink profits, and a bottleneck can block newcomers. Nothing here is advice, mentions the subject, or sets
@@ -25,7 +26,9 @@ complete year (2024 or later if it exists, never before 2023).
 - M1: private and public money put in (venture, company, project or government), current prices. M2: workers or job adverts. M3: papers or
   research spending. M4: patent families or applications.
 - **Small base:** the score is at most 3 if the starting year is below 50 million US dollars, 1,000 workers or adverts, 100 papers or 50 patents.
-- Databases add recent years late. End in the latest year whose whole-database total is not below the year before.
+- Paper counts from OpenAlex always compare 2021 with 2024. Its whole-database total for articles rises about 3% a year over those years, but jumps by
+  15% in 2025 and 13% in 2026, which would lift every niche. Other databases: end in the latest year whose total is neither below the year before nor
+  jumps like that.
 - One unusual year or one giant deal: give the range with and without it.
 
 **M5 falling costs:** average yearly change in the inflation-adjusted unit cost of the main product or key input, over 3 to 10 years.
@@ -77,7 +80,8 @@ complete year (2024 or later if it exists, never before 2023).
   narrower than an industry.
 - **Little discussed:** not an item in any of three lists (World Economic Forum Top 10 Emerging Technologies 2025, McKinsey Technology Trends Outlook 2025,
   MIT Technology Review 10 Breakthrough Technologies 2025), **and** at most 3 articles from general news outlets dated 2025-2026 in the results of one
-  standard search for "<niche name> news".
+  standard search for "<niche name> news". A niche is "an item" in a list if the list names the niche itself, or names the technique or product that is the
+  main part of its definition. A broad heading that merely contains the niche does not count.
 - **Mainly about AI:** the product is an AI system, or AI is the main source of demand.
 - At least a third of the scored niches must be both little discussed and not mainly about AI. If not, more are added from the reserve list, in list order.
 

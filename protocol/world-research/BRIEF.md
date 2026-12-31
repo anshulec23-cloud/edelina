@@ -17,6 +17,17 @@ trend or conclusion, and do not print file contents in chat text. Write only you
 - `read_as` is honest: `full`, `calculated` or `extract`.
 - Prefer official statistics, then academic work, then trade bodies, companies and news. Cover low- and middle-income countries too.
 
+**Scanning a batch (wave 1).** Aim for about 6 to 8 look-ups per niche and stop there: unknown is a proper answer. Look for all seven measures with the same effort in
+every niche, whether you expect high or low scores. Find the figure first, then read the score off the band. Search in neutral words ("lead time", "investment 2021
+2024"), not "boom" or "shortage" alone.
+- M3, the same way for every niche:
+  `https://api.openalex.org/works?filter=type:article,title_and_abstract.search:%22phrase one%22%20OR%20%22phrase two%22&group_by=publication_year`. Use quoted, specific
+  phrases, compare 2021 with 2024, write the phrases and both counts in `evidence`, and mark `calculated`. Look at a few returned titles first
+  (`&per-page=5` without `group_by`) to see that the phrases catch the niche.
+- M4: WIPO publications and patent-office or academic counts. M2: official labour statistics (ILO `rplumber.ilo.org`, Eurostat data service, BLS industry series, never OEWS).
+  These usually describe a wider field, so mark `proxy`.
+- Trend lists for the "little discussed" check: `world/sealed/niches/trend-lists.md`.
+
 **Files**, all in `world/sealed/niches/`
 - `list.csv`: niche_id (N001...), role (main or reserve), field, name, definition, excludes, mainly_ai (yes/no), order. Fixed before scoring.
 - `scores/batch-NN.csv` (wave 1), `scores/second-NN.csv` (second scorer), `scores/deep-NNN.csv` (waves 2 and 3, one per niche): one row for each of M1 to M7:
