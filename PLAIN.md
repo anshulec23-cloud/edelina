@@ -23,7 +23,8 @@ exists. That fixing is called the **freeze**. Without it, it is easy to move the
 Before each test, the AI writes down the score it expects, such as 0.65 for 65%. Afterwards the guess is compared
 with the real mark. The gap is the **error**. This is done 40 times.
 
-You take one 20-question test a week in each of 8 skills, for 6 weeks. The first test in each skill only sets a starting
+You take one 20-question test a week in each of 8 skills, for 6 weeks. The skills are probability/statistics, logic, charts/data,
+Python, argument analysis, economics/finance, physics/engineering and biology/health. The first test in each skill only sets a starting
 point, so the other 5 weeks give 8 x 5 = 40 predictions. A missed test can be made up until 28 February 2027. Fewer than 40 by then
 means no result, which is not a pass. The study tests in question 2 do not count here.
 
@@ -121,7 +122,8 @@ changes nothing in the three questions above.
 | Memory after 7 days | A third short test one week later |
 | Persistence | How long you stay with a hard problem (10 minutes at most), and how many sessions you skip |
 
-A **probe** is one of these small learning trials. There are five, on five unfamiliar topics. They cannot be any of your 8 tested skills, and
+A **probe** is one of these small learning trials. There are five, on five unfamiliar topics: music theory,
+contract law, art history, linguistics and textiles. They cannot be any of your 8 tested skills, and
 you cannot use them again in question 2.
 
 At the end of week 6 (14 February 2027) an AI chat writes a report. Every claim shows its evidence, how sure it is and what would prove
@@ -180,7 +182,7 @@ and that is acceptable: you then use the fixed method.
   "10 years" sounds.
 - **Passing all three questions would not prove the whole idea.** It would not show that AI can pick and deliver a good career.
 - **Four pass-rule flaws were found and fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
-- **Some details are undecided**, such as the names of the 8 skills and the 5 probe topics. See `protocol/AMBIGUITIES.md`.
+- **Some details are undecided.** See `protocol/AMBIGUITIES.md`.
 
 ## What is in the folders
 

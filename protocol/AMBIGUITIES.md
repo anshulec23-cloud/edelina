@@ -18,6 +18,10 @@ Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner ap
 - A free-choice hour could touch a later H2 topic. *Current choice:* choose H2 topics that are new to the subject.
 - The plan does not say who may comment on the report before the owner checks it. *Current choice:* nobody else.
 
+- The 5 probe topics are named in the ledger. The owner gave the topics; Claude filled in their order (as listed) and the
+  morning, afternoon, evening rotation. Contract law may lean on argument analysis, a tested skill, and linguistics on logic.
+  Both were kept: overlap is the owner's judgement, and it can be avoided by what the separate chat puts in the tests.
+
 ## Update for version 1.0
 
 Where this section and an older item below disagree, this section wins.
@@ -30,7 +34,7 @@ repeated topics in 39.
 - The maximum loss is 4,000 rupees. It is read as Indian rupees and one total shared by all directions;
   the owner was told this before approving the freeze.
   The scorer does not apply it; the owner tracks what is left.
-- The 8 skills are not named. Name them before the first test, and do not swap them later. `h1` does not check the names, the number
+- *Settled:* the 8 skills are named in the ledger. Do not swap them later. `h1` does not check the names, the number
   of skills or the weekly rhythm.
 - Nobody is named to write the H1 tests. The coach may not see them, so a separate chat is needed, as in H2.
 - "Similar difficulty" and "share no content" (item 8) are the owner's judgement. The scorer catches only repeated topic names.

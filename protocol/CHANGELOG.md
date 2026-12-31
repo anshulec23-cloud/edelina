@@ -3,6 +3,12 @@
 **Version 1.1 is frozen** and replaces version 1.0. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`);
 never edit them.
 
+## 2026-12-31, skills and probe topics named
+
+Chosen by the owner, who confirmed version 1.1; recorded by Claude. No plan text or rule changed, and no data existed.
+
+- `human-model/ledger.md`: the 8 tested skills and the 5 probe topics. The order and time of day of the probes are Claude's default.
+
 ## 2026-12-31, version 1.1: user profile
 
 Requested by the owner, who then approved the freeze; made by Claude (model version in the commit message). No data had been collected, so the rule against changes after the

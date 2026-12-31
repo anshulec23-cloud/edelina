@@ -9,6 +9,21 @@ stands. `code/scoring.py` reads the Predictions table, so keep its columns.
 | recorded_at | test_id | skill | predicted | model_version |
 |---|---|---|---|---|
 
+## Tested skills
+
+Named by the owner before the first test. They do not change later. Write each name in `raw/tests.csv` exactly as it is here.
+
+| listed_at | skill |
+|---|---|
+| 2026-12-31 | probability/statistics |
+| 2026-12-31 | logic |
+| 2026-12-31 | charts/data |
+| 2026-12-31 | Python |
+| 2026-12-31 | argument analysis |
+| 2026-12-31 | economics/finance |
+| 2026-12-31 | physics/engineering |
+| 2026-12-31 | biology/health |
+
 ## H2 study plans
 
 The coach writes its plan for the AI-method topic here before study starts.
@@ -22,6 +37,11 @@ The owner lists all five before the first probe (PLAN.md section 11). None may b
 
 | listed_at | probe_id | topic | time of day |
 |---|---|---|---|
+| 2026-12-31 | p1 | music theory | morning |
+| 2026-12-31 | p2 | contract law | afternoon |
+| 2026-12-31 | p3 | art history | evening |
+| 2026-12-31 | p4 | linguistics | morning |
+| 2026-12-31 | p5 | textiles | afternoon |
 
 ## Results
 
