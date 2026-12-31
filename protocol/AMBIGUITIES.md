@@ -1,10 +1,22 @@
 # Ambiguities and assumptions
 
-For PLAN.md version 1.0 (frozen), written 2026-12-31 by Claude Opus 5.6. Nothing here changes
+For PLAN.md version 1.1, written 2026-12-31 by Claude Opus 5.6. Nothing here changes
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
 Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner approved fixes for all three.
+
+## Update for version 1.1: the user profile
+
+- **Market research shrinks from 4 weeks to 2** (weeks 7-8), because it now waits for the report and week 9 does not move.
+- **The profile is noisy.** Assuming scores near 65% and independent questions, question luck alone puts the average gain or
+  retention over 5 probes about 20 points off either way (95% range). It also mixes up topics, times of day and weeks.
+- Focus, enjoyment and persistence are self-reported, by someone who knows they are being measured. Focus on skill tests also depends on the skill.
+- H1 is protected as far as possible: its tests do not move, and its AI does not see the profile. But rating focus after a test, and
+  extra testing, could still change how the subject behaves. Nothing measures that.
+- "Overlap the 8 tested skills" is the owner's judgement. `user_profile.py` catches only repeated names. It does not change any H2 score.
+- A free-choice hour could touch a later H2 topic. *Current choice:* choose H2 topics that are new to the subject.
+- The plan does not say who may comment on the report before the owner checks it. *Current choice:* nobody else.
 
 ## Update for version 1.0
 

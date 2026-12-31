@@ -1,6 +1,21 @@
 # Change log
 
-**Version 1.0 is frozen.** The frozen copy is `PLAN-v1.0.md` in this folder; never edit it.
+**Version 1.1 is frozen** and replaces version 1.0. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`);
+never edit them.
+
+## 2026-12-31, version 1.1: user profile
+
+Requested by the owner, who then approved the freeze; made by Claude (model version in the commit message). No data had been collected, so the rule against changes after the
+first real result is not broken. **Sections 2, 3, 4, 6, 7 and 8 are word for word the same as in version 1.0**, and `scoring.py` and
+`backtest.py` are unchanged. A test compares the two copies.
+
+- New section 11: interest, focus, peak hours, learning speed, 7-day retention and persistence in weeks 1-6. Exploratory, no pass rule,
+  at most 110 minutes a week.
+- Section 5: weeks 1-4 and 5-8 become 1-6 and 7-8. Market research, the backtest and direction choice wait for the profile report, so
+  they have 2 weeks instead of 4. H1 and H2 dates are the same.
+- Section 9 lists the new files. Section 10: the Researcher starts in week 7.
+- New templates: `profile_sessions.csv`, `profile_free_hours.csv`, `profile_probes.csv`, `profile-report.md`.
+- New `code/user_profile.py`, with tests, summarises the logs. The ledger has a table for probe topics.
 
 ## 2026-12-31, version 1.0 frozen
 
