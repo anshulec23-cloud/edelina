@@ -112,9 +112,23 @@ hides change even when it looks precise.
 | Random order | Fair comparison inside one person | Random order is what lets a one-person trial separate cause from drift. Ignoring carry-over from one session to the next raises false alarms. In 54 health trials, fewer than 20% planned their sample size | D8 (2018), D9 (2019), D10 (2022) | Strong | Learning cannot be undone, so different topics are needed | None likely |
 | Looking at many patterns | Finding what stands out | Freedom in what to look at sharply raises false findings. A result picked because it stands out is no longer a fair test | D11 (2011), D12 (2016) | Strong warning | The report has six areas and many ways to slice them | A list of comparisons written before the data |
 
+### 2.7 Methods to avoid
+
+| Method | Claim | Evidence | Sources and dates | Strength | Verdict |
+|---|---|---|---|---|---|
+| Learning styles ("visual learner") | Teaching that matches your style works better | A pooled effect exists on paper (g 0.31, 95% range 0.05 to 0.57, 21 studies), but only 26% of outcomes showed the pattern the claim needs, and study quality was low. A 2025 critique gives d 0.04 for studies that really test the claim | A1 (2024), A2 (2025) | Against | Do not use. Fair note: the evidence is "too weak and rare to act on", not "exactly zero" |
+| Personality types (Myers-Briggs) | You are one of 16 types | The scales are fairly repeatable, but one of the four reached only 0.61 in a review with just seven usable studies. Repeatable scores do not show that people fall into types | A3 (2017) | Against for decisions | Do not use |
+| Enneagram | You are one of nine types | 104 samples, mixed reliability and validity. Analyses usually find fewer than nine groups | A4 (2021) | Against | Do not use |
+| Feeling of learning, or rating the lesson, as proof of learning | High rating means much learned | See 2.4. Ratings of teachers and measured learning: r about -0.06 (95% range -0.17 to 0.07) after allowing for prior knowledge | R8 (2019), R9 (2010), A5 (2019) | Against | Use tests |
+| Grit score as a forecast | High grit means success | See 2.5 | P4 (2017) | Weak | Log behaviour |
+| "Fast learner" label from a few topics | Speed is a fixed trait | See 2.3 and table A | L14 (2023), L15 (2026) | Weak | Describe topics, not the person |
+| Morning or evening label as peak hours | The label shows when you work best | See 2.2: labels matched the body-clock marker 37% of the time | F9 (2021), F10 (2025) | Weak | Use as a hint only |
+
+The plan's report template already bans personality types and learning styles. This evidence supports that.
+
 ## 5. Sources
 
-All accessed on 2026-12-31. 82 sources: 43 read as full text (the relevant parts), 39 seen only as search extracts. Where a title was cut off
+All accessed on 2026-12-31. 87 sources: 44 read as full text (the relevant parts), 43 seen only as search extracts. Where a title was cut off
 or not shown in the search result, the table says so instead of guessing.
 
 | ID | Authors, title, journal | Published | Accessed | Read as | Kind | URL |
@@ -201,6 +215,11 @@ or not shown in the search result, the table says so instead of guessing.
 | D10 | Schmid, Yang. Bayesian models for N-of-1 trials. Harvard Data Science Review | 2022-09-08 | 2026-12-31 | full | Method paper | https://pmc.ncbi.nlm.nih.gov/articles/PMC10817775/ |
 | D11 | Simmons, Nelson, Simonsohn. False-positive psychology. Psychological Science 22(11), 1359-1366 | 2011-11 | 2026-12-31 | extract | Simulation and experiments | https://pubmed.ncbi.nlm.nih.gov/22006061/ |
 | D12 | Greenland and others. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. European Journal of Epidemiology | 2016-05-21 | 2026-12-31 | full | Method guide | https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/ |
+| A1 | Clinton-Lisell, Litzinger. Is it really a neuromyth? A meta-analysis of the learning styles matching hypothesis. Frontiers in Psychology | 2024-07-10 | 2026-12-31 | full | Meta-analysis, 21 studies | https://pmc.ncbi.nlm.nih.gov/articles/PMC11270031/ |
+| A2 | Critique of learning-styles research (title and authors not shown). Educational Psychology Review (journal inferred from the DOI) | 2025 | 2026-12-31 | extract | Critique using earlier meta-analyses | https://link.springer.com/article/10.1007/s10648-025-10002-w |
+| A3 | Randall, Isaacson, Ciro. Validity and reliability of the Myers-Briggs Personality Type Indicator: a systematic review and meta-analysis. Journal of Best Practices in Health Professions Diversity 10(1), 1-27 | 2017 | 2026-12-31 | extract | Systematic review, 7 studies | https://www.proquest.com/docview/2094370470 |
+| A4 | Hook and others. The Enneagram: a systematic review of the literature and directions for future research. Journal of Clinical Psychology | 2021 | 2026-12-31 | extract | Systematic review, 104 samples | https://pubmed.ncbi.nlm.nih.gov/33332604/ |
+| A5 | Uttl, Cnudde, White. Conflict of interest explains the size of student evaluation of teaching and learning correlations in multisection studies. PeerJ | 2019 | 2026-12-31 | extract | Reanalysis of meta-analyses | https://peerj.com/articles/7225.pdf |
 
 ## 6. Challenge
 
