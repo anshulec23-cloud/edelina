@@ -79,3 +79,5 @@ eutils.ncbi.nlm.nih.gov, api.crossref.org, export.arxiv.org, api.worldbank.org, 
 | 2026-12-31T16:19Z | scores/seen-14.csv |
 | 2026-12-31T16:20Z | scores/batch-15.csv |
 | 2026-12-31T16:20Z | scores/seen-15.csv |
+| 2026-12-31T16:20Z | scores/batch-16.csv |
+| 2026-12-31T16:20Z | scores/seen-16.csv |
