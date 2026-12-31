@@ -126,6 +126,101 @@ hides change even when it looks precise.
 
 The plan's report template already bans personality types and learning styles. This evidence supports that.
 
+## 3. Weak methods flagged
+
+### Table A. How precise are the plan's own small tests? (estimates)
+
+These are calculations, not measurements of the subject. **Assumptions:** each question is an independent sample from the topic, forms are
+equally hard, there is no guessing, and true scores are 30% before, 60% after and 50% on day 7. Real precision is better if the questions cover the
+topic evenly, and worse if forms differ in difficulty. The error of one test is the square root of p(1 - p) / n, where p is the true score
+and n the number of questions. Where luck was simulated, 40,000 runs were used.
+
+| Quantity | Estimate |
+|---|---|
+| One 10-question test | 95% range about ±28 to ±31 points |
+| One 20-question test | about ±20 to ±22 points |
+| One gain (after minus before, 10 questions each) | ±42 points (±36 if the first score is about 10%) |
+| Average gain over 5 probes | ±19 points at best; ±26 when the spread must be learned from the same 5 probes |
+| Average 7-day change over 5 probes | ±19 to ±27 points |
+| Same, if forms differ in difficulty by an SD of 5 to 10 points | ±20 to ±22 points at best |
+| Chance that a probe shows no gain although the true gain is 30 points | about 12% |
+| Chance that the day 7 score is **higher** although 10 points were truly lost | about 25% |
+| Gap between "fastest" and "slowest" topic when all five are truly equal | about 49 points on average; 40 or more in 76% of runs |
+| Chance that a topic truly learned 20 points faster stands alone at the top of five | about 40% |
+| Probes needed for an average gain within ±10 points | about 18 probes of 10 questions, or 5 probes with about 35 questions a test |
+| Link between gain and 7-day change caused by luck alone | r about -0.5, because both use the same "after" test |
+
+So a lucky "after" score makes learning look fast **and** forgetting look bad. The two results are not independent evidence.
+
+### Table B. Ratings, choices and the "medium" rule (estimates)
+
+**Assumptions:** ratings from 1 to 5 with an SD of about 0.9, no true time-of-day effect, independent sessions, 20,000 runs. The plan gives about 53
+focus ratings for peak hours (48 skill tests and 5 probes), so about 17 in each of three blocks if spread evenly.
+
+| Quantity | Estimate |
+|---|---|
+| Difference in average focus between two blocks of 17 | 95% range ±0.6 (±0.8 with 9 in each) |
+| Gap between best and worst block with **no** true effect | about 0.4 on average; above 0.7 in 5% of runs |
+| Chance that the same block comes out best in weeks 1-3 and again in weeks 4-6 by luck | about 19% to 24% |
+| Chance that a two-group difference has the same direction in both halves by luck | about 34% to 39% |
+| If six such independent comparisons are made, chance that at least one looks "medium" by luck | about 74% to 95% |
+| 53 ratings if neighbouring sessions resemble each other (autocorrelation 0.2 to 0.5) | worth about 18 to 35 independent ratings |
+| Average enjoyment over 6 free hours | ±0.9 points on the 1 to 5 scale |
+| "Wanted to continue" in 6 of 6 hours | true share could be 54% to 100% |
+| "Wanted to continue" in 4 of 6 hours | true share could be 22% to 96% |
+| Average minutes on 5 hard problems (SD 2 to 3 minutes) | ±2.5 to ±3.7 minutes |
+| Share of hard problems that hit the 10-minute limit if the usual true stopping time is 12 minutes | about 61% (27% if it is 7 minutes) |
+
+### Table C. Every weak method, including those in PLAN.md section 11
+
+*Caution* is wording for the report and changes nothing in the plan. *Procedure* would change how data are collected, so it needs the owner's
+approval before the first real result. The `note` columns in the log templates already exist and can hold extra facts.
+
+| No. | Plan item | Weak point | Severity | Cheapest fix or caution |
+|---|---|---|---|---|
+| W1 | Section 11, peak hours | H1 tests set most of the times and "are not moved". If one skill is usually tested in the evening, evening focus is really that skill's focus. Hours awake, sleep and weekday are mixed in too (F12, F13) | **High** | *Caution:* call it "when focus was rated high in this schedule", not "peak hours". Compare times only inside the same skill, and keep confidence low if a skill was tested in only one block. No procedure fix is offered, because the plan does not move H1 tests for the profile |
+| W2 | Section 11, learning speed | One gain is uncertain by about ±42 points, the average of five by ±19 to ±26 (table A) | **High** for comparing topics; medium for the average | *Caution:* report one average with its range. Never call a topic or the subject fast or slow. *Procedure:* use longer tests if minutes can be found |
+| W3 | Section 11, confidence rule ("medium" = 5 observations and the same pattern twice) | Two halves agree by luck in about 19% to 39% of cases for one comparison (table B). Five is a design minimum, not proof (D1, D2) | **High** | *Caution:* say how many comparisons were looked at. Read "medium" as "seen twice", not "probably true". Do not claim a focus difference below about 0.7 points |
+| W4 | Section 11, probes: three different tests | Each form is used once and in a fixed place, so a harder day 7 form looks like forgetting (2.4) | **High** for retention | *Procedure:* write 30 questions as one pool and split them at random into the three tests. It costs the subject no time. *Caution* otherwise: name form difficulty as another explanation every time |
+| W5 | Section 11, 7-day retention | Not natural forgetting: two tests came first (R1, R2). Shares the "after" test with learning speed, r about -0.5 by luck. Two points in time are not a curve | Medium | *Caution:* write "change after 7 days following two tests without feedback". Do not count learning and retention as two separate confirmations. Also give the day 7 minus before score |
+| W6 | Section 11, focus rating after a probe | The rating comes straight after the hard problem, which may have been failed. It may describe that failure, not the study | Medium to high | *Caution:* report probe ratings apart from skill-test ratings, as the code already does by kind. *Procedure:* rate focus before the hard problem starts |
+| W7 | Section 11, focus 1-5 as focus | A feeling, weakly linked to performance across people (F1, F4), though not empty (F2) | Medium | *Caution:* write "rated focus". After H1 ends, check it against test scores |
+| W8 | Section 11, interest: one free hour a week | Six choices. Average uncertain by ±0.9 points; 6 of 6 "yes" still allows 54% (table B). A set hour that is logged is not quite free (I7, I15) | **High** for claims about lasting interest; medium for a list of choices | *Caution:* list the choices, do not rank interests. Note in `note` whether the same activity was also done unasked that week |
+| W9 | Section 11, "wanted to continue" | Easy to say, moderate predictor at best (I14) | Medium | *Caution:* treat as a feeling. A later, unasked return to the activity counts for more |
+| W10 | Section 11, six weeks for interest | Newness may last about 4 weeks (I18). Six weeks cannot show lasting interest (I8) | Medium | *Caution:* say "in the first six weeks". Compare again at a later monthly review if the owner wants |
+| W11 | Section 11, persistence: minutes on a hard problem, at most 10 | Limit hides long efforts (27% to 61% may hit it, table B). Solved problems are left out, so fewer than 5 values may remain. Mixes ability with persistence (P1) | **High** | *Caution:* give the count "stopped early, reached the limit, solved" instead of an average. Low confidence whenever fewer than 5 unsolved problems remain |
+| W12 | Section 11, planned sessions missed | Misses also come from illness, work or an overfull plan (P7) | Medium | *Caution:* write the reason in `note` and count "could not" apart from "did not" |
+| W13 | Section 11, "unfamiliar" probe topics | The subject's own guess. A near-zero first score hides differences; near 100% afterwards hides gain. If multiple choice, guessing adds 25% with four options | Medium | *Caution:* show before and after scores, not only the gain, and mark scores under 10% or over 90%. *Procedure:* let the test-writing chat state the question type for all three tests |
+| W14 | Section 11, tests written and graded by AI | Difficulty and marking errors depend on the model (L9 to L11). Nobody else checks the questions | Medium | *Caution:* record the model, as the plan requires. Fixed-answer questions make marking safer. *Procedure:* have a second chat mark one probe again |
+| W15 | Section 11, probes in rotating time blocks | Five probes over three blocks give 2, 2 and 1. Different topics each time | Medium | *Caution:* do not compare learning by time of day at all |
+| W16 | Section 11, morning, afternoon, evening set by the clock (before 12, 12 to 18, after 18) | Ignores the subject's own waking time | Low to medium | *Caution:* write hours since waking in `note` |
+| W17 | Whole profile | The subject does the work, rates it, logs it, checks the report and knows its purpose. Effects of being watched are real but of unknown size (I15, I16) | Medium | *Caution:* say so once at the top of the report. Prefer behaviour and tests over ratings where they disagree |
+| W18 | Whole profile | Missing sessions are probably not random: tired or busy days drop out | Medium | *Caution:* show how many ratings are missing in each week |
+| W19 | Not in the plan: learning styles, personality types, grit scores, feeling of learning, short chronotype labels | See 2.7 | Against or weak | Keep them out |
+
+### Limits seen in H1, H2 and H3 (statements only)
+
+- **H1.** A 20-question score contains luck. In a simulation with a steady skill, an AI that knew the subject's exact true level would still miss by
+  about 8.5 points on average, against about 10.1 for the Beta estimate and 11.9 for repeating the last score. This is an estimate (true levels
+  between 30% and 80%). It means errors near zero should not be expected, and "10% lower" than the Beta estimate asks for
+  about two thirds of the possible improvement when a skill is steady.
+- **H2.** The luck in one pair's difference is about 13 points (SD) at a true score of 60%. Averaged over 30 pairs it falls to about 2.3 points,
+  before any difference in topic difficulty. H2 is far more precise than the profile.
+- **H3** is not a measure of a person and was not reviewed here.
+- One subject cannot show that anything works for people in general. The plan already says this.
+
+## 4. Gaps
+
+- No study was found that tests this exact mix (weekly probe, free hour, focus rating) in one adult for six weeks.
+- No pooled estimate was found for whether interest in the first weeks predicts interest a year later.
+- The size of the pretest effect on **other** points of a topic, and the exact figures in I4, I9, L8, P4 and R9, were not seen. Those papers were not
+  open from here.
+- No retest reliability over weeks was found for minutes on one hard problem, nor a standard way to treat a time limit.
+- Little evidence covers adults learning alone at home. Much of it comes from students, patients or laboratories.
+- Evidence on AI-written and AI-graded tests is new, mostly medical, and ages quickly as models change.
+- The calculations use assumed spreads. The first weeks of real data could replace them, but only to describe precision, not to change rules.
+- Many web pages were not reachable, so just over half of the sources are marked `extract`.
+
 ## 5. Sources
 
 All accessed on 2026-12-31. 87 sources: 44 read as full text (the relevant parts), 43 seen only as search extracts. Where a title was cut off
