@@ -1,0 +1,33 @@
+# Sealed research: progress
+
+File names and counts only. **Never write a finding here.** Rules: PLAN.md section 12, `protocol/world-research/RULES.md` and `BRIEF.md`.
+
+## To resume in a new session
+
+1. Read the three files above. If you are the coach, the H1 predictor, a test writer or grader, or the profile chat, stop here.
+2. Find the first stage below that is not done. The log at the end shows which files are saved.
+3. If `.claude/settings.json` already blocks `world/sealed/`, ask the owner before changing it.
+4. Give agents only the brief and their item numbers. Tell the owner progress only.
+
+Hosts that open with curl: www.bls.gov (some pages), www.worldbank.org, openknowledge.worldbank.org, www.imf.org, www.wto.org, www.fao.org, www.ilo.org,
+www.who.int, unstats.un.org, pubs.usgs.gov, www.itu.int, www.unesco.org, www.bis.org, ec.europa.eu (data service), pmc.ncbi.nlm.nih.gov (some pages).
+
+## Stages
+
+| Stage | Files | State |
+|---|---|---|
+| 0. Rules committed | `protocol/world-research/` | done |
+| A. 28 industry entries, challenged and answered | `sealed/entry-01.md` to `entry-28.md` | in progress |
+| 1a. Niche list fixed | `niches/list.csv` | not started |
+| 1b. Scan and score every main niche, in batches of 7 by list order | `niches/scores/batch-NN.csv`, `seen-NN.csv` | not started |
+| 1c. Blind second scorer, 12 random niches | `niches/scores/second-NN.csv`, then `python code/niches.py compare` | not started |
+| 1d. Rank the scan, take the top 30 | `python code/niches.py rank` | not started |
+| 2. Study 30 in depth and score again | `niches/deep/NNN.md`, `scores/deep-NNN.csv`, then `rank --deep` | not started |
+| 3a. Attack the top 10, answer, rank again | `niches/attack/NNN.md` | not started |
+| 3b. Predictions for the final top 10 | `niches/predictions/NNN.csv` | not started |
+| 4. Turn on the read block, open the pull request | `.claude/settings.json` | not started |
+
+## Log of saved niche files
+
+| When (UTC) | File |
+|---|---|

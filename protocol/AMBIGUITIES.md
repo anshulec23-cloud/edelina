@@ -1,10 +1,18 @@
 # Ambiguities and assumptions
 
-For PLAN.md version 1.2, written 2026-12-31 by Claude Opus 5.6. Nothing here changes
+For PLAN.md version 1.3, written 2026-12-31 by Claude Opus 5.6. Nothing here changes
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
 Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner approved fixes for all three.
+
+## Update for version 1.3: niches and rankings
+
+- "Best 30" is read as the 30 highest scores under the committed rules with equal weights. It is not a judgement that they are good.
+- The owner chose the measures; the bands, the meaning of "little discussed" and the treatment of gaps are Claude's (`world-research/RULES.md`). The bands are
+  round numbers, not taken from research.
+- **Seeing the ranking can steer the choice of direction** in weeks 7-8. The plan says it neither chooses nor rules one out. Nothing enforces that.
+- The 12-month and 24-month predictions fall due at the end of 2027 and 2028. The plan has no step for checking them. *Suggested:* the owner sets reminders.
 
 ## Update for version 1.2: the sealed world map
 

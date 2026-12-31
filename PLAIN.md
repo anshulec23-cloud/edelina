@@ -3,7 +3,8 @@
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
 **Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Two versions
-frozen the same day followed: 1.1 adds a profile of how you work, and 1.2 allows a sealed map of the world's industries. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
+frozen the same day followed: 1.1 adds a profile of how you work, 1.2 allows a sealed map of the world's
+industries, and 1.3 widens that map to 100 or more niches and lets it rank them. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea
@@ -132,8 +133,10 @@ it wrong. "High" confidence is not allowed, because six weeks is short.
 **How rough is it?** Five probes with 10-question tests can put your average learning speed about 20 points off either way, from
 question luck alone (an estimate, assuming scores near 65% and independent questions). Treat it as a hint, not a measurement.
 
-Market research starts only after you have checked the report, with one exception. AI agents may already make a **sealed map** of at least 20
-industries: where money flows, investment, bottlenecks, shortages, barriers and new technology. It has no rankings and no career advice.
+Market research starts only after you have checked the report, with one exception. AI agents may already make a **sealed map** of the
+world's industries and of at least 100 niches (narrow markets). The niches are scored 0-5 on seven measures, by rules fixed before the search
+(`protocol/world-research/RULES.md`). The top 30 are studied and the top 10 attacked by a separate agent. A high score means fast change and tight
+supply. It does not mean "good for you", and the map gives no advice.
 You, the coach and the profile chat do not open it until you have checked the report, because knowing what is in it could change what you
 choose, enjoy or score. The seal is a promise, not a lock.
 

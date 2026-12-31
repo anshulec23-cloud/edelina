@@ -1,7 +1,18 @@
 # Change log
 
-**Version 1.2 is frozen** and replaces version 1.1. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`,
-`PLAN-v1.2.md`); never edit them.
+**Version 1.3 is frozen** and replaces version 1.2. Copies of each version are in this folder (`PLAN-v1.0.md` to
+`PLAN-v1.3.md`); never edit them.
+
+## 2026-12-31, version 1.3: niches and rankings in the sealed map
+
+Requested by the owner; wording by Claude (model version in the commit message). No data about the subject had been collected. **Sections 1, 2, 3, 4, 6, 7
+and 8 are word for word the same as in version 1.1**, and no code that scores H1, H2 or H3 changed. A test compares the copies.
+
+- Section 12: at least 100 niches are scored on seven measures, 30 are studied in depth and the top 10 are attacked and get predictions. This replaces the
+  target of 20 industries and the ban on rankings. The seal stays, and so does the ban on advice and on anything about the subject.
+- `protocol/world-research/RULES.md` holds the scoring rules, committed before any niche was searched for. `BRIEF.md` holds the agents' instructions.
+- New `code/niches.py`, with tests, checks the score files and runs the 10,000 random weightings. `world/PROGRESS.md` lists finished work.
+- The 28 industry entries made under version 1.2 stay as unranked background.
 
 ## 2026-12-31, version 1.2: sealed world map
 
