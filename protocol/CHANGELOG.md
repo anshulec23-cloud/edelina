@@ -1,0 +1,66 @@
+# Change log
+
+No version is frozen yet. PLAN.md is still the version 0.1 draft.
+
+## 2026-12-31, pass-rule fixes
+
+Approved by the owner (option B for all three flaws in `RULE_FLAWS.md`); made by Claude (model version in the
+commit message). No data existed, and the backtest has not been run on real data.
+
+- H1, section 3. Added: AI error must also be at least 10% lower than repeating the last score.
+- H2, section 6. Before: an unfinished pair counts as zero. After: it counts as -10 points. Both topics are graded
+  together and no mark is shown until both are graded.
+- H3, section 3. Added: at least 10 test years, the files required are 2010 to 2025, and the test is US data only.
+- `code/scoring.py`, `code/backtest.py` and the tests follow the new rules. Missing years give "incomplete" and no scores.
+
+## 2026-12-31, audit
+
+Requested by the owner; made by Claude (model version in the commit message). No data existed, no real data
+was used, and **no pass rule changed**.
+
+- PLAN.md section 6, step 2: the test writer is not told the methods, and the coach does not see the tests.
+  Before, only the subject was barred, so the coach could have taught to the test.
+- PLAN.md section 10, Coach, and `human-model/CLAUDE.md`: never look at a test before it is taken.
+- `code/backtest.py` now stops with a message instead of giving a wrong answer when an occupation appears
+  twice (a file split by area or industry), when a file has no usable rows or no group column, or when two
+  files share a year. A comment wrongly said the ranked list uses no later information; corrected.
+- `code/scoring.py` also prints the last-score error (H1), pairs with only one topic tested (H2) and
+  occupations dropped (H3). None of these affects a verdict. Zero or negative study time is rejected.
+- Added `PLAIN.md`, `protocol/RULE_FLAWS.md` and `code/rule_checks.py`, which produces the figures in it.
+
+## 2026-12-31
+
+Requested by the owner; made by Claude Opus 5.6.
+
+- PLAN.md section 10, Builder heading: Opus 5.5 changed to Opus 5.6.
+- Sonnet 5.5 to 5.6 was also requested, but PLAN.md does not mention Sonnet, so nothing changed.
+- Added the section 9 folders, log templates, `code/scoring.py` with tests, and `protocol/AMBIGUITIES.md`.
+- `backtest.py` was already in `code/` and is unchanged.
+- No data collected and no stage started.
+
+## 2026-12-31, H1 pass rule
+
+Approved by the owner; made by Claude Opus 5.6. No data existed, so no result influenced this.
+
+- PLAN.md section 3, H1. Before: at least 10% lower error than "reusing the last score in that skill".
+  After: at least 10% lower than the section 4 Beta estimate made from the same earlier data, and a
+  paired sign-flip test with p < 0.05.
+- One-sided was Claude's choice; the owner has not confirmed it (AMBIGUITIES.md, item 1).
+- `code/scoring.py` and its tests follow the new rule. The last-score comparison is removed.
+- H2 and H3 are unchanged. New wording is drafted for them outside the repository, not applied.
+- The backtest must not be run on real data before the freeze (owner's instruction).
+
+## 2026-12-31, H2 and H3
+
+Approved by the owner; made by Claude Opus 5.6. No data existed, and the backtest has not been run on real data.
+
+- H1: the owner confirmed the one-sided test.
+- H2, section 3. Before: at least 15 wins in 20 pairs. After: 30 pairs, 30-item tests, a mean gain of at
+  least 5 points, and one-sided sign-flip p < 0.025. Power figures are for 30 pairs.
+- H3, section 3. Before: beat momentum. After: beat momentum and the 95th percentile of 10,000 random
+  rankings. It now says it tests only the shortage signal, not V_j.
+- Section 5: H2 runs 2 pairs a week in weeks 9-23, with last tests in week 24. This overlaps the start of
+  the build stage; the other stage dates are unchanged.
+- Section 6: step 2 sets 30 items; new step 6 covers broken and unfinished pairs, with a week 24 deadline.
+- `code/scoring.py` and its tests follow the new rules. `code/backtest.py` was split into two functions
+  so the scoring can reuse its rankings; its output is identical on made-up data.

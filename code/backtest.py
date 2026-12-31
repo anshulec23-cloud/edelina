@@ -1,8 +1,13 @@
-"""Walk-forward backtest of direction-picking rules on BLS OEWS national data."""
+"""Walk-forward backtest of direction-picking rules on BLS OEWS national data (United States only).
+
+Needs one file per year for 2010 to 2025, named oews_2010.csv to oews_2025.csv. Other years are ignored.
+Not to be run on real data before PLAN.md is frozen.
+"""
 import csv, math, statistics as st, sys
 from pathlib import Path
 
 LOOKBACK, HORIZON, TOP_N, MIN_EMP = 3, 3, 20, 10_000
+DATA_YEARS = range(2010, 2026)      # gives the 10 test years 2013 to 2022
 
 def num(s):
     try:
@@ -14,17 +19,29 @@ def num(s):
 def load(folder):
     data = {}
     for f in sorted(Path(folder).glob("oews_*.csv")):
-        rows = {}
+        year, rows = int(f.stem.split("_")[1]), {}
+        if year in data:
+            raise ValueError(f"two files for {year}")
         with f.open(encoding="utf-8-sig", newline="") as fh:
             for r in csv.DictReader(fh):
-                r = {k.lower(): (v or "") for k, v in r.items() if k}
+                r = {k.strip().lower(): (v or "").strip() for k, v in r.items() if k}
+                if not {"o_group", "occ_group", "group"} & set(r):
+                    raise ValueError(f"{f.name}: no group column, so totals cannot be told from occupations")
                 group = r.get("o_group") or r.get("occ_group") or r.get("group") or ""
                 emp, wage = num(r.get("tot_emp", "")), num(r.get("a_median", ""))
                 if group.lower() in ("major", "minor", "broad", "total") or not (emp and wage):
                     continue
+                if r["occ_code"] in rows:    # a file split by area or industry
+                    raise ValueError(f"{f.name}: {r['occ_code']} appears twice; use the national file")
                 rows[r["occ_code"]] = (emp, wage)
-        data[int(f.stem.split("_")[1])] = rows
+        if not rows:                # otherwise the year would vanish without a word
+            raise ValueError(f"{f.name}: no usable occupations; check the column names")
+        data[year] = rows
     return data
+
+def select(data):
+    """The required years only, and a list of those missing."""
+    return ({y: data[y] for y in DATA_YEARS if y in data}, [y for y in DATA_YEARS if y not in data])
 
 def z(xs):
     m, s = st.fmean(xs), st.pstdev(xs) or 1.0
@@ -42,13 +59,14 @@ def ranks(xs):
         i = j + 1
     return out
 
-def run(data):
-    results = {}
+def years(data):
+    """Yield (year, occupations kept, rule scores, outcomes, number dropped) per test year."""
     for t in sorted(data):
         past, future = t - LOOKBACK, t + HORIZON
         if past not in data or future not in data:
             continue
-        # Universe uses only information available at t
+        # `codes` uses only year t and earlier. `kept` looks ahead: an occupation with no usable
+        # figure at t + 3 has no outcome, so it is dropped here and counted.
         codes = [c for c, (e, _) in data[t].items() if c in data[past] and e >= MIN_EMP]
         kept = [c for c in codes if c in data[future]]
         if len(kept) <= TOP_N:
@@ -61,18 +79,29 @@ def run(data):
             "momentum": emp_g,
             "high_pay": [data[t][c][1] for c in kept],
         }
+        yield t, kept, rules, outcome, len(codes) - len(kept)
+
+def run(data):
+    results = {}
+    for t, kept, rules, outcome, dropped in years(data):
         for name, score in rules.items():
             top = sorted(range(len(kept)), key=score.__getitem__, reverse=True)[:TOP_N]
             excess = st.fmean(outcome[i] for i in top) - st.fmean(outcome)
             ra, rb = ranks(score), ranks(outcome)
             rho = st.correlation(ra, rb) if len(set(ra)) > 1 and len(set(rb)) > 1 else 0.0
-            results.setdefault(name, []).append((t, excess, rho, len(codes) - len(kept)))
+            results.setdefault(name, []).append((t, excess, rho, dropped))
     return results
 
 if __name__ == "__main__":
-    res = run(load(sys.argv[1] if len(sys.argv) > 1 else "data"))
+    try:
+        data, missing = select(load(sys.argv[1] if len(sys.argv) > 1 else "data"))
+    except ValueError as e:
+        sys.exit(f"Cannot run: {e}")
+    if missing:
+        sys.exit(f"Need oews_YEAR.csv for every year {DATA_YEARS[0]}-{DATA_YEARS[-1]}. Missing: {missing}")
+    res = run(data)
     if not res:
-        sys.exit(f"Need files {LOOKBACK} years before and {HORIZON} years after a test year.")
+        sys.exit(f"No test year has more than {TOP_N} usable occupations.")
     for name, rows in res.items():
         print(f"\n{name}")
         for t, ex, rho, dropped in rows:
