@@ -8,11 +8,16 @@ Simulated figures come from made-up data under stated assumptions; they are esti
 
 These can change a verdict or make it meaningless.
 
-1. **H1's baseline is weak.** One past score is noisy, so plain averaging beats it. With stable
-   skill, one test a week and no knowledge of the subject, the section 4 formula itself passed H1 in
-   74-89% of simulated runs (10 or 20 items; 8 skills with 5 predictions each, or 4 with 10).
-   Changing skill would alter this. *Current choice:* the plan's rule decides the verdict. The
-   formula's error is also printed, labelled as an addition.
+1. **H1's baseline: decided on 2026-12-31.** The AI must now beat the section 4 Beta estimate and pass a
+   sign-flip test. Still open:
+   - The owner did not say one-sided or two-sided. *Current choice:* one-sided, because H1 only claims
+     the AI is better and the 10% margin already guards against luck.
+   - **H1 is now hard to pass.** In simulation (8 skills, 5 weekly predictions each, 20 items), an AI
+     that knew the subject's true skill exactly passed 53% of runs if skill was stable (39% two-sided),
+     and 82% if skill drifted by about 5 points a week (71% two-sided). So a fail does not show the AI
+     knows nothing. Copies of the formula with small random changes passed under 1%.
+   - "The same earlier data" fixes what the formula sees: results recorded up to the prediction. It is
+     unclear whether the AI may also use daily logs. *Current choice:* not checked.
 2. **H3 does not test the direction rule in section 4.** `backtest.py` compares "shortage",
    "momentum" and "high_pay". None uses p, B or C. *Current choice:* "the rule" means "shortage".
 3. **H3 has no margin or minimum number of test years.** Any positive difference passes, even
@@ -31,8 +36,8 @@ These can change a verdict or make it meaningless.
 ## B. Other ambiguities in the plan
 
 9. "At least 10% lower" could mean 10% or 10 percentage points. *Current choice:* AI error is at
-   most 0.9 times the baseline error. If the baseline error is zero, H1 fails.
-10. A first test in a skill has no last score. *Current choice:* it is excluded and counted.
+   most 0.9 times the Beta estimate's error.
+10. A first test in a skill has no earlier data. *Current choice:* it is excluded and counted.
 11. "Age in weeks" could be whole or fractional. *Current choice:* fractional.
 12. "Each result" could be a test or a question. *Current choice:* every question counts, so longer
     tests carry more weight.

@@ -51,28 +51,55 @@ class Skill(unittest.TestCase):
                 s.skills([row], T0)
 
 
+class SignFlip(unittest.TestCase):
+    def test_against_exact_values(self):
+        self.assertAlmostEqual(s.sign_flip_p([1] * 5), 1 / 32, delta=0.003)
+        self.assertAlmostEqual(s.sign_flip_p([3, 2, -1]), 2 / 8, delta=0.006)   # 6 and 4 of 8 flips
+        self.assertAlmostEqual(s.sign_flip_p([-1] * 5), 1, delta=0.001)
+        self.assertEqual(s.sign_flip_p([0] * 5), 1)
+
+
 class H1(unittest.TestCase):
-    def data(self, n, off):
-        """Scores alternate 4, 6, so the baseline error is always 0.2."""
-        tests = [result(i, i, 4 if i % 2 else 6) for i in range(n + 1)]
-        preds = [guess(i, i, round((0.4 if i % 2 else 0.6) + off, 3)) for i in range(1, n + 1)]
+    def data(self, n, ratio, perfect=0):
+        """Each AI error is `ratio` times the formula's error; the first `perfect` are zero."""
+        tests = [result(i, i, 2 if i % 2 else 8) for i in range(n + 1)]
+        preds = []
+        for i in range(1, n + 1):
+            actual = 0.2 if i % 2 else 0.8
+            beta = s.skills(tests, T0 + timedelta(days=i, hours=-1))["x"]["mean"]
+            preds.append(guess(i, i, actual + (0 if i <= perfect else ratio) * (beta - actual)))
         return tests, preds
 
-    def test_boundary(self):
-        out = s.h1(*self.data(40, 0.18))                        # exactly 10% lower
+    def test_needs_10_percent(self):
+        out = s.h1(*self.data(40, 0.9))
         self.assertEqual((out["verdict"], out["n"]), ("pass", 40))
-        self.assertAlmostEqual(out["baseline_mae"], 0.2)
-        self.assertEqual(s.h1(*self.data(40, 0.181))["verdict"], "fail")
+        self.assertAlmostEqual(out["ai_mae"], 0.9 * out["beta_mae"])
+        out = s.h1(*self.data(40, 0.91))                         # significant but too small
+        self.assertLess(out["p"], 0.05)
+        self.assertEqual(out["verdict"], "fail")
+
+    def test_needs_significance(self):
+        # Perfect on 4 tests and level on 36: over 10% lower, but the exact p is 1/16
+        out = s.h1(*self.data(40, 1.0, perfect=4))
+        self.assertLess(out["ai_mae"], 0.9 * out["beta_mae"])
+        self.assertAlmostEqual(out["p"], 1 / 16, delta=0.004)
+        self.assertEqual(out["verdict"], "fail")
 
     def test_39_is_incomplete_and_41st_is_ignored(self):
         self.assertEqual(s.h1(*self.data(39, 0))["verdict"], "incomplete")
-        tests, preds = self.data(41, 0.18)
+        tests, preds = self.data(41, 0.9)
         preds[-1]["predicted"] = "1"
         self.assertEqual(s.h1(tests, preds)["verdict"], "pass")
 
-    def test_perfect_baseline_is_a_fail(self):
-        tests = [result(i, i, 5) for i in range(41)]
-        self.assertEqual(s.h1(tests, [guess(i, i, 0.5) for i in range(1, 41)])["verdict"], "fail")
+    def test_formula_copy_fails(self):
+        self.assertEqual(s.h1(*self.data(40, 1.0))["verdict"], "fail")
+
+    def test_formula_uses_only_results_before_the_prediction(self):
+        tests = [result(0, 0, 8), result(1, 5, 0), result(2, 7, 5)]
+        early = guess(2, 7, .5) | {"recorded_at": at(4)}         # before test 1 was taken
+        w = 0.9 ** (4 / 7)
+        out = s.h1(tests, [early])
+        self.assertAlmostEqual(out["beta_mae"], (1 + 8 * w) / (2 + 10 * w) - 0.5)
 
     def test_exclusions_are_counted(self):
         tests = [result(0, 0, 5), result(1, 1, 5), result(2, 2, 5), result(3, 3, 5)]
@@ -81,10 +108,6 @@ class H1(unittest.TestCase):
         self.assertEqual([out[k] for k in ("no_earlier_score", "no_prediction", "late_prediction", "n",
                           "repeat_predictions_ignored", "predictions_without_result", "ai_mae")],
                          [1, 1, 1, 1, 1, 1, 0])
-
-    def test_skill_formula_uses_only_earlier_results(self):
-        out = s.h1([result(0, 0, 8), result(1, 7, 5)], [guess(1, 7, .5)])
-        self.assertAlmostEqual(out["skill_formula_mae (not in PLAN.md)"], 8.2 / 11 - 0.5)
 
     def test_percentages_and_skill_mismatch_rejected(self):
         tests = [result(0, 0, 5), result(1, 1, 5)]

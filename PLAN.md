@@ -14,7 +14,7 @@ Can AI learn how one person works, study the economy, choose a direction and hel
 - Existing study and work obligations come first.
 
 ## 3. Hypotheses
-- **H1, the model knows the subject.** Over 40 predictions made before testing, AI mean absolute error is at least 10% lower than reusing the last score in that skill.
+- **H1, the model knows the subject.** Over 40 predictions made before testing, AI mean absolute error is at least 10% lower than that of the section 4 Beta estimate (its mean, a / (a + b)) for the same skill. The estimate uses the same earlier data: only results that existed when the prediction was recorded. A paired sign-flip test on the 40 differences in absolute error must also give one-sided p < 0.05.
 - **H2, the coaching helps.** Over 20 matched topic pairs, AI-chosen study beats a fixed method (self-testing with spaced review) on at least 15 pairs on a 7-day test. Ties are not wins. Chance alone: about 2.1%. Power if AI truly wins 75% of pairs: about 62%.
 - **H3, the direction rule is useful.** In the backtest, the rule beats momentum on mean excess outcome. If not, it is not used to rank directions.
 

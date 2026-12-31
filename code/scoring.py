@@ -13,9 +13,9 @@ from fractions import Fraction
 from pathlib import Path
 
 DECAY = 0.9                                  # per week of age
-H1_N, H1_MAX_RATIO = 40, Fraction(9, 10)     # AI error at least 10% lower
+H1_N, H1_MAX_RATIO, H1_ALPHA = 40, 0.9, 0.05  # AI error at least 10% lower, and p below 0.05
 H2_PAIRS, H2_WINS, H2_DELAY_DAYS = 20, 15, 7
-DRAWS, MIN_SLEEP = 10_000, 7
+DRAWS, MIN_SLEEP, SIGN_FLIPS = 10_000, 7, 100_000
 
 
 # ---------- reading ----------
@@ -100,59 +100,67 @@ def skills(tests, as_of):
 
 # ---------- H1 ----------
 
+def sign_flip_p(diffs, draws=SIGN_FLIPS, seed=0):
+    """One-sided paired sign-flip test: the chance of a sum at least this large if every
+    difference were equally likely to have either sign. Uses random flips, fixed seed."""
+    rng, observed, hits = random.Random(seed), math.fsum(diffs), 0
+    for _ in range(draws):
+        bits = rng.getrandbits(len(diffs))
+        flipped = sum(d if bits >> i & 1 else -d for i, d in enumerate(diffs))
+        hits += flipped >= observed - 1e-9
+    return (hits + 1) / (draws + 1)
+
+
 def h1(tests, predictions):
-    """AI mean absolute error against reusing the last score in the same skill.
+    """AI mean absolute error against the section 4 Beta estimate for the same skill.
 
     Uses the first 40 eligible tests in test order. Eligible: predicted before the test,
-    and the skill has an earlier score.
-
-    Addition, not in PLAN.md: skill_formula_mae is the error of the section 4 estimate made
-    from earlier results only. It is for information and never affects the verdict.
+    and the skill already had a result when the prediction was recorded.
     """
     tests = sorted(current(tests), key=lambda r: when(r["tested_at"]))
     ids = [r["test_id"] for r in tests]
     if len(set(ids)) != len(ids):
         raise ValueError("a test_id has more than one current result")
+    history = [r | {"corrects": ""} for r in tests]      # corrections are already applied
     first, repeats = {}, 0
     for p in sorted(predictions, key=lambda p: when(p["recorded_at"])):
         if p["test_id"] in first:
             repeats += 1
         else:
             first[p["test_id"]] = p
-    last, pairs = {}, []
+    pairs = []
     skipped = {"no_prediction": 0, "late_prediction": 0, "no_earlier_score": 0}
-    for i, r in enumerate(tests):
-        actual, base, p = score(r), last.get(r["skill"]), first.get(r["test_id"])
-        last[r["skill"]] = actual
+    for r in tests:
+        actual, p = float(score(r)), first.get(r["test_id"])
         if p is None:
             skipped["no_prediction"] += 1
             continue
-        guess = Fraction(p["predicted"])
+        guess = float(p["predicted"])
         if not 0 <= guess <= 1:
             raise ValueError(f"prediction for {r['test_id']} is not between 0 and 1")
         if p["skill"] != r["skill"]:
             raise ValueError(f"prediction and result for {r['test_id']} name different skills")
-        if when(p["recorded_at"]) >= when(r["tested_at"]):
+        made = when(p["recorded_at"])
+        if made >= when(r["tested_at"]):
             skipped["late_prediction"] += 1
-        elif base is None:
+            continue
+        known = skills(history, made).get(r["skill"])    # ignores results after `made`
+        if known is None:
             skipped["no_earlier_score"] += 1
         else:
-            earlier = [t | {"corrects": ""} for t in tests[:i]
-                       if t["skill"] == r["skill"] and when(t["tested_at"]) < when(r["tested_at"])]
-            known = skills(earlier, when(r["tested_at"])).get(r["skill"], {"mean": 0.5})["mean"]
-            pairs.append((abs(guess - actual), abs(base - actual), abs(known - float(actual))))
+            pairs.append((abs(guess - actual), abs(known["mean"] - actual)))
     used = pairs[:H1_N]
     out = {"n": len(used), "needed": H1_N, "eligible": len(pairs), **skipped,
            "repeat_predictions_ignored": repeats,
            "predictions_without_result": len(set(first) - set(ids))}
     if used:
-        ai, base, formula = (sum(col) / len(used) for col in zip(*used))
-        out |= {"ai_mae": float(ai), "baseline_mae": float(base),
-                "skill_formula_mae (not in PLAN.md)": float(formula)}
+        ai, beta = (st.fmean(col) for col in zip(*used))
+        out |= {"ai_mae": ai, "beta_mae": beta}
     if len(used) < H1_N:
         return out | {"verdict": "incomplete"}
-    # A perfect baseline cannot be beaten, so it is a fail
-    return out | {"verdict": "pass" if base > 0 and ai <= H1_MAX_RATIO * base else "fail"}
+    p_value = sign_flip_p([b - a for a, b in used])
+    passed = ai <= H1_MAX_RATIO * beta + 1e-12 and p_value < H1_ALPHA
+    return out | {"p": p_value, "verdict": "pass" if passed else "fail"}
 
 
 # ---------- H2 ----------
