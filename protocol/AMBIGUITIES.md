@@ -1,10 +1,31 @@
 # Ambiguities and assumptions
 
-For PLAN.md version 0.1 (draft), written 2026-12-31 by Claude Opus 5.6. Nothing here changes
+For PLAN.md version 0.2 (draft), written 2026-12-31 by Claude Opus 5.6. Nothing here changes
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
 Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner approved fixes for all three.
+
+## Update for version 0.2
+
+Where this section and an older item below disagree, this section wins.
+
+**Settled:** items 4 to 7, 9, 18 and 38, the "none" option in 14, the format in 16, the code changes in 34 (H3's second check), and
+repeated topics in 39.
+
+**Still open:**
+
+- **The maximum loss is blank.** The owner must set it before the freeze. The scorer does not apply it.
+- The 8 skills are not named. Name them before the first test, and do not swap them later. `h1` does not check the names, the number
+  of skills or the weekly rhythm.
+- Nobody is named to write the H1 tests. The coach may not see them, so a separate chat is needed, as in H2.
+- "Similar difficulty" and "share no content" (item 8) are the owner's judgement. The scorer catches only repeated topic names.
+- The scorer cannot check the days of the three fixed-method sessions, or that the AI's plan came first or stayed within its limits.
+- Study time must be exactly 45 minutes and the test exactly 7 calendar days after the last session, or the pair is broken.
+- The week 50 check has only 8 tests, so it is noisy. It is not scored by the code.
+- Nothing totals the hours. The owner tracks the 10-hour limit.
+- The layout of the BLS crosswalk file was not seen, because the site is blocked here. The reader looks for its column names and stops
+  with a message if it cannot read them. Codes that are not on the list are left out of H3's second check.
 
 ## A. Settle before freezing
 

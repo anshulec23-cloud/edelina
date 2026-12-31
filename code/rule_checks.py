@@ -1,8 +1,12 @@
 """How often do the PLAN.md pass rules, old and current, give the wrong answer? Made-up data only.
 
 Needs numpy (the scorer itself does not). Run: python code/rule_checks.py
+For H3, which takes about half a minute: python code/rule_checks.py h3
 The figures are quoted in protocol/RULE_FLAWS.md. They depend on the assumptions written here.
 """
+import math, os, random, sys
+from multiprocessing import Pool
+
 import numpy as np
 
 import scoring as s
@@ -70,7 +74,41 @@ def h1(learning, test_spread=0.0, drift=0.02, skills=8, weeks=6, items=20):
     return out
 
 
+def h3_world(args, jobs=500):
+    """Does a useless signal pass H3 (all jobs only, then the current rule)?
+
+    Employment and pay move at random, so past growth says nothing about the future. A `share` of
+    jobs is redefined but keeps its code. That shifts its figures by a typical `size` (log points;
+    half that for pay), phased in over 2019 to 2021 because each file pools three years of surveys.
+    """
+    seed, share, size = args
+    g, data, redefined = random.Random(seed), {y: {} for y in s.backtest.DATA_YEARS}, set()
+    for c in map(str, range(jobs)):
+        emp = pay = math.log(50_000)
+        shift = (0, 0)
+        if g.random() < share:
+            redefined.add(c)
+            shift = g.gauss(0, size), g.gauss(0, size / 2)
+        for y in data:
+            emp, pay = emp + g.gauss(0, 0.03), pay + g.gauss(0, 0.015)
+            phase = min(max((y - 2018) / 3, 0), 1)
+            data[y][c] = math.exp(emp + phase * shift[0]), math.exp(pay + phase * shift[1])
+    out = s.h3(data, set(data[2010]) - redefined, draws=200)
+    return out["all_jobs"]["verdict"] == "pass", out["verdict"] == "pass"
+
+
+def h3(runs=200):
+    print("H3, share of runs in which a useless signal passes: all jobs only, then current rule")
+    with Pool(max(1, min(4, (os.cpu_count() or 2) - 1))) as pool:
+        for share, size in ((0, 0), (0.05, 0.1), (0.05, 0.2), (0.05, 0.4)):
+            old, current = zip(*pool.map(h3_world, [(i, share, size) for i in range(runs)]))
+            print(f"  {share:.0%} of jobs redefined, typical shift {size:.0%}:",
+                  f"{sum(old) / runs:.1%} {sum(current) / runs:.1%}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["h3"]:
+        sys.exit(h3())
     print("H2, share of runs that pass. Topic gap has SD 0, 10, 15 points")
     print("  real gain of 10 points:", *(f"{h2(10, g):.0%}" for g in (0, 10, 15)))
     for score in (0, s.H2_UNFINISHED):   # old rule, then current rule

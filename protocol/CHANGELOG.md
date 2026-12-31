@@ -1,6 +1,24 @@
 # Change log
 
-No version is frozen yet. PLAN.md is still the version 0.1 draft.
+No version is frozen yet. PLAN.md is the version 0.2 draft.
+
+## 2026-12-31, version 0.2 after the critique
+
+Approved by the owner (11 changes); made by Claude (model version in the commit message). No data existed, and the backtest
+has not been run on real data. **No pass rule was loosened.** -10 remains the main H2 analysis.
+
+- H1: target, "relative" 10%, 8 skills x 20 questions x 6 weeks, make-up tests until the end of week 8, H2 tests excluded.
+- H2: both methods defined, 45 minutes per topic, same materials and tools, no shared or repeated topics, coin flip after
+  the tests are written. The finished-pairs average is reported but cannot change the verdict.
+- H3: outcome and job rules written down. **Stricter:** it must also pass with only the jobs whose code did not change.
+- Directions: "carry on as now" always included at zero; loss gate; pass marks name an outside event, a number and a date.
+- Dates and limits set by the owner: start 4 January 2027, 10 hours a week, no planned break. **The maximum loss is still blank.**
+- Stop rules, success measure in week 50, scope of conclusions, and no rule changes after the first real result.
+- `code/scoring.py`: `h1` counts only 20-question tests taken by the end of week 8. `h2` treats wrong study time, an early coin flip or a
+  repeated topic as a broken pair, and its deadline is now fixed in the code instead of typed in. `h3` runs twice and
+  needs the BLS crosswalk file. `directions` adds "carry on as now".
+- `code/backtest.py` reads that crosswalk, and also counts jobs dropped for having no earlier figure.
+- `code/rule_checks.py h3` reproduces the H3 figures in `RULE_FLAWS.md`.
 
 ## 2026-12-31, PLAN.md tidy-up
 

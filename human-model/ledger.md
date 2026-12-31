@@ -9,6 +9,13 @@ stands. `code/scoring.py` reads the Predictions table, so keep its columns.
 | recorded_at | test_id | skill | predicted | model_version |
 |---|---|---|---|---|
 
+## H2 study plans
+
+The coach writes its plan for the AI-method topic here before study starts.
+
+| recorded_at | pair_id | topic | plan | model_version |
+|---|---|---|---|---|
+
 ## Results
 
 | date | hypothesis or test_id | result | raw entry_ids | model_version |

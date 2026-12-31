@@ -1,6 +1,6 @@
 # Flaws in the pass rules: decided
 
-Found in the audit of 2026-12-31. **The owner approved option B for all three the same day, and all are applied**
+Flaws 1 to 3 were found in the audit of 2026-12-31. **The owner approved option B for all three the same day, and all are applied**
 in PLAN.md and `code/scoring.py`. "Before" below means the old rule. The figures come from
 `python code/rule_checks.py`: 5,000 runs of made-up data each, under the assumptions written in that file.
 They are estimates, not measurements of the owner.
@@ -71,6 +71,26 @@ the random-ranking check cannot see that because it only shuffles occupations wi
 *Uncertain:* 10 is a judgement, not a calculated number. What would change it: finding fewer than 16 comparable files.
 
 **Text for B, section 3 H3, added sentence:** "H3 is incomplete with fewer than 10 test years."
+
+## 4. H3 can pass because job definitions changed
+
+Found by the critique of version 0.1 and approved for fixing the same day.
+
+**Problem.** BLS moved to new job definitions over 2019 to 2021
+([BLS](https://www.bls.gov/oes/soc_2018.htm), read as a search summary). A job that kept its code but changed its content can
+show false growth in two periods running, which looks like a signal that works. `python code/rule_checks.py h3`, 200 runs each:
+
+| Made-up case | Useless signal passed before | Now |
+|---|---|---|
+| No jobs redefined | 3.5% | 3.5% |
+| 5% of jobs, typical shift 10% | 7% | 4% |
+| 5% of jobs, typical shift 20% | 18% | 4.5% |
+| 5% of jobs, typical shift 40% | 50% | 5% |
+
+**Fix.** H3 must also pass with only the jobs the BLS crosswalk maps one-to-one to the same code.
+
+*Uncertain:* the share of jobs and the shift sizes are assumptions. The table also assumes the crosswalk flags every redefined job;
+it does not, so the real protection is weaker. The estimation method also changed in 2021 and 2022, which this does not address.
 
 ## Stop rule for this list
 
