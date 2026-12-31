@@ -2,7 +2,8 @@
 
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
-**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
+**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Version 1.1
+adds a profile of how you work, and takes over once you merge it. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea
@@ -107,6 +108,30 @@ left out and counted.
 
 So a pass lets the signal help make a shortlist. It never makes the choice.
 
+## Your profile (weeks 1-6)
+
+Before any job-market research, the project looks at how you work. This part is **exploratory**: it cannot pass or fail, and it
+changes nothing in the three questions above.
+
+| What | How |
+|---|---|
+| Interest | One hour a week on anything you like. Note what you chose, how much you enjoyed it and whether you wanted to go on |
+| Focus and best hours | Rate your focus from 1 to 5 after each test, probe and free hour |
+| Learning speed | A short test, 20 minutes of study on a new topic, then another short test |
+| Memory after 7 days | A third short test one week later |
+| Persistence | How long you stay with a hard problem (10 minutes at most), and how many sessions you skip |
+
+A **probe** is one of these small learning trials. There are five, on five unfamiliar topics. They cannot be any of your 8 tested skills, and
+you cannot use them again in question 2.
+
+At the end of week 6 (14 February 2027) an AI chat writes a report. Every claim shows its evidence, how sure it is and what would prove
+it wrong. "High" confidence is not allowed, because six weeks is short.
+
+**How rough is it?** Five probes with 10-question tests can put your average learning speed about 20 points off either way, from
+question luck alone (an estimate, assuming scores near 65% and independent questions). Treat it as a hint, not a measurement.
+
+Market research starts only after you have checked the report. The report can suggest directions to look at, but it cannot choose one.
+
 ## Choosing a direction
 
 A direction is a possible path, such as a kind of job or product. Each gets a rough value:
@@ -131,14 +156,15 @@ citizenship, money and time can still rule out an option.
 | Weeks | What happens |
 |---|---|
 | 0 | You review and approve the plan (freeze) |
-| 1-4 (from 4 January 2027) | Your starting skills, study hours and sleep are measured; skill tests start |
-| 5-8 | Skill tests finish; job market mapped, backtest run, three different directions chosen |
+| 1-6 (from 4 January 2027) | Skill tests, study hours, sleep and your profile; profile report at the end |
+| 7-8 | Job market mapped, backtest run, three different directions chosen; missed skill tests made up |
 | 9-20 | Try all three directions; study 2 topic pairs a week |
 | 21-52 | Build the chosen direction; finish the last pairs by week 24; one last test per skill in week 50 |
 
 **Your limit is 10 hours a week for everything.** Estimated use, not counting time to set up tests:
 
-- Weeks 1-6: 8 skill tests a week. At 20 minutes each, about 2.7 hours.
+- Weeks 1-6: 8 skill tests a week. At 20 minutes each, about 2.7 hours. The profile adds at most 1 hour 50 minutes, so about 4.5 hours in all.
+- Weeks 7-8: market research now has 2 weeks instead of 4, so it must be narrower or use more of your 10 hours.
 - Weeks 9-23: 4 topics at 45 minutes and 4 tests at about 30 minutes, so about 5 hours a week, or 75 hours in all.
   That leaves about 5 hours a week for all three directions.
 
@@ -154,7 +180,7 @@ and that is acceptable: you then use the fixed method.
   "10 years" sounds.
 - **Passing all three questions would not prove the whole idea.** It would not show that AI can pick and deliver a good career.
 - **Four pass-rule flaws were found and fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
-- **Some details are undecided**, such as the names of the 8 skills. See `protocol/AMBIGUITIES.md`.
+- **Some details are undecided**, such as the names of the 8 skills and the 5 probe topics. See `protocol/AMBIGUITIES.md`.
 
 ## What is in the folders
 
@@ -163,7 +189,7 @@ and that is acceptable: you then use the fixed method.
 | `PLAN.md` | The full plan |
 | `protocol/` | Open questions, fixed rule flaws, change log and blank log sheets |
 | `human-model/raw/` | Your test results and daily logs. Only you write here. Empty now |
-| `human-model/ledger.md` | AI predictions, study plans, results and failures. Empty now |
+| `human-model/ledger.md` | AI predictions, probe topics, study plans, results and failures. Empty now |
 | `world/` | Job-market sources and directions. Empty now |
 | `code/` | Programs that apply the pass rules, with tests |
 

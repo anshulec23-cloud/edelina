@@ -1,6 +1,6 @@
 # PLAN.md: Project Blank Canvas
 
-Version 1.0, frozen on 2026-12-31 with the owner's approval. No data had been collected.
+Version 1.1, 2026-12-31. It replaces version 1.0, and is frozen, once the owner merges it. It adds an exploratory user profile (section 11); H1, H2, H3 and their pass rules are unchanged. No data had been collected.
 
 ## 1. Question
 Can AI learn how one person works, study the economy, choose a direction and help that person get there, with evidence for each step?
@@ -32,8 +32,8 @@ Week 1 starts on Monday 4 January 2027. All project work together is at most 10 
 | Weeks | Work | Exit condition |
 |---|---|---|
 | 0 | Critique, fix, freeze | Owner approves |
-| 1-4 | Measure the subject; start H1 tests (weeks 1-6) | Baseline skills, hours, sleep, retention |
-| 5-8 | Map the economy; backtest; finish H1 (make-up tests until week 8) | Three unlike directions, each with a pass mark |
+| 1-6 | Measure the subject: H1 tests and user profile (section 11) | Baseline skills, hours and sleep; profile report |
+| 7-8 | Only after the profile report: map the economy, backtest, choose directions. Finish H1 (make-up tests until week 8) | Three unlike directions, each with a pass mark |
 | 9-20 | Test all three; run H2 (30 pairs, 2 a week, weeks 9-23) | Pick one, or none |
 | 21-52 | Build the chosen direction; finish H2 (last tests in week 24) | Monthly review |
 
@@ -68,10 +68,10 @@ Passing H1, H2 and H3 does not answer the whole question in section 1. One subje
     human-model/
       CLAUDE.md      rules
       raw/           tests and daily logs
-      wiki/          claims with evidence and confidence
+      wiki/          claims with evidence and confidence, including the profile report
       ledger.md      predictions, study plans, results, failures
     world/           sources and direction estimates
-    code/            backtest.py, scoring.py, rule_checks.py and tests
+    code/            backtest.py, scoring.py, user_profile.py, rule_checks.py and tests
 
 Keep the repository private. Record the date and model version for every output.
 
@@ -86,10 +86,29 @@ Keep the repository private. Record the date and model version for every output.
 ### Judge (Claude Fable 5.2, or a fresh Opus session)
 > You get PLAN.md and the Critic's report. Decide for each criticism: accept or reject, with evidence. Mark what is unresolved. Propose exact text changes. Do not approve the plan yourself.
 
-### Researcher (stage 5-8)
+### Researcher (weeks 7-8, only after the profile report)
 > Map value chains from raw inputs to customers across all fields and countries. Screen broadly, then study the strongest candidates. Cite a source and date for each number, give ranges and state what would change your view.
 
 ### Coach (from stage 1)
 > Before each test, record your predicted score in the ledger. Never look at a test before the subject has taken it. Teach using only the assigned method. Never edit raw data. Report failures plainly.
 
 Check which models your plans include. If one is unavailable, record the substitute.
+
+## 11. User profile (weeks 1-6, exploratory)
+It describes how the subject works. It has no pass rule and changes nothing in H1, H2 or H3.
+
+| What | How it is measured |
+|---|---|
+| Interest | One free-choice hour a week: any activity, useful or not. Log the choice, the other options, enjoyment (1-5) and whether the subject wanted to continue |
+| Focus, peak hours | Rate focus 1-5 straight after each skill test, probe and free hour, with its start time. Peak hours use tests and probes only |
+| Learning speed | Points gained between a test before and a test after 20 minutes of study on a probe topic |
+| 7-day retention | Change in points on a new test exactly 7 days later |
+| Persistence | Minutes spent on a hard problem before stopping (at most 10), and planned sessions missed |
+
+**Probes.** One in each of weeks 1-5, with retests in weeks 2-6. Each takes 40 minutes: test (5), study (20), test (5), hard problem (10). The retest takes 5. The owner lists five unfamiliar, unlike topics in the ledger before the first probe. A probe topic cannot be repeated, reused in H2, or overlap the 8 tested skills. A separate chat writes three different 10-question tests and the hard problem for each topic. No answers or marks are shown until after the retest. Probes rotate between morning, afternoon and evening.
+
+**Time.** Added time stays under 2 hours a week, inside the 10-hour limit: free hour 60 minutes, probe 40, retest 5, logging 5, so 110 at most. In week 6 there is no probe, and checking the report takes at most 30. H1 tests are not moved or changed for the profile. When time is short in weeks 1-6, cut the profile before the H1 tests.
+
+**Report.** By the end of week 6 (14 February 2027) a chat that made no H1 predictions writes `human-model/wiki/profile-week-6.md` from the template. Each claim gives its evidence, confidence, another possible explanation and what would disprove it. Confidence is medium only with at least 5 observations (5 in each group, if groups are compared) and the same pattern in weeks 1-3 and 4-6; otherwise it is low. High is not used. Missing data is reported as "not enough data".
+
+**Use.** Market research, the backtest and direction choice start only after the owner has checked the report. If it is late, they wait; H1 and H2 dates do not move. The profile may suggest directions to look at. It never sets p_j, B_j, C_j, a pass mark or a gate. The AI that makes H1 predictions does not see profile logs or the report until H1 is finished. If H1 fails, section 7 still applies: AI does not use the profile for decisions, though the owner may read it.
