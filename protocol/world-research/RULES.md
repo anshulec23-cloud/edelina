@@ -64,6 +64,9 @@ complete year (2024 or later if it exists, never before 2023).
 | 4 | measured signs in at least 2 countries |
 | 5 | at least 2 kinds of measured sign across at least 3 world regions |
 
+**Reading the M6 and M7 bands strictly.** Every condition written in a band must be shown. If one is not, the lower score applies and the range covers the other reading.
+(Added 2026-12-31 during wave 3, after an attacker asked. Earlier scores were not all read this strictly, so only attacked niches are sure to follow it.)
+
 ## Evidence rules
 
 - Each score has a source, its date, the period and region, and a low and high end. The range is at least the score itself.
