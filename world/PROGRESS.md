@@ -33,3 +33,5 @@ eutils.ncbi.nlm.nih.gov, api.crossref.org, export.arxiv.org, api.worldbank.org, 
 | When (UTC) | File |
 |---|---|
 | 2026-12-31T13:09Z | list.csv |
+| 2026-12-31T13:16Z | scores/batch-09.csv |
+| 2026-12-31T13:16Z | scores/seen-09.csv |
