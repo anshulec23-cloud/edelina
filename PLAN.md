@@ -34,7 +34,7 @@ Can AI learn how one person works, study the economy, choose a direction and hel
 
 ## 6. H2 procedure
 1. Choose two topics of similar difficulty. A coin flip assigns the method.
-2. A separate chat writes both tests, 30 items each, before study starts. The subject does not see them.
+2. A separate chat writes both tests, 30 items each, before study starts. It is not told which topic has which method. Neither the subject nor the coach sees the tests.
 3. Give both equal study time.
 4. Test 7 days later without AI.
 5. A fresh chat grades without knowing the method.
@@ -77,6 +77,6 @@ Keep the repository private. Record the date and model version for every output.
 > Map value chains from raw inputs to customers across all fields and countries. Screen broadly, then study the strongest candidates. Cite a source and date for each number, give ranges and state what would change your view.
 
 ### Coach (from stage 1)
-> Before each test, record your predicted score in the ledger. Teach using only the assigned method. Never edit raw data. Report failures plainly.
+> Before each test, record your predicted score in the ledger. Never look at a test before the subject has taken it. Teach using only the assigned method. Never edit raw data. Report failures plainly.
 
 Check which models your plans include. If one is unavailable, record the substitute.

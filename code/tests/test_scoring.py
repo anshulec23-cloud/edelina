@@ -6,6 +6,7 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parents[1]
 ROOT = CODE.parent
 sys.path.insert(0, str(CODE))
+import backtest
 import scoring as s
 
 T0 = datetime(2030, 1, 7, 12, tzinfo=timezone.utc)      # a Monday
@@ -100,6 +101,11 @@ class H1(unittest.TestCase):
         out = s.h1(tests, [early])
         self.assertAlmostEqual(out["beta_mae"], (1 + 8 * w) / (2 + 10 * w) - 0.5)
 
+    def test_last_score_is_reported_only(self):
+        tests = [result(0, 0, 2), result(1, 5, 9), result(9, 6, 0, skill="y"), result(2, 7, 5)]
+        out = s.h1(tests, [guess(2, 7, .5)])
+        self.assertAlmostEqual(out["last_score_mae"], 0.4)       # 9/10, not the older 2/10
+
     def test_exclusions_are_counted(self):
         tests = [result(0, 0, 5), result(1, 1, 5), result(2, 2, 5), result(3, 3, 5)]
         late = guess(2, 2, 0.5) | {"recorded_at": at(2)}         # same moment as the test
@@ -153,6 +159,7 @@ class H2(unittest.TestCase):
         out = h2(pairs, now=DEADLINE + timedelta(days=1))
         self.assertAlmostEqual(out["mean_gain"], 290 / 30)
         self.assertEqual((out["unfinished"], out["verdict"]), (1, "pass"))
+        self.assertEqual(out["only_one_topic_tested"], ["p29"])
         self.assertEqual(h2(pairs[:10], now=DEADLINE + timedelta(days=1))["unfinished"], 20)
 
     def test_results_after_deadline_and_extra_pairs_ignored(self):
@@ -168,8 +175,8 @@ class H2(unittest.TestCase):
             self.assertEqual((out["differences"], list(out["broken"]), out["ties"]), ({"p0": 0}, ["p0"], 0))
         self.assertEqual(h2([pair(0, 0, 30, study_minutes="90")])["differences"], {"p0": -100})
 
-    def test_unknown_pair_or_topic_rejected(self):
-        for change in ({"pair_id": "zz"}, {"topic": "C"}):
+    def test_impossible_results_rejected(self):
+        for change in ({"pair_id": "zz"}, {"topic": "C"}, {"study_minutes": "0"}):
             with self.assertRaises(ValueError):
                 h2([pair(0, 9, 5, **change)])
 
@@ -215,8 +222,40 @@ class H3(unittest.TestCase):
         scores = s.random_rankings([(["x"], first), (["0"], second)], draws=50)
         self.assertEqual(set(scores), {45.0})
 
+    def test_dropped_occupations_are_shown(self):
+        data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
+        del data[2006]["5"]
+        self.assertEqual(s.h3(data, draws=20)["occupations_dropped"], {2003: 1})
+
     def test_no_test_year(self):
         self.assertEqual(s.h3({})["verdict"], "incomplete")
+
+
+class Load(unittest.TestCase):
+    HEAD = "OCC_CODE,OCC_GROUP,TOT_EMP,A_MEDIAN\n"
+
+    def load(self, text, *names):
+        with tempfile.TemporaryDirectory() as d:
+            for n in names or ("oews_2003.csv",):
+                (Path(d) / n).write_text(text)
+            return backtest.load(d)
+
+    def test_totals_and_unpublished_values_dropped(self):
+        rows = ('00-0000,total,"9,000",50\n15-1200,minor,900,60\n13-1020,broad,70,40\n'
+                '13-1020,detailed,70,40\n15-1252,detailed,"1,500","90,000"\n29-1141,detailed,500,#\n')
+        self.assertEqual(self.load(self.HEAD + rows),
+                         {2003: {"13-1020": (70, 40), "15-1252": (1500, 90000)}})
+        old = "occ_code,group,tot_emp,a_median\n11-0000,major,900,60\n11-1011,,90,70\n"
+        self.assertEqual(self.load(old), {2003: {"11-1011": (90, 70)}})
+
+    def test_wrong_files_rejected(self):
+        row = "11-1011,detailed,90,70\n"
+        for text, names in ((self.HEAD + row * 2, ()),                         # split by area or industry
+                            (self.HEAD.replace("TOT_EMP", "JOBS") + row, ()),  # unknown column name
+                            ("OCC_CODE,TOT_EMP,A_MEDIAN\n11-1011,90,70\n", ()),
+                            (self.HEAD + row, ("oews_2003.csv", "oews_2003_b.csv"))):
+            with self.assertRaises(ValueError):
+                self.load(text, *names)
 
 
 def direction(name, p, b, c, **change):

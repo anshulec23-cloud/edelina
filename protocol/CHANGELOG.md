@@ -2,6 +2,21 @@
 
 No version is frozen yet. PLAN.md is still the version 0.1 draft.
 
+## 2026-12-31, audit
+
+Requested by the owner; made by Claude (model version in the commit message). No data existed, no real data
+was used, and **no pass rule changed**.
+
+- PLAN.md section 6, step 2: the test writer is not told the methods, and the coach does not see the tests.
+  Before, only the subject was barred, so the coach could have taught to the test.
+- PLAN.md section 10, Coach, and `human-model/CLAUDE.md`: never look at a test before it is taken.
+- `code/backtest.py` now stops with a message instead of giving a wrong answer when an occupation appears
+  twice (a file split by area or industry), when a file has no usable rows or no group column, or when two
+  files share a year. A comment wrongly said the ranked list uses no later information; corrected.
+- `code/scoring.py` also prints the last-score error (H1), pairs with only one topic tested (H2) and
+  occupations dropped (H3). None of these affects a verdict. Zero or negative study time is rejected.
+- Added `PLAIN.md`, `protocol/RULE_FLAWS.md` and `code/rule_checks.py`, which produces the figures in it.
+
 ## 2026-12-31
 
 Requested by the owner; made by Claude Opus 5.6.

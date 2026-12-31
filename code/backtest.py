@@ -14,16 +14,24 @@ def num(s):
 def load(folder):
     data = {}
     for f in sorted(Path(folder).glob("oews_*.csv")):
-        rows = {}
+        year, rows = int(f.stem.split("_")[1]), {}
+        if year in data:
+            raise ValueError(f"two files for {year}")
         with f.open(encoding="utf-8-sig", newline="") as fh:
             for r in csv.DictReader(fh):
-                r = {k.lower(): (v or "") for k, v in r.items() if k}
+                r = {k.strip().lower(): (v or "").strip() for k, v in r.items() if k}
+                if not {"o_group", "occ_group", "group"} & set(r):
+                    raise ValueError(f"{f.name}: no group column, so totals cannot be told from occupations")
                 group = r.get("o_group") or r.get("occ_group") or r.get("group") or ""
                 emp, wage = num(r.get("tot_emp", "")), num(r.get("a_median", ""))
                 if group.lower() in ("major", "minor", "broad", "total") or not (emp and wage):
                     continue
+                if r["occ_code"] in rows:    # a file split by area or industry
+                    raise ValueError(f"{f.name}: {r['occ_code']} appears twice; use the national file")
                 rows[r["occ_code"]] = (emp, wage)
-        data[int(f.stem.split("_")[1])] = rows
+        if not rows:                # otherwise the year would vanish without a word
+            raise ValueError(f"{f.name}: no usable occupations; check the column names")
+        data[year] = rows
     return data
 
 def z(xs):
@@ -48,7 +56,8 @@ def years(data):
         past, future = t - LOOKBACK, t + HORIZON
         if past not in data or future not in data:
             continue
-        # Universe uses only information available at t
+        # `codes` uses only year t and earlier. `kept` looks ahead: an occupation with no usable
+        # figure at t + 3 has no outcome, so it is dropped here and counted.
         codes = [c for c, (e, _) in data[t].items() if c in data[past] and e >= MIN_EMP]
         kept = [c for c in codes if c in data[future]]
         if len(kept) <= TOP_N:
@@ -75,7 +84,10 @@ def run(data):
     return results
 
 if __name__ == "__main__":
-    res = run(load(sys.argv[1] if len(sys.argv) > 1 else "data"))
+    try:
+        res = run(load(sys.argv[1] if len(sys.argv) > 1 else "data"))
+    except ValueError as e:
+        sys.exit(f"Cannot run: {e}")
     if not res:
         sys.exit(f"Need files {LOOKBACK} years before and {HORIZON} years after a test year.")
     for name, rows in res.items():

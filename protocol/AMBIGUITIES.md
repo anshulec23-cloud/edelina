@@ -4,6 +4,8 @@ For PLAN.md version 0.1 (draft), written 2026-12-31 by Claude Opus 5.6. Nothing 
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
+Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`, waiting for the owner.
+
 ## A. Settle before freezing
 
 These can change a verdict or make it meaningless.
@@ -81,9 +83,31 @@ These can change a verdict or make it meaningless.
 29. The Python standard library is enough. `code/` must not become a package (no `__init__.py`),
     because Python already has a module named `code`.
 30. `backtest.py` was not run on real data. It was split into two functions so that `scoring.py` can
-    reuse its rankings; its output is the same. Its default folder, `data`, is not in section 9, so
+    reuse its rankings; its output is the same. It now stops on files it would have misread. Its default folder, `data`, is not in section 9, so
     `scoring.py h3` asks for the folder.
 31. "5 points" in H2 means percentage points, so 1.5 marks on a 30-item test. A test without exactly 30
     items breaks the procedure.
 32. H2's power figures assume average scores near 65%, topics varying by 10 points and independent
     items. If paired topics differ by about 10 points, a real 5-point gain passes only 38% of the time.
+
+## D. Added by the audit of 2026-12-31
+
+33. **H3 uses United States data only** (BLS OEWS). The plan sets no country limit, but a pass would say
+    nothing about Kuwait or anywhere else. It also ranks every occupation, not only those open to an
+    engineer. *Current choice:* unchanged; `PLAIN.md` says so.
+34. **BLS does not design OEWS for comparing years.** A BLS presentation says it cautions against
+    time-series use, because job codes, methods and scope change and each release pools three years of
+    survey panels ([slides](https://apps.bea.gov/fesac/meetings/2024-12-13/Wolfe.pdf); read only as a
+    search summary, because the site is blocked here). Occupations whose code changed drop out, and these
+    may be the fastest-changing ones. *Current choice:* `h3` prints how many were dropped per year.
+    A code that kept its number but changed its meaning is not detected.
+35. Occupations whose wage is too high to publish (`#`) are dropped too, even if this happens only in the
+    outcome year. That removes some winners. *Current choice:* dropped and counted if in the outcome year.
+36. The backtest ranks on year t data as if known in year t. BLS publishes it later, so a real user
+    would act later than the backtest assumes. *Current choice:* unchanged.
+37. The backtest also prints a "high pay" ranking. H3 does not require beating it.
+38. Before H1 has a verdict, the plan does not say whether the subject model may be used for decisions.
+    *Suggested:* treat "incomplete" as "not passed".
+39. A topic could appear in two H2 pairs, so it would already be partly learned. The scorer does not check.
+40. If a result is corrected after a prediction was made, H1's formula uses the corrected mark, which
+    did not exist at the time of the prediction. This should be rare and small.

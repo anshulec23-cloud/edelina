@@ -120,7 +120,8 @@ def h1(tests, predictions):
     """AI mean absolute error against the section 4 Beta estimate for the same skill.
 
     Uses the first 40 eligible tests in test order. Eligible: predicted before the test,
-    and the skill already had a result when the prediction was recorded.
+    and the skill already had a result when the prediction was recorded. The error of simply
+    repeating the last score is reported too, but does not affect the verdict.
     """
     tests = sorted(current(tests), key=lambda r: when(r["tested_at"]))
     ids = [r["test_id"] for r in tests]
@@ -153,17 +154,19 @@ def h1(tests, predictions):
         if known is None:
             skipped["no_earlier_score"] += 1
         else:
-            pairs.append((abs(guess - actual), abs(known["mean"] - actual)))
+            last = [t for t in tests if t["skill"] == r["skill"] and when(t["tested_at"]) <= made][-1]
+            pairs.append((abs(guess - actual), abs(known["mean"] - actual),
+                          abs(float(score(last)) - actual)))
     used = pairs[:H1_N]
     out = {"n": len(used), "needed": H1_N, "eligible": len(pairs), **skipped,
            "repeat_predictions_ignored": repeats,
            "predictions_without_result": len(set(first) - set(ids))}
     if used:
-        ai, beta = (st.fmean(col) for col in zip(*used))
-        out |= {"ai_mae": ai, "beta_mae": beta}
+        ai, beta, last = (st.fmean(col) for col in zip(*used))
+        out |= {"ai_mae": ai, "beta_mae": beta, "last_score_mae": last}
     if len(used) < H1_N:
         return out | {"verdict": "incomplete"}
-    p_value = sign_flip_p([b - a for a, b in used])
+    p_value = sign_flip_p([b - a for a, b, _ in used])
     passed = ai <= H1_MAX_RATIO * beta + 1e-12 and p_value < H1_ALPHA
     return out | {"p": p_value, "verdict": "pass" if passed else "fail"}
 
@@ -186,6 +189,9 @@ def pair_difference(assignment, results):
     if len(by_topic) < 2:
         return None
     ai, fixed = (by_topic[t] for t in (topics if assignment["coin"] == "heads" else topics[::-1]))
+    for r in (ai, fixed):
+        if Fraction(r["study_minutes"]) <= 0:
+            raise ValueError(f"pair {assignment['pair_id']}: study_minutes must be above zero")
     broken = None
     if Fraction(ai["study_minutes"]) != Fraction(fixed["study_minutes"]):
         broken = "unequal study time"
@@ -220,7 +226,7 @@ def h2(assignments, results, deadline, now):
             late += 1
         else:
             by_pair[r["pair_id"]].append(r)
-    diffs, broken = {}, {}
+    diffs, broken, half = {}, {}, []
     for a in assignments[:H2_PAIRS]:
         found = pair_difference(a, by_pair[a["pair_id"]])
         if found:
@@ -228,10 +234,13 @@ def h2(assignments, results, deadline, now):
             if reason:
                 broken[a["pair_id"]], diff = reason, min(diff, 0)
             diffs[a["pair_id"]] = diff
+        elif by_pair[a["pair_id"]]:
+            half.append(a["pair_id"])
     unfinished = H2_PAIRS - len(diffs)
     out = {"differences": {k: round(float(v), 2) for k, v in diffs.items()}, "broken": broken,
            "ties": sum(v == 0 and k not in broken for k, v in diffs.items()),
-           "unfinished": unfinished, "results_after_deadline_ignored": late,
+           "unfinished": unfinished, "only_one_topic_tested": half,
+           "results_after_deadline_ignored": late,
            "extra_pairs_ignored": max(0, len(ids) - H2_PAIRS)}
     if unfinished and now <= deadline:
         return out | {"verdict": "incomplete"}
@@ -273,14 +282,14 @@ def h3(data, draws=DRAWS):
     results = backtest.run(data)
     if not results:
         return {"verdict": "incomplete"}
-    panels = []
-    for _, kept, rules, outcome, _ in backtest.years(data):
+    panels, lost = [], {}
+    for year, kept, rules, outcome, lost[year] in backtest.years(data):
         order = sorted(range(len(kept)), key=rules["shortage"].__getitem__, reverse=True)
         panels.append(([kept[i] for i in order[:backtest.TOP_N]], dict(zip(kept, outcome))))
     ours, theirs = (st.fmean(r[1] for r in results[k]) for k in ("shortage", "momentum"))
     bar = sorted(random_rankings(panels, draws))[math.ceil(H3_PERCENTILE * draws) - 1]
     return {"shortage": ours, "momentum": theirs, "random_95th_percentile": bar,
-            "test_years": len(panels),
+            "test_years": len(panels), "occupations_dropped": lost,
             "verdict": "pass" if ours > theirs and ours > bar + 1e-12 else "fail"}
 
 
