@@ -82,9 +82,20 @@ that day. In one study with two tasks in counterbalanced order, people reported 
 **Ceiling and floor.** If the first score is near 0% or the second near 100%, the test cannot show the full gain. A very hard or very easy test
 hides change even when it looks precise.
 
+### 2.4 Retention
+
+| Method | What it claims to measure | Evidence | Sources and dates | Strength here | Main weakness | What would change this view |
+|---|---|---|---|---|---|---|
+| Test after a delay, such as 7 days | What lasted | Delay changes the picture: practice testing beats rereading by g 0.41 within a day and 0.69 after longer delays. In a classic study with a one-week delay, 61% was recalled after repeated testing, against 40% after repeated reading | R1 (2023), R2 (2014), R3 (2006) | Strong: the best of the plan's ideas | One date gives one point, not a curve | Evidence that 7 days ranks topics differently from 1 to 3 months |
+| Testing without feedback before the delayed test | A neutral check | Not neutral: taking a test strengthens memory. Average effect g 0.50 to 0.70 in laboratories and classrooms. Without feedback it helps mainly what was answered correctly | R1 (2023), R2 (2014), R4 (2021) | Strong that the effect is real | The 7-day score shows memory **after two tests**, not natural forgetting | Little: effect repeated many times |
+| Forgetting curve | How fast memory fades | One person, 70 hours of nonsense lists: relearning savings fell from 0.47 at 20 minutes to 0.32 at 1 day, 0.17 at 6 days and 0.04 at 31 days. Close to the 1880s original | R5 (2015) | Strong for the general shape; weak for a personal curve from two points | Nonsense lists are unlike real topics | Many delays measured in the same person |
+| Personal forgetting rate | Good or poor memory | Stable over time in vocabulary-type learning, but it differs across materials. Faster learners also remembered more later in a study of 281 people | R6 (2016), R7 (2018) | Moderate with hundreds of answers; weak with 10 questions | Needs many items and the same type of material | Agreement across the five topics |
+| Forms of different difficulty | Change | No statistical trick can separate "forgot" from "harder form" when each form is used once and in a fixed order | Reasoning, table A | Weak | Difficulty and time are mixed up | Random order of forms |
+| Feeling of having learned | Learning | Correlation between judged and tested understanding of texts: 0.18 to 0.24. In a randomised physics class, students learned more from active teaching (+0.46 SD) but felt they learned less (-0.56 SD). Self-assessed knowledge follows motivation and satisfaction more than test results. Judging after a delay works better than judging at once | R8 (2019), R9 (2010), R10 (2023), R11 (2020), R12 (2021), R13 (2023) | Against, as a stand-in for a test | Ease feels like learning | None likely |
+
 ## 5. Sources
 
-All accessed on 2026-12-31. 52 sources: 27 read as full text (the relevant parts), 25 seen only as search extracts. Where a title was cut off
+All accessed on 2026-12-31. 65 sources: 32 read as full text (the relevant parts), 33 seen only as search extracts. Where a title was cut off
 or not shown in the search result, the table says so instead of guessing.
 
 | ID | Authors, title, journal | Published | Accessed | Read as | Kind | URL |
@@ -139,6 +150,19 @@ or not shown in the search result, the table says so instead of guessing.
 | L13 | Brod. Toward an understanding of when prior knowledge helps or hinders learning. npj Science of Learning | 2021-08-19 | 2026-12-31 | full | Commentary on L12 | https://pmc.ncbi.nlm.nih.gov/articles/PMC8377096/ |
 | L14 | Koedinger, Carvalho, Liu, McLaughlin. An astonishing regularity in student learning rate. PNAS | 2023-03-20 | 2026-12-31 | full | Analysis of 27 data sets | https://pmc.ncbi.nlm.nih.gov/articles/PMC10068755/ |
 | L15 | Lee, Lichand and others. Reanalysis of L14 (title not shown). arXiv 2605.01690 | 2026 | 2026-12-31 | extract | Preprint, not peer reviewed | https://arxiv.org/abs/2605.01690 |
+| R1 | Fraundorf, Caddick, Nokes-Malach, Rottman. Cognitive perspectives on maintaining physicians' medical expertise: IV. Cognitive Research: Principles and Implications | 2023-08-08 | 2026-12-31 | full | Review of meta-analyses | https://pmc.ncbi.nlm.nih.gov/articles/PMC10409703/ |
+| R2 | Rowland. The effect of testing versus restudy on retention: a meta-analytic review of the testing effect. Psychological Bulletin. Figures also seen in R1 | 2014 | 2026-12-31 | extract | Meta-analysis, 61 studies | https://pubmed.ncbi.nlm.nih.gov/25150680/ |
+| R3 | Roediger, Karpicke. Test-enhanced learning: taking memory tests improves long-term retention (from the link). Psychological Science. Percentages from a university press summary | 2006 | 2026-12-31 | extract | Experiments | https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/ |
+| R4 | Yang, Luo, Vadillo, Yu, Shanks. Testing (quizzing) boosts classroom learning: a systematic and meta-analytic review. Psychological Bulletin 147(4), 399-435 | 2021 | 2026-12-31 | extract | Meta-analysis, 222 studies | https://www.pubmed.gov/33683913/ |
+| R5 | Murre, Dros. Replication and analysis of Ebbinghaus' forgetting curve. PLoS ONE | 2015-07-06 | 2026-12-31 | full | Replication, one subject | https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/ |
+| R6 | Sense, Behrens, Meijer, van Rijn. An individual's rate of forgetting is stable over time but differs across materials. Topics in Cognitive Science 8(1), 305-321 | 2016 | 2026-12-31 | extract | Study with several sessions | https://pubmed.ncbi.nlm.nih.gov/26748838/ |
+| R7 | Zerr and others. Learning efficiency study (title not shown in full). Psychological Science | 2018 | 2026-12-31 | extract | Studies of 281 and 92 people | https://source.washu.edu/2018/09/quick-learners-remember-more-over-time/ |
+| R8 | Deslauriers, McCarty, Miller, Callaghan, Kestin. Measuring actual learning versus feeling of learning in response to being actively engaged in the classroom. PNAS | 2019-09-04 | 2026-12-31 | full | Randomised classroom experiment | https://pmc.ncbi.nlm.nih.gov/articles/PMC6765278/ |
+| R9 | Sitzmann, Ely, Brown, Bauer. Self-assessment of knowledge: a cognitive learning or affective measure? Academy of Management Learning & Education 9(2), 169-191 | 2010 | 2026-12-31 | extract | Meta-analysis | https://iro.uiowa.edu/esploro/outputs/journalArticle/Self-Assessment-of-Knowledge-A-Cognitive-Learning/9984371090802771 |
+| R10 | Yang, Zhao, Yuan, Luo, Shanks. Mind the gap between comprehension and metacomprehension (subtitle not shown) | 2023 (from a citation) | 2026-12-31 | extract | Meta-analysis, 115 studies | https://discovery.ucl.ac.uk/10150804/2/Shanks_Mind%20the%20Gap%20Between%20Comprehension%20and%20Metacomprehension_AAM.pdf |
+| R11 | Prinz, Golke, Wittwer. Meta-analysis of metacomprehension accuracy (title not shown). Educational Research Review, doi 10.1016/j.edurev.2020.100358. Figure cited in R10 | 2020 | 2026-12-31 | extract | Meta-analysis, second-hand | https://discovery.ucl.ac.uk/10150804/2/Shanks_Mind%20the%20Gap%20Between%20Comprehension%20and%20Metacomprehension_AAM.pdf |
+| R12 | Tekin, Roediger. The effect of delayed judgments of learning on retention. Metacognition and Learning | 2021-02-27 | 2026-12-31 | full | Three experiments | https://pmc.ncbi.nlm.nih.gov/articles/PMC7912969/ |
+| R13 | Hausman, Kubik. Delayed metacomprehension judgments do not directly improve learning from texts. Journal of Intelligence | 2023-07-24 | 2026-12-31 | full | Experiments | https://pmc.ncbi.nlm.nih.gov/articles/PMC10381644/ |
 | P6 | Williams and others. Compliance with mobile ecological momentary assessment of self-reported health-related behaviors and psychological constructs in adults. Journal of Medical Internet Research | 2021-03-03 | 2026-12-31 | full | Meta-analysis, 68 data sets | https://pmc.ncbi.nlm.nih.gov/articles/PMC7970161/ |
 | P7 | Perski and others. Understanding health behaviours in context. Health Psychology Review | 2022-09-15 | 2026-12-31 | full | Systematic review, 633 studies | https://pmc.ncbi.nlm.nih.gov/articles/PMC9704370/ |
 
