@@ -142,3 +142,5 @@ eutils.ncbi.nlm.nih.gov, api.crossref.org, export.arxiv.org, api.worldbank.org, 
 | 2026-12-31T16:34Z | scores/deep-120.csv |
 | 2026-12-31T16:34Z | deep/095.md |
 | 2026-12-31T16:34Z | scores/deep-095.csv |
+| 2026-12-31T21:20Z | deep/082.md |
+| 2026-12-31T21:20Z | scores/deep-082.csv |
