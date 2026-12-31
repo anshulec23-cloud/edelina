@@ -60,6 +60,7 @@ Forest owners sell logs. Sawmills and panel mills turn the larger logs into boar
 | E3 | Selling wood and paper into the EU now needs proof of where the wood was cut. | Applies from 30 December 2026 to large and medium firms and to small firms already under the older timber law, and from 30 June 2027 to other small firms. Fines can reach 4% of EU turnover. Printed books and newspapers were taken out of scope | 2025-2027, EU and its suppliers | S13, S32, S33, S34 | Medium: the Commission's notice was read for the 2026 start; the exact groups and the print exemption come from extracts | The Official Journal text; another delay |
 | E4 | Lenders ask for security that small mills cannot give, and informal supply makes planning hard. | A modern small mill needs a steady 20,000 cubic metres of logs a year; Zambia had only 4 larger sawmills beside about 1,100 small ones | 2019, Zambia; 2025, Pakistan | S6, S19 | Medium: two World Bank studies; no loan data | Credit data for wood and paper firms |
 | E5 | Fire rules and insurance limit the use of large timber parts in tall buildings. | No figure for the added cost was found; insurers in 2025-2026 are reported to ask for some timber buildings to be insured on their own | 2025-2026, mainly North America and Europe | S35 | Low: one insurance broker's article, seen as an extract | Claims data; common test rules |
+| E6 | In Kenya the furniture trade is split between a few formal makers and many informal workshops. Low skills, old machines and scarce timber limit the workshops. | About 160,000 jobs from forest to workshop; imports were 13% of a market of about 0.5 billion USD, and grew faster (24% a year) than the market (10%) | 2009-2013, Kenya | S45 | Medium: World Bank study read in full, but 13 years old | A new sector survey |
 
 ## 6. Emerging technology
 
@@ -130,6 +131,7 @@ Forest owners sell logs. Sawmills and panel mills turn the larger logs into boar
 | S42 | PrintWeek India, Global print market projected to surpass USD 969 billion by 2030 | 2025 | 2026-12-31 | extract | news | https://www.printweek.in/news/global-print-market-projected-to-surpass-usd-969-billion-by-2030-61388?amp=1 |
 | S43 | WhatTheyThink, on the offset litho market (Smithers analysis) | 2025 | 2026-12-31 | extract | news | https://whattheythink.com/articles/123061-packaging-provides-main-opportunity-evolving-offset-litho-market-smithers-analysis-shows/ |
 | S44 | International Mass Timber Conference, 2025 International Mass Timber Report (seen through search extracts) | 2025 | 2026-12-31 | extract | industry body | https://masstimberconference.com/wp-content/uploads/2025/12/2025-International-Mass-Timber-Report.pdf |
+| S45 | World Bank Group and Creapo, Furniture Industry in Kenya: Situational Analysis and Strategy | 2015 | 2026-12-31 | full | official | https://openknowledge.worldbank.org/server/api/core/bitstreams/1923b17a-c64b-5775-9e8b-21f43d31801e/content |
 
 ## 9. Challenge
 
