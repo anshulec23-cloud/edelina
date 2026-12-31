@@ -1,127 +1,127 @@
 niche_id,industry_class,industry_class_name,patent_field,why
-N001,H5229,Other transportation support activities,none,"customs agents are listed in 52.29; paperwork service, no technology in the definition"
+N001,H5229,Other transportation support activities,none,"customs agents are listed in 52.29; paperwork service, no technology in the definition [after fetching: investment for H5229 not published for 2021 or 2024, so parent H522 used]"
 N002,K6512,Non-life insurance,none,"non-life insurance; an insurance contract, no technology in the definition"
 N003,C2561,Treatment and coating of metals,"21 Surface technology, coating",coating of metals for others; hot-dip coating is C23C 2
-N004,C2611,Manufacture of electronic components,"1 Electrical machinery, apparatus, energy",electronic components include capacitors; capacitors are H01G
+N004,C2611,Manufacture of electronic components,"1 Electrical machinery, apparatus, energy","electronic components include capacitors; capacitors are H01G [after fetching: investment for C2611 not published for 2021 or 2024, so parent C used; employment for C2611 not published for 2021 or 2024, so parent C261 used]"
 N005,C2014,Manufacture of other organic basic chemicals,15 Biotechnology,enzymes are in 20.14; enzymes are C12N 9
 N006,C2120,Manufacture of pharmaceutical preparations,16 Pharmaceuticals,antisera are pharmaceutical preparations; antibody medicines are A61K 39
-N007,C2711,"Manufacture of electric motors, generators and transformers","1 Electrical machinery, apparatus, energy",transformers are in 27.11; transformers are H01F
+N007,C2711,"Manufacture of electric motors, generators and transformers","1 Electrical machinery, apparatus, energy","transformers are in 27.11; transformers are H01F [after fetching: investment for C2711 not published for 2021 or 2024, so parent C271 used]"
 N008,C2320,Manufacture of refractory products,"20 Materials, metallurgy",refractory products; refractory ceramics are C04B 35
 N009,J6130,Satellite telecommunications activities,3 Telecommunications,satellite telecommunications; satellite radio links are H04B 7
 N010,F4312,Site preparation,29 Other special machines,"land clearing is in 43.12, no class for demining; clearing minefields is F41H 11"
 N011,C1062,Manufacture of starches and starch products,"17 Macromolecular chemistry, polymers",starches; making starch is C08B 30
 N012,F4221,Construction of utility projects for fluids,35 Civil engineering,sewer building and repair is in 42.21; sewers are E03F
-N013,E3822,Treatment and disposal of hazardous waste,30 Thermal processes and apparatus,treatment of hazardous waste includes refrigerants; recovering refrigerant is F25B 45
+N013,E3822,Treatment and disposal of hazardous waste,30 Thermal processes and apparatus,"treatment of hazardous waste includes refrigerants; recovering refrigerant is F25B 45 [after fetching: investment for E3822 not published for 2021 or 2024, so parent E382 used]"
 N014,C2920,Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers,25 Handling,containers for transport are in 29.20; large insulated containers are B65D 88
-N015,F4329,Other construction installation,25 Handling,lift installation and repair is in 43.29; lifts are B66B
-N016,P8560,Educational support activities,none,"educational testing is in 85.60; a testing service, no technology in the definition"
-N017,J5829,Other software publishing,7 IT methods for management,other software publishing; screening of customers and payments is G06Q
+N015,F4329,Other construction installation,25 Handling,"lift installation and repair is in 43.29; lifts are B66B [after fetching: investment for F4329 not published for 2021 or 2024, so parent F432 used]"
+N016,P8560,Educational support activities,none,"educational testing is in 85.60; a testing service, no technology in the definition [after fetching: investment for P8560 not published for 2021 or 2024, so parent P (national accounts, 2020-2023) used]"
+N017,J5829,Other software publishing,7 IT methods for management,"other software publishing; screening of customers and payments is G06Q [after fetching: investment for J5829 not published for 2021 or 2024, so parent J used]"
 N018,C1712,Manufacture of paper and paperboard,28 Textile and paper machines,paper making; paper is D21H
 N019,C1320,Weaving of textiles,28 Textile and paper machines,weaving includes jute cloth; woven fabrics are D03D
 N020,C1393,Manufacture of carpets and rugs,35 Civil engineering,"artificial turf is made as a floor covering, 13.93; sports surfaces are E01C 13"
 N021,S9603,Funeral and related activities,24 Environmental technology,cremation is in 96.03; cremation furnaces are F23G 1
 N022,C2211,Manufacture of rubber tyres and tubes; retreading and rebuilding of rubber tyres,29 Other special machines,retreading is in 22.11; retreading is B29D 30
 N023,M7120,Technical testing and analysis,none,"inspection and certification are in 71.20; an inspection service for any goods, no technology in the definition"
-N024,K66,Activities auxiliary to financial services and insurance activities,7 IT methods for management,"payment processing is in 66.19, only division 66 is published; payment systems are G06Q 20"
+N024,K66,Activities auxiliary to financial services and insurance activities,7 IT methods for management,"payment processing is in 66.19, only division 66 is published; payment systems are G06Q 20 [after fetching: investment for K66 not published for 2021 or 2024, so parent K used]"
 N025,C2550,"Forging, pressing, stamping and roll-forming of metal; powder metallurgy",26 Machine tools,forging; forging is B21J
-N026,C2611,Manufacture of electronic components,5 Basic communication processes,crystals and electronic components are in 26.11; oscillators are H03B
-N027,A01,"Crop and animal production, hunting and related service activities",29 Other special machines,"other animals are in 01.49, only division 01 is published (national accounts); animal breeding is A01K 67"
-N028,J5829,Other software publishing,13 Medical technology,other software publishing; medical image software is G16H and A61B 6
+N026,C2611,Manufacture of electronic components,5 Basic communication processes,"crystals and electronic components are in 26.11; oscillators are H03B [after fetching: investment for C2611 not published for 2021 or 2024, so parent C used; employment for C2611 not published for 2021 or 2024, so parent C261 used]"
+N027,A01,"Crop and animal production, hunting and related service activities",29 Other special machines,"other animals are in 01.49, only division 01 is published (national accounts); animal breeding is A01K 67 [after fetching: investment for A01 not published for 2021 or 2024, so parent A used]"
+N028,J5829,Other software publishing,13 Medical technology,"other software publishing; medical image software is G16H and A61B 6 [after fetching: investment for J5829 not published for 2021 or 2024, so parent J used]"
 N029,D3521,Manufacture of gas,15 Biotechnology,gas from farm waste is in 35.21; digesters with gas collection are C12M 1
 N030,C2219,Manufacture of other rubber products,"17 Macromolecular chemistry, polymers",rubber sheets and semi-finished rubber are in 22.19; treatment of natural rubber is C08C
 N031,K6512,Non-life insurance,none,"non-life insurance; an insurance contract, no technology in the definition"
 N032,C3299,Other manufacturing n.e.c.,29 Other special machines,protective safety equipment is in 32.99; body armour is F41H 1
-N033,C2222,Manufacture of plastic packing goods,25 Handling,plastic packing goods; bags are B65D 30
+N033,C2222,Manufacture of plastic packing goods,25 Handling,"plastic packing goods; bags are B65D 30 [after fetching: employment for C2222 not published for 2021 or 2024, so parent C222 used]"
 N034,E3700,Sewerage,35 Civil engineering,emptying of septic tanks is in 37.00; emptying vehicles are E03F 7
-N035,A02,Forestry and logging,29 Other special machines,"forestry, only division 02 is published (national accounts); planting trees is A01G 23"
+N035,A02,Forestry and logging,29 Other special machines,"forestry, only division 02 is published (national accounts); planting trees is A01G 23 [after fetching: investment for A02 not published for 2021 or 2024, so parent A used]"
 N036,C2361,Manufacture of concrete products for construction purposes,35 Civil engineering,"concrete products for construction, concrete being the first material named; sleepers are E01B 3"
 N037,E3900,Remediation activities and other waste management services,35 Civil engineering,asbestos removal is in 39.00; work on existing buildings is E04G 23
-N038,P8520,Primary education,none,"primary education, the first level named; a teaching service, no technology in the definition"
+N038,P8520,Primary education,none,"primary education, the first level named; a teaching service, no technology in the definition [after fetching: investment for P8520 not published for 2021 or 2024, so parent P (national accounts, 2020-2023) used]"
 N039,M6910,Legal activities,4 Digital communication,notaries are in 69.10; signed and verified online records are H04L 9
-N040,C1820,Reproduction of recorded media,2 Audio-visual technology,reproduction of recorded media; records are G11B
+N040,C1820,Reproduction of recorded media,2 Audio-visual technology,"reproduction of recorded media; records are G11B [after fetching: investment for C1820 not published for 2021 or 2024, so parent C18 used; employment for C1820 not published for 2021 or 2024, so parent C18 used]"
 N041,G4642,Wholesale of clothing and footwear,none,"wholesale of clothing; a trade service, no technology in the definition"
-N042,C2825,Manufacture of non-domestic cooling and ventilation equipment,30 Thermal processes and apparatus,non-domestic cooling equipment; making artificial snow is F25C 3
-N043,C2823,Manufacture of office machinery and equipment (except computers and peripheral equipment),23 Chemical engineering,mail-handling machines are in 28.23; postal sorting is B07C
+N042,C2825,Manufacture of non-domestic cooling and ventilation equipment,30 Thermal processes and apparatus,"non-domestic cooling equipment; making artificial snow is F25C 3 [after fetching: investment for C2825 not published for 2021 or 2024, so parent C282 used; employment for C2825 not published for 2021 or 2024, so parent C282 used]"
+N043,C2823,Manufacture of office machinery and equipment (except computers and peripheral equipment),23 Chemical engineering,"mail-handling machines are in 28.23; postal sorting is B07C [after fetching: investment for C2823 not published for 2021 or 2024, so parent C282 used]"
 N044,E3831,Dismantling of wrecks,32 Transport,dismantling of wrecks; ships are B63B
-N045,J6311,"Data processing, hosting and related activities",6 Computer technology,data processing; training of AI models is G06N
-N046,K66,Activities auxiliary to financial services and insurance activities,7 IT methods for management,"payment agents are in 66.19, only division 66 is published; payment systems are G06Q 20"
+N045,J6311,"Data processing, hosting and related activities",6 Computer technology,"data processing; training of AI models is G06N [after fetching: investment for J6311 not published for 2021 or 2024, so parent J used]"
+N046,K66,Activities auxiliary to financial services and insurance activities,7 IT methods for management,"payment agents are in 66.19, only division 66 is published; payment systems are G06Q 20 [after fetching: investment for K66 not published for 2021 or 2024, so parent K used]"
 N047,C2815,"Manufacture of bearings, gears, gearing and driving elements",31 Mechanical elements,bearings are in 28.15; bearings are F16C
-N048,C2790,Manufacture of other electrical equipment,2 Audio-visual technology,electrical signs are in 27.90; display labels are G09F
-N049,C2059,Manufacture of other chemical products n.e.c.,11 Analysis of biological materials,laboratory reagents are in 20.59; biological tests are G01N 33
+N048,C2790,Manufacture of other electrical equipment,2 Audio-visual technology,"electrical signs are in 27.90; display labels are G09F [after fetching: employment for C2790 not published for 2021 or 2024, so parent C27 used]"
+N049,C2059,Manufacture of other chemical products n.e.c.,11 Analysis of biological materials,"laboratory reagents are in 20.59; biological tests are G01N 33 [after fetching: employment for C2059 not published for 2021 or 2024, so parent C205 used]"
 N050,C3250,Manufacture of medical and dental instruments and supplies,13 Medical technology,medical instruments and supplies; dialysis is A61M 1
 N051,B0910,Support activities for petroleum and natural gas extraction,35 Civil engineering,well plugging is in 09.10; sealing wells is E21B 33
 N052,M7112,Engineering activities and related technical consultancy,10 Measurement,engineering services; sensors and surveys are measurement classes such as G01D
-N053,H5122,Space transport,32 Transport,space transport; launch vehicles are B64G
-N054,C2051,Manufacture of explosives,19 Basic materials chemistry,propellant powders are in 20.51; propellants are C06B
-N055,A03,Fishing and aquaculture,29 Other special machines,"marine and freshwater farming, only division 03 is published (national accounts); shrimp breeding is A01K 61"
-N056,C2829,Manufacture of other general-purpose machinery n.e.c.,23 Chemical engineering,liquid filtering equipment is in 28.29; reverse osmosis is B01D 61
-N057,M7490,"Other professional, scientific and technical activities n.e.c.",10 Measurement,weather forecasting is in 74.90; weather forecasting is G01W
+N053,H5122,Space transport,32 Transport,"space transport; launch vehicles are B64G [after fetching: investment for H5122 not published for 2021 or 2024, so parent H512 used; employment for H5122 not published for 2021 or 2024, so parent H512 used]"
+N054,C2051,Manufacture of explosives,19 Basic materials chemistry,"propellant powders are in 20.51; propellants are C06B [after fetching: investment for C2051 not published for 2021 or 2024, so parent C205 used]"
+N055,A03,Fishing and aquaculture,29 Other special machines,"marine and freshwater farming, only division 03 is published (national accounts); shrimp breeding is A01K 61 [after fetching: investment for A03 not published for 2021 or 2024, so parent A used]"
+N056,C2829,Manufacture of other general-purpose machinery n.e.c.,23 Chemical engineering,"liquid filtering equipment is in 28.29; reverse osmosis is B01D 61 [after fetching: investment for C2829 not published for 2021 or 2024, so parent C282 used]"
+N057,M7490,"Other professional, scientific and technical activities n.e.c.",10 Measurement,"weather forecasting is in 74.90; weather forecasting is G01W [after fetching: investment for M7490 not published for 2021 or 2024, so parent M used]"
 N058,D3514,Trade of electricity,32 Transport,"no own class, sale of electricity to vehicles is closest to 35.14; battery exchange is B60L 53"
 N059,C2351,Manufacture of cement,"20 Materials, metallurgy",cement; cements are C04B 7
 N060,J5811,Book publishing,none,"book publishing; a publishing service, no technology in the definition"
 N061,K649,"Other financial service activities, except insurance and pension funding",none,"other financial services, 64.99 is only published as 64.9; a legal finance contract, no technology in the definition"
-N062,H5210,Warehousing and storage,25 Handling,warehousing and storage; packing of fragile goods is B65D
+N062,H5210,Warehousing and storage,25 Handling,"warehousing and storage; packing of fragile goods is B65D [after fetching: investment for H5210 not published for 2021 or 2024, so parent H used]"
 N063,C1511,Tanning and dressing of leather; dressing and dyeing of fur,23 Chemical engineering,tanning of leather; tanning chemistry is C14C
-N064,C2899,Manufacture of other special-purpose machinery n.e.c.,"33 Furniture, games",fairground amusements are in 28.99; rides are A63G
+N064,C2899,Manufacture of other special-purpose machinery n.e.c.,"33 Furniture, games","fairground amusements are in 28.99; rides are A63G [after fetching: investment for C2899 not published for 2021 or 2024, so parent C28 used; employment for C2899 not published for 2021 or 2024, so parent C289 used]"
 N065,C2910,Manufacture of motor vehicles,24 Environmental technology,fire engines are in 29.10; firefighting vehicles are A62C 27
 N066,C2443,"Lead, zinc and tin production","20 Materials, metallurgy","lead production, including from scrap; recovery of lead is C22B"
-N067,H5210,Warehousing and storage,none,"warehousing includes grain silos; a storage receipt, no technology in the definition"
+N067,H5210,Warehousing and storage,none,"warehousing includes grain silos; a storage receipt, no technology in the definition [after fetching: investment for H5210 not published for 2021 or 2024, so parent H used]"
 N068,K6512,Non-life insurance,none,"non-life insurance; an insurance contract, no technology in the definition"
-N069,C2825,Manufacture of non-domestic cooling and ventilation equipment,30 Thermal processes and apparatus,non-domestic cooling equipment; heat exchangers are F28D
-N070,C2611,Manufacture of electronic components,8 Semiconductors,electronic components include memory chips; memory devices are H10B
+N069,C2825,Manufacture of non-domestic cooling and ventilation equipment,30 Thermal processes and apparatus,"non-domestic cooling equipment; heat exchangers are F28D [after fetching: investment for C2825 not published for 2021 or 2024, so parent C282 used; employment for C2825 not published for 2021 or 2024, so parent C282 used]"
+N070,C2611,Manufacture of electronic components,8 Semiconductors,"electronic components include memory chips; memory devices are H10B [after fetching: investment for C2611 not published for 2021 or 2024, so parent C used; employment for C2611 not published for 2021 or 2024, so parent C261 used]"
 N071,M7120,Technical testing and analysis,15 Biotechnology,testing and analysis; DNA tests are C12Q 1
 N072,C3250,Manufacture of medical and dental instruments and supplies,13 Medical technology,dental laboratories are in 32.50; crowns and dentures are A61C
 N073,C3312,Repair of machinery,"27 Engines, pumps, turbines",repair of machinery includes turbines; water turbines are F03B
-N074,C2399,Manufacture of other non-metallic mineral products n.e.c.,"1 Electrical machinery, apparatus, energy",processed graphite is in 23.99; battery electrodes are H01M 4
-N075,C3030,Manufacture of air and spacecraft and related machinery,"27 Engines, pumps, turbines",spacecraft and their parts are in 30.30; ion thrusters are F03H
-N076,C1812,Other printing,34 Other consumer goods,banknote printing is in 18.12; banknotes are B42D 25
+N074,C2399,Manufacture of other non-metallic mineral products n.e.c.,"1 Electrical machinery, apparatus, energy","processed graphite is in 23.99; battery electrodes are H01M 4 [after fetching: investment for C2399 not published for 2021 or 2024, so parent C239 used]"
+N075,C3030,Manufacture of air and spacecraft and related machinery,"27 Engines, pumps, turbines","spacecraft and their parts are in 30.30; ion thrusters are F03H [after fetching: investment for C3030 not published for 2021 or 2024, so parent C30 used]"
+N076,C1812,Other printing,34 Other consumer goods,"banknote printing is in 18.12; banknotes are B42D 25 [after fetching: investment for C1812 not published for 2021 or 2024, so parent C181 used]"
 N077,C2120,Manufacture of pharmaceutical preparations,16 Pharmaceuticals,"vaccines, including veterinary, are in 21.20; vaccines are A61K 39"
 N078,C3312,Repair of machinery,"27 Engines, pumps, turbines",repair of pumps is in 33.12; reciprocating pumps are F04B
 N079,E3900,Remediation activities and other waste management services,24 Environmental technology,remediation; soil clean-up is B09C
 N080,C3315,Repair and maintenance of ships and boats,32 Transport,repair and maintenance of ships; hull cleaning is B63B 59
 N081,C2892,"Manufacture of machinery for mining, quarrying and construction",35 Civil engineering,tunnelling machines are in 28.92; tunnel boring is E21D 9
-N082,J5829,Other software publishing,12 Control,other software publishing; teaching systems are G09B
+N082,J5829,Other software publishing,12 Control,"other software publishing; teaching systems are G09B [after fetching: investment for J5829 not published for 2021 or 2024, so parent J used]"
 N083,M7112,Engineering activities and related technical consultancy,10 Measurement,surveying and mapping are in 71.12; surveying is G01C
-N084,J5912,"Motion picture, video and television programme post-production activities",6 Computer technology,"dubbing is film post-production, 59.12; speech synthesis is G10L"
+N084,J5912,"Motion picture, video and television programme post-production activities",6 Computer technology,"dubbing is film post-production, 59.12; speech synthesis is G10L [after fetching: investment for J5912 not published for 2021 or 2024, so parent J591 used; employment for J5912 not published for 2021 or 2024, so parent J591 used]"
 N085,C2060,Manufacture of man-made fibres,28 Textile and paper machines,man-made fibres; making and recovering synthetic fibre is D01F
 N086,M7120,Technical testing and analysis,11 Analysis of biological materials,testing and analysis; tests of body fluids are G01N 33
-N087,J6209,Other information technology and computer service activities,6 Computer technology,"other computer services, the service part of the definition; fingerprint and face recognition is G06V"
-N088,S9512,Repair of communication equipment,3 Telecommunications,repair of communication equipment; telephones are H04M
-N089,H5020,Sea and coastal freight water transport,32 Transport,sea freight; ships are B63B
+N087,J6209,Other information technology and computer service activities,6 Computer technology,"other computer services, the service part of the definition; fingerprint and face recognition is G06V [after fetching: investment for J6209 not published for 2021 or 2024, so parent J used]"
+N088,S9512,Repair of communication equipment,3 Telecommunications,"repair of communication equipment; telephones are H04M [after fetching: investment for S9512 not published for 2021 or 2024, so parent S (national accounts, 2020-2023) used]"
+N089,H5020,Sea and coastal freight water transport,32 Transport,"sea freight; ships are B63B [after fetching: investment for H5020 not published for 2021 or 2024, so parent H used; employment for H5020 not published for 2021 or 2024, so parent H50 used]"
 N090,K649,"Other financial service activities, except insurance and pension funding",none,"other lending, 64.92 is only published as 64.9; a loan contract, no technology in the definition"
 N091,C2815,"Manufacture of bearings, gears, gearing and driving elements",31 Mechanical elements,gearing and driving elements are in 28.15; ball screws are F16H 25
-N092,C2611,Manufacture of electronic components,8 Semiconductors,electronic components include power semiconductors; these are H10D
+N092,C2611,Manufacture of electronic components,8 Semiconductors,"electronic components include power semiconductors; these are H10D [after fetching: investment for C2611 not published for 2021 or 2024, so parent C used; employment for C2611 not published for 2021 or 2024, so parent C261 used]"
 N093,C2110,Manufacture of basic pharmaceutical products,14 Organic fine chemistry,active pharmaceutical substances; synthesis of nucleic acids is C07H 21
 N094,C3250,Manufacture of medical and dental instruments and supplies,13 Medical technology,artificial limbs are in 32.50; artificial limbs are A61F 2
-N095,C2825,Manufacture of non-domestic cooling and ventilation equipment,30 Thermal processes and apparatus,heat pumps are in 28.25; heat pumps are F25B 30
+N095,C2825,Manufacture of non-domestic cooling and ventilation equipment,30 Thermal processes and apparatus,"heat pumps are in 28.25; heat pumps are F25B 30 [after fetching: investment for C2825 not published for 2021 or 2024, so parent C282 used; employment for C2825 not published for 2021 or 2024, so parent C282 used]"
 N096,C2892,"Manufacture of machinery for mining, quarrying and construction","20 Materials, metallurgy",ore treatment machinery is in 28.92; recovery of gold is C22B 11
-N097,J6399,Other information service activities n.e.c.,10 Measurement,other information services; tracking of objects is G01S
+N097,J6399,Other information service activities n.e.c.,10 Measurement,"other information services; tracking of objects is G01S [after fetching: investment for J6399 not published for 2021 or 2024, so parent J used]"
 N098,C2630,Manufacture of communication equipment,3 Telecommunications,radio transmitting equipment; jamming is H04K 3
-N099,A01,"Crop and animal production, hunting and related service activities",29 Other special machines,"raising of insects is in 01.49, only division 01 is published (national accounts); rearing insects is A01K 67"
+N099,A01,"Crop and animal production, hunting and related service activities",29 Other special machines,"raising of insects is in 01.49, only division 01 is published (national accounts); rearing insects is A01K 67 [after fetching: investment for A01 not published for 2021 or 2024, so parent A used]"
 N100,E3600,"Water collection, treatment and supply",24 Environmental technology,water treatment and supply; water treatment is C02F
-N101,C2651,"Manufacture of instruments and appliances for measuring, testing and navigation",10 Measurement,measuring instruments; leak detection is G01M 3
-N102,N7739,"Renting and leasing of other machinery, equipment and tangible goods n.e.c.",25 Handling,rental of pallets is in 77.39; pallets are B65D 19
+N101,C2651,"Manufacture of instruments and appliances for measuring, testing and navigation",10 Measurement,"measuring instruments; leak detection is G01M 3 [after fetching: investment for C2651 not published for 2021 or 2024, so parent C265 used]"
+N102,N7739,"Renting and leasing of other machinery, equipment and tangible goods n.e.c.",25 Handling,"rental of pallets is in 77.39; pallets are B65D 19 [after fetching: investment for N7739 not published for 2021 or 2024, so parent N773 used]"
 N103,C1623,Manufacture of other builders' carpentry and joinery,35 Civil engineering,glued structural timber is in 16.23; structural elements are E04C
 N104,C3299,Other manufacturing n.e.c.,12 Control,teaching and demonstration equipment is in 32.99; training simulators are G09B
-N105,J5829,Other software publishing,6 Computer technology,other software publishing; text analysis is G06F 40
-N106,J5912,"Motion picture, video and television programme post-production activities",2 Audio-visual technology,film post-production services; transfer of recordings is G11B
+N105,J5829,Other software publishing,6 Computer technology,"other software publishing; text analysis is G06F 40 [after fetching: investment for J5829 not published for 2021 or 2024, so parent J used]"
+N106,J5912,"Motion picture, video and television programme post-production activities",2 Audio-visual technology,"film post-production services; transfer of recordings is G11B [after fetching: investment for J5912 not published for 2021 or 2024, so parent J591 used; employment for J5912 not published for 2021 or 2024, so parent J591 used]"
 N107,C1320,Weaving of textiles,28 Textile and paper machines,weaving includes hand weaving; woven cloth is D03D
-N108,R9311,Operation of sports facilities,"33 Furniture, games",operation of sports facilities; layout of playing courts is A63C 19
-N109,J5829,Other software publishing,4 Digital communication,other software publishing; emergency communication services are H04W 4
-N110,C2899,Manufacture of other special-purpose machinery n.e.c.,25 Handling,other special machinery includes robots; robots are B25J
-N111,K6520,Reinsurance,none,"reinsurance, the function of the bond; a financial contract, no technology in the definition"
+N108,R9311,Operation of sports facilities,"33 Furniture, games","operation of sports facilities; layout of playing courts is A63C 19 [after fetching: investment for R9311 not published for 2021 or 2024, so parent R931 used; employment for R9311 not published for 2021 or 2024, so parent R931 used]"
+N109,J5829,Other software publishing,4 Digital communication,"other software publishing; emergency communication services are H04W 4 [after fetching: investment for J5829 not published for 2021 or 2024, so parent J used]"
+N110,C2899,Manufacture of other special-purpose machinery n.e.c.,25 Handling,"other special machinery includes robots; robots are B25J [after fetching: investment for C2899 not published for 2021 or 2024, so parent C28 used; employment for C2899 not published for 2021 or 2024, so parent C289 used]"
+N111,K6520,Reinsurance,none,"reinsurance, the function of the bond; a financial contract, no technology in the definition [after fetching: investment for K6520 not published for 2021 or 2024, so parent K65 used]"
 N112,C2561,Treatment and coating of metals,"21 Surface technology, coating",coating of metals for others; spray coating is C23C 4
 N113,C1089,Manufacture of other food products n.e.c.,18 Food chemistry,"food ingredients not listed elsewhere, 10.89, as 10.51 covers cow milk; food proteins are A23J"
 N114,C2120,Manufacture of pharmaceutical preparations,16 Pharmaceuticals,radioactive medicines are in 21.20; these are A61K 51
-N115,C2611,Manufacture of electronic components,"1 Electrical machinery, apparatus, energy",solar cells and panels are in 26.11; solar systems are H02S
+N115,C2611,Manufacture of electronic components,"1 Electrical machinery, apparatus, energy","solar cells and panels are in 26.11; solar systems are H02S [after fetching: investment for C2611 not published for 2021 or 2024, so parent C used; employment for C2611 not published for 2021 or 2024, so parent C261 used]"
 N116,B0899,Other mining and quarrying n.e.c.,"20 Materials, metallurgy",quartz is in 08.99; purified silica is C01B 33
 N117,C2660,"Manufacture of irradiation, electromedical and electrotherapeutic equipment",10 Measurement,X-ray equipment is in 26.60; cargo scanning is G01V 5
-N118,C1091,Manufacture of prepared feeds for farm animals,18 Food chemistry,prepared animal feed; feed is A23K
-N119,C2651,"Manufacture of instruments and appliances for measuring, testing and navigation",10 Measurement,water meters are in 26.51; flow meters are G01F
-N120,C2829,Manufacture of other general-purpose machinery n.e.c.,24 Environmental technology,gas filtering machinery is in 28.29; removal of carbon dioxide from gas is B01D 53
+N118,C1091,Manufacture of prepared feeds for farm animals,18 Food chemistry,"prepared animal feed; feed is A23K [after fetching: investment for C1091 not published for 2021 or 2024, so parent C109 used]"
+N119,C2651,"Manufacture of instruments and appliances for measuring, testing and navigation",10 Measurement,"water meters are in 26.51; flow meters are G01F [after fetching: investment for C2651 not published for 2021 or 2024, so parent C265 used]"
+N120,C2829,Manufacture of other general-purpose machinery n.e.c.,24 Environmental technology,"gas filtering machinery is in 28.29; removal of carbon dioxide from gas is B01D 53 [after fetching: investment for C2829 not published for 2021 or 2024, so parent C282 used]"
 N121,C2910,Manufacture of motor vehicles,32 Transport,buses are in 29.10; electric vehicles are B60L
-N122,P8532,Technical and vocational secondary education,none,"schools for professional drivers are in 85.32; a training service, no technology in the definition"
+N122,P8532,Technical and vocational secondary education,none,"schools for professional drivers are in 85.32; a training service, no technology in the definition [after fetching: investment for P8532 not published for 2021 or 2024, so parent P (national accounts, 2020-2023) used]"
 N123,M7120,Technical testing and analysis,6 Computer technology,technical testing and certification; testing of software is G06F 11
 N124,C1330,Finishing of textiles,28 Textile and paper machines,finishing and dyeing of textiles; dyeing is D06P
-N125,F4321,Electrical installation,"1 Electrical machinery, apparatus, energy",installation of street lighting is in 43.21; lighting is F21S
+N125,F4321,Electrical installation,"1 Electrical machinery, apparatus, energy","installation of street lighting is in 43.21; lighting is F21S [after fetching: investment for F4321 not published for 2021 or 2024, so parent F432 used]"
 N126,E3832,Recovery of sorted materials,24 Environmental technology,recovery of sorted materials; recovery from solid waste is B09B
