@@ -2,8 +2,8 @@
 
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
-**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Version 1.1
-adds a profile of how you work, and takes over once you merge it. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
+**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Version 1.1,
+frozen the same day, adds a profile of how you work. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea

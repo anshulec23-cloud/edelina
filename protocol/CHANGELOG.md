@@ -1,11 +1,11 @@
 # Change log
 
-Version 1.1 is current once the owner merges it. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`);
+**Version 1.1 is frozen** and replaces version 1.0. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`);
 never edit them.
 
 ## 2026-12-31, version 1.1: user profile
 
-Requested by the owner; made by Claude (model version in the commit message). No data had been collected, so the rule against changes after the
+Requested by the owner, who then approved the freeze; made by Claude (model version in the commit message). No data had been collected, so the rule against changes after the
 first real result is not broken. **Sections 2, 3, 4, 6, 7 and 8 are word for word the same as in version 1.0**, and `scoring.py` and
 `backtest.py` are unchanged. A test compares the two copies.
 

@@ -1,6 +1,6 @@
 # PLAN.md: Project Blank Canvas
 
-Version 1.1, 2026-12-31. It replaces version 1.0, and is frozen, once the owner merges it. It adds an exploratory user profile (section 11); H1, H2, H3 and their pass rules are unchanged. No data had been collected.
+Version 1.1, frozen on 2026-12-31 with the owner's approval. It replaces version 1.0 and adds an exploratory user profile (section 11); H1, H2, H3 and their pass rules are unchanged. No data had been collected.
 
 ## 1. Question
 Can AI learn how one person works, study the economy, choose a direction and help that person get there, with evidence for each step?
