@@ -4,13 +4,13 @@ For PLAN.md version 0.1 (draft), written 2026-12-31 by Claude Opus 5.6. Nothing 
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
-Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`, waiting for the owner.
+Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner approved fixes for all three.
 
 ## A. Settle before freezing
 
 These can change a verdict or make it meaningless.
 
-1. **H1's baseline: decided on 2026-12-31.** The AI must now beat the section 4 Beta estimate and pass a
+1. **H1's baseline: decided on 2026-12-31.** The AI must now beat the section 4 Beta estimate and the last score, and pass a
    sign-flip test. Still open:
    - Settled: the owner confirmed a one-sided test.
    - **H1 is now hard to pass.** In simulation (8 skills, 5 weekly predictions each, 20 items), an AI
@@ -23,7 +23,7 @@ These can change a verdict or make it meaningless.
    Nothing in the plan tests V_j. *Current choice:* V_j is an untested aid.
 3. **H3's margin: decided on 2026-12-31.** It must beat momentum and the 95th percentile of random
    rankings. Still open:
-   - No minimum number of test years. *Current choice:* one is enough; the number is printed.
+   - Settled: at least 10 test years, from the files for 2010 to 2025.
    - Related occupations rising and falling together are not fully handled. In simulation a useless
      signal then passed about 8% of runs, against 5% when occupations moved independently.
    - Occupations with a unique set of test years keep their own score in every shuffle.
@@ -31,7 +31,7 @@ These can change a verdict or make it meaningless.
    choice:* the first 40 eligible tests in test order, from `tests.csv` only.
 5. **Broken or unfinished H2 pairs: decided on 2026-12-31** (section 6, step 6). Still open: the plan
    gives no start date, so "the end of week 24" has no calendar date. *Current choice:* the scorer needs
-   the date typed in, ignores results after it, and counts pairs never assigned as zero too.
+   the date typed in, ignores results after it, and counts pairs never assigned as -10 points too.
    **The stages now overlap.** H2 runs to week 24, but a direction is picked by week 20 and building
    starts in week 21. *Current choice:* those dates are unchanged and the table shows the overlap.
 6. **How equal is "equal study time", and how exact is "7 days later"?** *Current choice:*
@@ -94,7 +94,7 @@ These can change a verdict or make it meaningless.
 
 33. **H3 uses United States data only** (BLS OEWS). The plan sets no country limit, but a pass would say
     nothing about Kuwait or anywhere else. It also ranks every occupation, not only those open to an
-    engineer. *Current choice:* unchanged; `PLAIN.md` says so.
+    engineer. *Settled:* the plan and `PLAIN.md` now say so.
 34. **BLS does not design OEWS for comparing years.** A BLS presentation says it cautions against
     time-series use, because job codes, methods and scope change and each release pools three years of
     survey panels ([slides](https://apps.bea.gov/fesac/meetings/2024-12-13/Wolfe.pdf); read only as a

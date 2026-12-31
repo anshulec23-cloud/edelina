@@ -1,4 +1,4 @@
-"""How often do the PLAN.md pass rules give the wrong answer? Made-up data only.
+"""How often do the PLAN.md pass rules, old and current, give the wrong answer? Made-up data only.
 
 Needs numpy (the scorer itself does not). Run: python code/rule_checks.py
 The figures are quoted in protocol/RULE_FLAWS.md. They depend on the assumptions written here.
@@ -18,7 +18,7 @@ def p_values(d):
     return ((flipped >= d.sum(1)[:, None] - 1e-9).sum(1) + 1) / (len(FLIPS) + 1)
 
 
-def h2(gain, gap, quit_when="never", unfinished=0.0):
+def h2(gain, gap, quit_when="never", unfinished=s.H2_UNFINISHED):
     """Share of runs that pass H2.
 
     Scores average 65%, topics vary by 10 points, and the two topics of a pair differ in
@@ -37,7 +37,7 @@ def h2(gain, gap, quit_when="never", unfinished=0.0):
 
 
 def h1(learning, test_spread=0.0, drift=0.02, skills=8, weeks=6, items=20):
-    """Share of runs that pass H1 (now, and if the last score must be beaten by 10% too).
+    """Share of runs that pass H1 (old rule, then current rule, which adds the last score).
 
     One test per skill per week. The level rises by `learning` a week, plus random drift, and
     `test_spread` is how much single tests vary in difficulty.
@@ -64,23 +64,23 @@ def h1(learning, test_spread=0.0, drift=0.02, skills=8, weeks=6, items=20):
 
     out = {}
     for name in list(errors)[1:]:
-        now = beats(errors[name], errors["beta"])
-        both = now & (errors[name].mean(1) <= s.H1_MAX_RATIO * errors["last score"].mean(1) + 1e-12)
-        out[name] = (now.mean(), both.mean())
+        old = beats(errors[name], errors["beta"])
+        current = old & (errors[name].mean(1) <= s.H1_MAX_RATIO * errors["last score"].mean(1) + 1e-12)
+        out[name] = (old.mean(), current.mean())
     return out
 
 
 if __name__ == "__main__":
     print("H2, share of runs that pass. Topic gap has SD 0, 10, 15 points")
     print("  real gain of 10 points:", *(f"{h2(10, g):.0%}" for g in (0, 10, 15)))
-    for score in (0, -10):
+    for score in (0, s.H2_UNFINISHED):   # old rule, then current rule
         print(f" an unfinished pair scores {score}:")
         for q in ("never", "poor first mark", "AI got harder topic"):
             print(f"  no real gain, quits: {q}:", *(f"{h2(0, g, q, score):.1%}" for g in (0, 10, 15)))
         print("  real gain of 10, 2 pairs lost at random:",
               *(f"{h2(10, g, '2 at random', score):.0%}" for g in (0, 10, 15)))
-    print("H1, share of runs that pass: now, then if the last score must also be beaten by 10%")
+    print("H1, share of runs that pass: old rule, then current rule (last score must also be beaten)")
     for learning, spread in ((0, 0), (0.03, 0), (0.05, 0), (0.08, 0), (0, 0.05), (0, 0.10)):
         print(f" learns {learning * 100:.0f} points a week, test difficulty SD {spread * 100:.0f} points")
-        for name, (now, both) in h1(learning, spread).items():
-            print(f"  {name}: {now:.1%} {both:.1%}")
+        for name, (old, current) in h1(learning, spread).items():
+            print(f"  {name}: {old:.1%} {current:.1%}")

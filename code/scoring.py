@@ -16,10 +16,11 @@ from pathlib import Path
 import backtest
 
 DECAY = 0.9                                  # per week of age
-H1_N, H1_MAX_RATIO, H1_ALPHA = 40, 0.9, 0.05  # AI error at least 10% lower, and p below 0.05
+H1_N, H1_MAX_RATIO, H1_ALPHA = 40, 0.9, 0.05  # AI error at least 10% lower than both baselines
 H2_PAIRS, H2_ITEMS, H2_DELAY_DAYS = 30, 30, 7
 H2_MIN_GAIN, H2_ALPHA = 5, 0.025             # percentage points; one-sided p
-H3_PERCENTILE = 0.95
+H2_UNFINISHED = -10                          # points for a pair not finished by the deadline
+H3_PERCENTILE, H3_MIN_YEARS = 0.95, 10
 DRAWS, MIN_SLEEP, SIGN_FLIPS = 10_000, 7, 100_000
 
 
@@ -117,11 +118,11 @@ def sign_flip_p(diffs, draws=SIGN_FLIPS, seed=0):
 
 
 def h1(tests, predictions):
-    """AI mean absolute error against the section 4 Beta estimate for the same skill.
+    """AI mean absolute error against the section 4 Beta estimate and the last score, same skill.
 
     Uses the first 40 eligible tests in test order. Eligible: predicted before the test,
-    and the skill already had a result when the prediction was recorded. The error of simply
-    repeating the last score is reported too, but does not affect the verdict.
+    and the skill already had a result when the prediction was recorded. The AI must beat
+    both by 10%; the sign-flip test is against the Beta estimate only.
     """
     tests = sorted(current(tests), key=lambda r: when(r["tested_at"]))
     ids = [r["test_id"] for r in tests]
@@ -167,7 +168,7 @@ def h1(tests, predictions):
     if len(used) < H1_N:
         return out | {"verdict": "incomplete"}
     p_value = sign_flip_p([b - a for a, b, _ in used])
-    passed = ai <= H1_MAX_RATIO * beta + 1e-12 and p_value < H1_ALPHA
+    passed = ai <= H1_MAX_RATIO * min(beta, last) + 1e-12 and p_value < H1_ALPHA
     return out | {"p": p_value, "verdict": "pass" if passed else "fail"}
 
 
@@ -212,7 +213,7 @@ def h2(assignments, results, deadline, now):
     """The first 30 assigned pairs, as section 6 step 6 says.
 
     A broken pair counts as its difference or zero, whichever is lower. Once the deadline
-    (the end of week 24) has passed, every unfinished pair counts as zero.
+    (the end of week 24) has passed, every unfinished pair counts as -10 points.
     """
     assignments = sorted(current(assignments), key=lambda r: when(r["assigned_at"]))
     ids = [a["pair_id"] for a in assignments]
@@ -244,7 +245,7 @@ def h2(assignments, results, deadline, now):
            "extra_pairs_ignored": max(0, len(ids) - H2_PAIRS)}
     if unfinished and now <= deadline:
         return out | {"verdict": "incomplete"}
-    values = list(diffs.values()) + [Fraction(0)] * unfinished
+    values = list(diffs.values()) + [Fraction(H2_UNFINISHED)] * unfinished
     mean, p_value = sum(values) / H2_PAIRS, sign_flip_p([float(v) for v in values])
     passed = mean >= H2_MIN_GAIN and p_value < H2_ALPHA
     return out | {"mean_gain": float(mean), "p": p_value, "verdict": "pass" if passed else "fail"}
@@ -278,10 +279,17 @@ def random_rankings(panels, draws=DRAWS, seed=0):
 
 
 def h3(data, draws=DRAWS):
-    """Shortage signal against momentum and random rankings. Takes backtest.load() output."""
+    """Shortage signal against momentum and random rankings. Takes backtest.load() output.
+
+    Gives no scores until every year from 2010 to 2025 is there and 10 test years are usable.
+    """
+    data, missing = backtest.select(data)
+    if missing:
+        return {"missing_years": missing, "verdict": "incomplete"}
     results = backtest.run(data)
-    if not results:
-        return {"verdict": "incomplete"}
+    found = len(results.get("shortage", []))
+    if found < H3_MIN_YEARS:
+        return {"test_years": found, "verdict": "incomplete"}
     panels, lost = [], {}
     for year, kept, rules, outcome, lost[year] in backtest.years(data):
         order = sorted(range(len(kept)), key=rules["shortage"].__getitem__, reverse=True)
@@ -348,7 +356,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Score PLAN.md hypotheses and estimates.")
     ap.add_argument("what", choices=["skill", "h1", "h2", "h3", "sleep", "directions"])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    ap.add_argument("--data", help="folder of oews_YEAR.csv files, for h3")
+    ap.add_argument("--data", help="folder with oews_2010.csv to oews_2025.csv, for h3")
     ap.add_argument("--deadline", help="end of week 24 as an ISO time with offset, for h2")
     a = ap.parse_args(argv)
     raw = a.root / "human-model" / "raw"

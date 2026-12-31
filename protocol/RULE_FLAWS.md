@@ -1,6 +1,7 @@
-# Flaws in the pass rules: owner to decide
+# Flaws in the pass rules: decided
 
-Found in the audit of 2026-12-31. **Nothing here has been applied.** The figures come from
+Found in the audit of 2026-12-31. **The owner approved option B for all three the same day, and all are applied**
+in PLAN.md and `code/scoring.py`. "Before" below means the old rule. The figures come from
 `python code/rule_checks.py`: 5,000 runs of made-up data each, under the assumptions written in that file.
 They are estimates, not measurements of the owner.
 
@@ -13,7 +14,7 @@ bad is enough.
 How often H2 passes when the coaching has **no** benefit (the rule aims for at most 2.5%), with paired
 topics differing in difficulty by a standard deviation of 10 points:
 
-| Behaviour | Now: unfinished = 0 | Option B: unfinished = -10 |
+| Behaviour | Before: unfinished = 0 | Option B: unfinished = -10 |
 |---|---|---|
 | Finishes every pair | 2.3% | 2.2% |
 | Quits when the first mark is poor | 21% | 0.2% |
@@ -22,7 +23,7 @@ topics differing in difficulty by a standard deviation of 10 points:
 | Option | Downside |
 |---|---|
 | A. Keep the rule | A pass means little if several pairs are unfinished. |
-| **B. Unfinished = -10 points, and show no mark until both topics of a pair are graded (recommended)** | Honest illness costs power: with a real 10-point gain and 2 pairs lost at random, the pass rate is 81%, against 90% now. |
+| **B. Unfinished = -10 points, and show no mark until both topics of a pair are graded (chosen)** | Honest illness costs power: with a real 10-point gain and 2 pairs lost at random, the pass rate is 81%, against 90% before. |
 | C. No pass if more than 3 pairs are unfinished | Simple, but a month of illness ends the test. |
 
 *Uncertain:* how many pairs you will miss. More than about 4 would make B too harsh.
@@ -35,7 +36,7 @@ topics differing in difficulty by a standard deviation of 10 points:
 **Problem.** The Beta formula averages old results, so it lags behind a fast learner. Repeating your
 last score then beats it, with no understanding of you.
 
-| Your improvement per week | "Repeat the last score" passes now | "Mean of last two" passes now | Same, with option B |
+| Your improvement per week | "Repeat the last score" passed before | "Mean of last two" passed before | Same, with option B |
 |---|---|---|---|
 | 0 points | 0% | 0.1% | 0%, 0.1% |
 | 3 points | 2% | 8% | 0%, 2% |
@@ -45,7 +46,7 @@ last score then beats it, with no understanding of you.
 | Option | Downside |
 |---|---|
 | A. Keep the rule | A pass may only show that you improved. |
-| **B. Also require AI error at least 10% lower than repeating the last score (recommended)** | Slightly harder rule. An AI that knew your exact level lost under 1 point of pass rate in these runs. |
+| **B. Also require AI error at least 10% lower than repeating the last score (chosen)** | Slightly harder rule. An AI that knew your exact level lost under 1 point of pass rate in these runs. |
 | C. Make the formula forget faster | Needs a new decay number with no evidence for it. |
 
 *Uncertain:* how fast you will improve. If under 3 points a week, the flaw hardly matters.
@@ -64,7 +65,7 @@ the random-ranking check cannot see that because it only shuffles occupations wi
 | Option | Downside |
 |---|---|
 | A. Keep the rule | One unusual period can decide it. |
-| **B. Require at least 10 test years, else "incomplete" (recommended)** | Needs 16 consecutive yearly files. Overlap means 10 test years hold only about 4 separate three-year periods. |
+| **B. Require at least 10 test years, else "incomplete" (chosen)** | Needs 16 consecutive yearly files, set by the owner as 2010 to 2025. Overlap means 10 test years hold only about 4 separate three-year periods. |
 | C. Require 3 non-overlapping test years | Cleaner, but very few data points. |
 
 *Uncertain:* 10 is a judgement, not a calculated number. What would change it: finding fewer than 16 comparable files.
@@ -73,4 +74,4 @@ the random-ranking check cannot see that because it only shuffles occupations wi
 
 ## Stop rule for this list
 
-Decide before the freeze. After the first real result, none of these may change.
+After the first real result, none of these may change.

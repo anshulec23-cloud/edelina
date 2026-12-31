@@ -13,7 +13,13 @@ Empty headers only. Once a stage is approved, the owner copies each file to the 
 
 Predictions go straight into `human-model/ledger.md`.
 
+For H3, the owner supplies the BLS OEWS national files (United States only) for **every year from 2010 to 2025**, saved as
+`oews_2010.csv` to `oews_2025.csv`. Do not run the backtest on them before the plan is frozen.
+
 ## Conventions
+
+- H2 marks: keep both answer sheets until both topics are tested, then have them graded together. Enter both rows in
+  `h2_results.csv` only after that, so no mark is seen early.
 
 - `entry_id` is unique within its file. Never change or delete a saved row in `raw/`.
   To correct one, add a full new row and put the old row's `entry_id` in `corrects`.

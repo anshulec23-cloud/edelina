@@ -101,7 +101,17 @@ class H1(unittest.TestCase):
         out = s.h1(tests, [early])
         self.assertAlmostEqual(out["beta_mae"], (1 + 8 * w) / (2 + 10 * w) - 0.5)
 
-    def test_last_score_is_reported_only(self):
+    def test_must_also_beat_last_score(self):
+        # Marks rise 2 points a day, so the last score is always 2 points out and the formula lags
+        tests = [result(i, i, 2 * i, 100) for i in range(41)]
+        for share, verdict in ((1, "fail"), (.91, "fail"), (.9, "pass")):
+            out = s.h1(tests, [guess(i, i, (2 * i - 2 * share) / 100) for i in range(1, 41)])
+            self.assertAlmostEqual(out["last_score_mae"], 0.02)
+            self.assertLess(out["ai_mae"], 0.9 * out["beta_mae"])
+            self.assertLess(out["p"], 0.05)
+            self.assertEqual(out["verdict"], verdict)
+
+    def test_last_score_is_the_latest_before_the_prediction(self):
         tests = [result(0, 0, 2), result(1, 5, 9), result(9, 6, 0, skill="y"), result(2, 7, 5)]
         out = s.h1(tests, [guess(2, 7, .5)])
         self.assertAlmostEqual(out["last_score_mae"], 0.4)       # 9/10, not the older 2/10
@@ -152,19 +162,26 @@ class H2(unittest.TestCase):
         self.assertAlmostEqual(out["p"], 1 / 32, delta=0.003)       # 16.7 points but p too high
         self.assertEqual(out["verdict"], "fail")
 
-    def test_unfinished_pairs_wait_then_count_as_zero(self):
+    def test_unfinished_pairs_wait_then_count_as_minus_10(self):
         a, r = pair(29, 30, 0)
         pairs = [pair(i, 18, 15) for i in range(29)] + [(a, r[:1])]
         self.assertEqual(h2(pairs)["verdict"], "incomplete")
         out = h2(pairs, now=DEADLINE + timedelta(days=1))
-        self.assertAlmostEqual(out["mean_gain"], 290 / 30)
+        self.assertAlmostEqual(out["mean_gain"], 280 / 30)
         self.assertEqual((out["unfinished"], out["verdict"]), (1, "pass"))
         self.assertEqual(out["only_one_topic_tested"], ["p29"])
-        self.assertEqual(h2(pairs[:10], now=DEADLINE + timedelta(days=1))["unfinished"], 20)
+        out = h2(pairs[:10], now=DEADLINE + timedelta(days=1))
+        self.assertEqual(out["unfinished"], 20)                     # 20 were never assigned
+        self.assertAlmostEqual(out["mean_gain"], (100 - 200) / 30)
+
+    def test_abandoning_pairs_can_turn_a_pass_into_a_fail(self):
+        after = DEADLINE + timedelta(days=1)
+        self.assertEqual(h2([pair(i, 18, 15) for i in range(23)], now=after)["verdict"], "pass")   # 160 / 30
+        self.assertEqual(h2([pair(i, 18, 15) for i in range(22)], now=after)["verdict"], "fail")   # 140 / 30
 
     def test_results_after_deadline_and_extra_pairs_ignored(self):
         out = h2([pair(99, 30, 0)], now=DEADLINE + timedelta(days=9))
-        self.assertEqual((out["results_after_deadline_ignored"], out["mean_gain"]), (2, 0))
+        self.assertEqual((out["results_after_deadline_ignored"], out["mean_gain"]), (2, -10))
         out = h2([pair(i, 15, 18) for i in range(30)] + [pair(30, 30, 0)])
         self.assertEqual((out["mean_gain"], out["extra_pairs_ignored"]), (-10, 1))
 
@@ -181,16 +198,16 @@ class H2(unittest.TestCase):
                 h2([pair(0, 9, 5, **change)])
 
 
-def economy(emp, wage, years=(2000, 2003, 2006), n=60):
+def economy(emp, wage, years=range(2010, 2026), n=60):
     """Constant yearly growth per occupation, from growth functions of its number."""
-    return {y: {str(c): (20_000 * (1 + emp(c)) ** (y - 2000), 100 * (1 + wage(c)) ** (y - 2000))
+    return {y: {str(c): (20_000 * (1 + emp(c)) ** (y - 2010), 100 * (1 + wage(c)) ** (y - 2010))
                 for c in range(n)} for y in years}
 
 
 class H3(unittest.TestCase):
     def test_useful_signal_passes(self):
         out = s.h3(economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100), draws=500)
-        self.assertEqual((out["test_years"], out["verdict"]), (1, "pass"))
+        self.assertEqual((out["test_years"], out["verdict"]), (10, "pass"))
         self.assertGreater(out["shortage"], out["random_95th_percentile"])
 
     def test_must_beat_momentum(self):
@@ -200,10 +217,9 @@ class H3(unittest.TestCase):
         self.assertEqual((out["shortage"], out["verdict"]), (out["momentum"], "fail"))
 
     def test_must_beat_random_rankings(self):
-        # Every occupation in 2006 grows by noise unrelated to the past
-        data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
-        rng = random.Random(3)
-        data[2006] = {c: (e * rng.uniform(.9, 1.1), w) for c, (e, w) in data[2003].items()}
+        rng, level = random.Random(3), economy(lambda c: 0, lambda c: 0)
+        data = {y: {c: (e * rng.uniform(.9, 1.1), w * rng.uniform(.9, 1.1)) for c, (e, w) in rows.items()}
+                for y, rows in level.items()}                       # noise every year, no trends
         out = s.h3(data, draws=500)
         self.assertLess(out["shortage"], out["random_95th_percentile"])
         self.assertEqual(out["verdict"], "fail")
@@ -224,11 +240,23 @@ class H3(unittest.TestCase):
 
     def test_dropped_occupations_are_shown(self):
         data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
-        del data[2006]["5"]
-        self.assertEqual(s.h3(data, draws=20)["occupations_dropped"], {2003: 1})
+        del data[2016]["5"]
+        dropped = s.h3(data, draws=20)["occupations_dropped"]
+        self.assertEqual(dropped, {y: int(y == 2013) for y in range(2013, 2023)})
 
-    def test_no_test_year(self):
-        self.assertEqual(s.h3({})["verdict"], "incomplete")
+    def test_needs_every_year_from_2010_to_2025(self):
+        full = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
+        for year in (2010, 2017, 2025):
+            out = s.h3({y: rows for y, rows in full.items() if y != year}, draws=20)
+            self.assertEqual(out, {"missing_years": [year], "verdict": "incomplete"})
+        self.assertEqual(len(s.h3({})["missing_years"]), 16)
+        wider = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100, years=range(2005, 2030))
+        self.assertEqual(s.h3(wider, draws=20)["test_years"], 10)       # other years are ignored
+
+    def test_needs_10_usable_test_years(self):
+        data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
+        data[2025] = dict(list(data[2025].items())[:20])                # too few outcomes for 2022
+        self.assertEqual(s.h3(data, draws=20), {"test_years": 9, "verdict": "incomplete"})
 
 
 class Load(unittest.TestCase):

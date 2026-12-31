@@ -2,6 +2,17 @@
 
 No version is frozen yet. PLAN.md is still the version 0.1 draft.
 
+## 2026-12-31, pass-rule fixes
+
+Approved by the owner (option B for all three flaws in `RULE_FLAWS.md`); made by Claude (model version in the
+commit message). No data existed, and the backtest has not been run on real data.
+
+- H1, section 3. Added: AI error must also be at least 10% lower than repeating the last score.
+- H2, section 6. Before: an unfinished pair counts as zero. After: it counts as -10 points. Both topics are graded
+  together and no mark is shown until both are graded.
+- H3, section 3. Added: at least 10 test years, the files required are 2010 to 2025, and the test is US data only.
+- `code/scoring.py`, `code/backtest.py` and the tests follow the new rules. Missing years give "incomplete" and no scores.
+
 ## 2026-12-31, audit
 
 Requested by the owner; made by Claude (model version in the commit message). No data existed, no real data

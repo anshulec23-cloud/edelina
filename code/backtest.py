@@ -1,8 +1,13 @@
-"""Walk-forward backtest of direction-picking rules on BLS OEWS national data."""
+"""Walk-forward backtest of direction-picking rules on BLS OEWS national data (United States only).
+
+Needs one file per year for 2010 to 2025, named oews_2010.csv to oews_2025.csv. Other years are ignored.
+Not to be run on real data before PLAN.md is frozen.
+"""
 import csv, math, statistics as st, sys
 from pathlib import Path
 
 LOOKBACK, HORIZON, TOP_N, MIN_EMP = 3, 3, 20, 10_000
+DATA_YEARS = range(2010, 2026)      # gives the 10 test years 2013 to 2022
 
 def num(s):
     try:
@@ -33,6 +38,10 @@ def load(folder):
             raise ValueError(f"{f.name}: no usable occupations; check the column names")
         data[year] = rows
     return data
+
+def select(data):
+    """The required years only, and a list of those missing."""
+    return ({y: data[y] for y in DATA_YEARS if y in data}, [y for y in DATA_YEARS if y not in data])
 
 def z(xs):
     m, s = st.fmean(xs), st.pstdev(xs) or 1.0
@@ -85,11 +94,14 @@ def run(data):
 
 if __name__ == "__main__":
     try:
-        res = run(load(sys.argv[1] if len(sys.argv) > 1 else "data"))
+        data, missing = select(load(sys.argv[1] if len(sys.argv) > 1 else "data"))
     except ValueError as e:
         sys.exit(f"Cannot run: {e}")
+    if missing:
+        sys.exit(f"Need oews_YEAR.csv for every year {DATA_YEARS[0]}-{DATA_YEARS[-1]}. Missing: {missing}")
+    res = run(data)
     if not res:
-        sys.exit(f"Need files {LOOKBACK} years before and {HORIZON} years after a test year.")
+        sys.exit(f"No test year has more than {TOP_N} usable occupations.")
     for name, rows in res.items():
         print(f"\n{name}")
         for t, ex, rho, dropped in rows:

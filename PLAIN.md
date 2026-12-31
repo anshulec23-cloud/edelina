@@ -25,9 +25,11 @@ with the real mark. The gap is the **error**. This is done 40 times.
 A low error alone proves little, because most people score close to what they scored before. So the AI must beat
 a simple formula that averages your earlier results and gives old ones less weight (the **Beta estimate**).
 
-**To pass:** the AI's average error is at least 10% smaller than the formula's, and luck is an unlikely explanation.
+**To pass:** the AI's average error is at least 10% smaller than the formula's, and also at least 10% smaller than simply
+repeating your last score. Luck must be an unlikely explanation for beating the formula.
 
-- Example: the formula is wrong by 10 points on average. The AI must be wrong by 9 or less.
+- Example: the formula is wrong by 10 points on average. If repeating your last score is
+  wrong by 12, the AI must be wrong by 9 or less: it has to beat the better of the two.
 - **A fail does not mean the AI knows nothing.** In simulation, even an AI that knew your exact level failed
   about 4 times in 10 when your level was steady.
 - If it fails, the AI's picture of you is not used for decisions.
@@ -41,7 +43,7 @@ You learn 60 topics, in 30 pairs of similar difficulty. In each pair:
 2. A separate AI chat writes both tests, 30 questions each. You and the coach never see them early.
 3. You spend equal time on both topics.
 4. Seven days later you take both tests without AI.
-5. A fresh chat marks them without knowing which method was used.
+5. A fresh chat marks both together, without knowing which method was used. You see no mark until both are done.
 
 **To pass:** the AI side wins by at least 5 percentage points on average, and luck is an unlikely explanation.
 
@@ -49,6 +51,8 @@ You learn 60 topics, in 30 pairs of similar difficulty. In each pair:
 - If AI coaching truly adds 10 points, the rule spots it about 8 to 10 times in 10, depending on how well the
   topics are matched (simulation). A true gain of only 5 points would
   be missed at least half the time.
+- **Finish every pair you start.** A pair not finished by the end of week 24 counts as a 10-point loss for the AI side. This
+  stops bad-looking pairs from being quietly dropped.
 - If it fails, you use the fixed method. That is a good outcome too: it is free and
   [well supported by research](https://www.nature.com/articles/s44159-022-00089-1).
 
@@ -66,11 +70,14 @@ search was short and found no study making your exact comparison, so there is no
 
 ## Question 3: does the job signal work?
 
+**This test uses United States data only.** It says nothing directly about Kuwait or any other country.
+
 The signal is called **shortage**. It scores each job by how fast its employment **and** its pay grew over the last
 three years. The idea is that when both rise, employers may be short of people.
 
 A **backtest** checks this on history: stand in an old year, pick the 20 top-scoring jobs, then see what happened
-over the next three years.
+over the next three years. It needs the US files for every year from 2010 to 2025. That allows 10 starting years, 2013 to 2022.
+With fewer, there is no verdict.
 
 **To pass:** those 20 jobs must grow more than
 
@@ -79,7 +86,7 @@ over the next three years.
 
 **What a pass would not mean:**
 
-- The data covers the **United States only**. It says nothing directly about Kuwait or any other country.
+- It cannot tell you which countries need engineers, because it is US-only.
 - It covers all jobs, not only those an engineer can enter.
 - It is about growth in jobs and pay, not whether you would be hired, enjoy the work or get a visa.
 - The US statistics office cautions against comparing years in this data, because job codes and methods change.
@@ -118,8 +125,9 @@ Built-in brakes: university and work come first, and sleep averaging under 7 hou
 
 - **You are one person.** Results are about you, not about people in general.
 - **You know which method you are using.** Your expectations can affect the result.
-- **Three pass rules have flaws.** The worst: if you abandon the study pairs that go badly, the coaching can
-  "pass" with no real benefit. Fixes are proposed in `protocol/RULE_FLAWS.md` and need your decision.
+- **The 10 starting years overlap.** They hold only about 4 separate three-year periods, so the job test is weaker than
+  "10 years" sounds.
+- **Three pass rules had flaws, now fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
 - **Some details are undecided**, such as the exact review schedule. See `protocol/AMBIGUITIES.md`.
 
 ## What is in the folders
@@ -127,7 +135,7 @@ Built-in brakes: university and work come first, and sleep averaging under 7 hou
 | Place | What it holds |
 |---|---|
 | `PLAN.md` | The full plan |
-| `protocol/` | Open questions, rule flaws, change log and blank log sheets |
+| `protocol/` | Open questions, fixed rule flaws, change log and blank log sheets |
 | `human-model/raw/` | Your test results and daily logs. Only you write here. Empty now |
 | `human-model/ledger.md` | AI predictions, results and failures. Empty now |
 | `world/` | Job-market sources and directions. Empty now |
