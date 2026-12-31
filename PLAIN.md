@@ -2,7 +2,7 @@
 
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
-**Status: nothing has started.** The plan is a draft (version 0.2) and is not frozen. Week 1 is planned for Monday 4 January 2027. No one has been measured and no real job data has been
+**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea

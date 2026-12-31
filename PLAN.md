@@ -1,6 +1,6 @@
 # PLAN.md: Project Blank Canvas
 
-Version 0.2, draft, last updated 2026-12-31, after critique. Not frozen until the owner approves the freeze. No data has been collected.
+Version 1.0, frozen on 2026-12-31 with the owner's approval. No data had been collected.
 
 ## 1. Question
 Can AI learn how one person works, study the economy, choose a direction and help that person get there, with evidence for each step?

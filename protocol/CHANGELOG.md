@@ -1,6 +1,11 @@
 # Change log
 
-No version is frozen yet. PLAN.md is the version 0.2 draft.
+**Version 1.0 is frozen.** The frozen copy is `PLAN-v1.0.md` in this folder; never edit it.
+
+## 2026-12-31, version 1.0 frozen
+
+Approved by the owner; made by Claude (model version in the commit message). The text is the version 0.2 draft with only the
+version line changed. No data existed, and the backtest has not been run on real data.
 
 ## 2026-12-31, version 0.2 after the critique
 

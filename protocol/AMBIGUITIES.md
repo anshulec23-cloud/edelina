@@ -1,12 +1,12 @@
 # Ambiguities and assumptions
 
-For PLAN.md version 0.2 (draft), written 2026-12-31 by Claude Opus 5.6. Nothing here changes
+For PLAN.md version 1.0 (frozen), written 2026-12-31 by Claude Opus 5.6. Nothing here changes
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
 Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner approved fixes for all three.
 
-## Update for version 0.2
+## Update for version 1.0
 
 Where this section and an older item below disagree, this section wins.
 
@@ -15,7 +15,8 @@ repeated topics in 39.
 
 **Still open:**
 
-- The maximum loss is 4,000 rupees. *Assumed:* Indian rupees, and one total shared by all directions, not 4,000 each.
+- The maximum loss is 4,000 rupees. It is read as Indian rupees and one total shared by all directions;
+  the owner was told this before approving the freeze.
   The scorer does not apply it; the owner tracks what is left.
 - The 8 skills are not named. Name them before the first test, and do not swap them later. `h1` does not check the names, the number
   of skills or the weekly rhythm.
