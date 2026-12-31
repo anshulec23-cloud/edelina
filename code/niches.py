@@ -1,19 +1,21 @@
 """Check, rank and stress-test the sealed niche scores (protocol/world-research/RULES.md). Prints counts only, never contents.
 
     python code/niches.py check FILE...
-    python code/niches.py rank [--deep] [--root REPO]     writes world/sealed/niches/ranking-scan.csv or ranking-deep.csv
+    python code/niches.py rank [--deep] [--root REPO]     writes ranking-scan.csv and ranking-scan-uneven.csv, or ranking-deep.csv
     python code/niches.py compare [--root REPO]           second scorer against first
 """
 import argparse, csv, random, re, statistics as st, sys
 from pathlib import Path
 
 MEASURES = tuple(f"M{i}" for i in range(1, 8))
+EVENED = ("M1", "M2", "M4")
 MIN_KNOWN, DRAWS, SEED, TOP = 4, 10_000, 0, 10
 SCORE = ("niche_id", "measure", "score", "low", "high", "evidence", "period", "region", "source", "source_date", "url",
          "read_as", "proxy", "confidence", "note")
 COLUMNS = {
     "list": ("niche_id", "role", "field", "name", "definition", "excludes", "mainly_ai", "order"),
-    "batch": SCORE, "second": SCORE, "deep": SCORE,
+    "batch": SCORE, "second": SCORE, "deep": SCORE, "even": SCORE,
+    "matching": ("niche_id", "industry_class", "industry_class_name", "patent_field", "why"),
     "seen": ("niche_id", "in_trend_list", "general_news_hits", "little_discussed", "mainly_ai", "query"),
     "predictions": ("niche_id", "months", "prediction", "measure", "value_now", "value_now_date", "threshold", "trend_would_give",
                     "probability_low", "probability_high", "check_on", "check_source", "would_disprove", "source_url", "read_as"),
@@ -29,7 +31,7 @@ def read(path):
         return tuple(rd.fieldnames or ()), list(rd)
 
 
-def score_problems(rows):
+def score_problems(rows, measures=MEASURES):
     """Problems in score rows, named by niche and measure only."""
     out, seen = [], {}
     for r in rows:
@@ -37,7 +39,7 @@ def score_problems(rows):
         if None in r or None in r.values():
             out.append(f"{where}: wrong number of cells")
             continue
-        if not re.fullmatch(r"N\d{3}", r["niche_id"]) or r["measure"] not in MEASURES:
+        if not re.fullmatch(r"N\d{3}", r["niche_id"]) or r["measure"] not in measures:
             out.append(f"{where}: bad id or measure")
             continue
         if r["measure"] in seen.setdefault(r["niche_id"], set()):
@@ -63,7 +65,7 @@ def score_problems(rows):
             out.append(f"{where}: extract cannot be high confidence")
         if not re.match(r"https?://", r["url"]) or not all(r[k] for k in ("evidence", "period", "region", "source", "source_date")):
             out.append(f"{where}: missing evidence, period, region, source, date or URL")
-    return out + [f"{n}: {len(m)} of 7 measures" for n, m in seen.items() if len(m) != 7]
+    return out + [f"{n}: {len(m)} of {len(measures)} measures" for n, m in seen.items() if len(m) != len(measures)]
 
 
 def problems(path):
@@ -85,7 +87,7 @@ def problems(path):
     if not rows:
         return ["empty"]
     if COLUMNS[kind] is SCORE:
-        return score_problems(rows)
+        return score_problems(rows, EVENED if kind == "even" else MEASURES)
     optional = {"excludes"}
     out = [f"{r['niche_id']}: empty or extra cell" for r in rows
            if None in r or any(not v for k, v in r.items() if k not in optional)]
@@ -169,7 +171,7 @@ def label(share):
     return "robust" if share >= .8 else "moderate" if share >= .5 else "fragile"
 
 
-def load(folder, pattern):
+def load_rows(folder, pattern):
     rows = []
     for f in sorted(folder.glob(pattern)):
         bad = problems(f)
@@ -179,27 +181,58 @@ def load(folder, pattern):
     ids = [(r["niche_id"], r["measure"]) for r in rows]
     if len(set(ids)) != len(ids):
         raise ValueError(f"a niche is scored twice in {pattern}")
-    return table(rows)
+    return rows
+
+
+def load(folder, pattern):
+    return table(load_rows(folder, pattern))
+
+
+def own(rows):
+    """Known scores about the niche itself, not a wider field."""
+    out = {}
+    for r in rows:
+        out[r["niche_id"]] = out.get(r["niche_id"], 0) + (bool(r["score"]) and r["proxy"] == "no")
+    return out
+
+
+def even_out(rows, wide):
+    """Use the common wide figure where the scanner's own score is unknown or itself a proxy (RULES.md, Evening out)."""
+    wide = {(r["niche_id"], r["measure"]): r for r in wide}
+    return [wide.get((r["niche_id"], r["measure"]), r) if not r["score"] or r["proxy"] == "yes" else r for r in rows]
+
+
+def write_ranking(out, rows, pool=None):
+    scores, known = table(rows), own(rows)
+    points, unranked = base_ranking(scores, pool)
+    a, b = stress(scores, pool), stress(scores, pool, vary_scores=True)
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["rank", "niche_id", "base_score", "known_scores", "own_scores", "A_median_rank", "A_rank_5pct", "A_rank_95pct",
+                    "A_share_top10", "A_label", "B_median_rank", "B_rank_5pct", "B_rank_95pct", "B_share_top10"])
+        ranked = order(points, scores)
+        for i, n in enumerate(ranked, 1):
+            w.writerow([i, n, f"{points[n]:.3f}", len(scores[n]), known[n], *(a[n][k] for k in ("median", "low", "high")),
+                        f"{a[n]['top10']:.3f}", label(a[n]["top10"]), *(b[n][k] for k in ("median", "low", "high")),
+                        f"{b[n]['top10']:.3f}"])
+        for n in unranked:
+            w.writerow(["not enough data", n, "", len(scores[n]), known[n]] + [""] * 9)
+    return ranked, len(unranked)
 
 
 def rank(root, deep=False):
     base = root / "world" / "sealed" / "niches"
-    scan = load(base / "scores", "batch-*.csv")
-    scores, pool = (load(base / "scores", "deep-*.csv"), scan) if deep else (scan, None)
-    pool = scan | scores if deep else None
-    points, unranked = base_ranking(scores, pool)
-    a, b = stress(scores, pool), stress(scores, pool, vary_scores=True)
-    out = base / f"ranking-{'deep' if deep else 'scan'}.csv"
-    with open(out, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["rank", "niche_id", "base_score", "known_scores", "A_median_rank", "A_rank_5pct", "A_rank_95pct", "A_share_top10",
-                    "A_label", "B_median_rank", "B_rank_5pct", "B_rank_95pct", "B_share_top10"])
-        for i, n in enumerate(order(points, scores), 1):
-            w.writerow([i, n, f"{points[n]:.3f}", len(scores[n]), *(a[n][k] for k in ("median", "low", "high")), f"{a[n]['top10']:.3f}",
-                        label(a[n]["top10"]), *(b[n][k] for k in ("median", "low", "high")), f"{b[n]['top10']:.3f}"])
-        for n in unranked:
-            w.writerow(["not enough data", n, "", len(scores[n])] + [""] * 9)
-    return {"scored": len(scores), "ranked": len(points), "not_enough_data": len(unranked), "weightings": DRAWS}
+    raw, wide = load_rows(base / "scores", "batch-*.csv"), load_rows(base / "scores", "even-*.csv")
+    scan = even_out(raw, wide)
+    if deep:
+        rows = load_rows(base / "scores", "deep-*.csv")
+        ranked, short = write_ranking(base / "ranking-deep.csv", rows, table(scan) | table(rows))
+        return {"ranked": len(ranked), "not_enough_data": short, "weightings": DRAWS}
+    ranked, short = write_ranking(base / "ranking-scan.csv", scan)
+    plain, plain_short = write_ranking(base / "ranking-scan-uneven.csv", raw)
+    return {"ranked": len(ranked), "not_enough_data": short, "ranked_without_evening": len(plain),
+            "not_enough_data_without_evening": plain_short, "same_in_top_30": len(set(ranked[:30]) & set(plain[:30])),
+            "same_in_top_10": len(set(ranked[:10]) & set(plain[:10])), "weightings": DRAWS}
 
 
 def compare(root):

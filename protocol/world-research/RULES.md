@@ -85,6 +85,19 @@ complete year (2024 or later if it exists, never before 2023).
 - **Mainly about AI:** the product is an AI system, or AI is the main source of demand.
 - At least a third of the scored niches must be both little discussed and not mainly about AI. If not, more are added from the reserve list, in list order.
 
+## Evening out (added 2026-12-31 during wave 1, before any ranking was run)
+
+The scanners filled gaps in M1, M2 and M4 differently: some used figures for the wider industry or patent field, over different years, and others left the score unknown.
+So one agent, who does not see any score, gives every main niche the same three wide figures:
+- M4: the World Intellectual Property Organization (WIPO) technology field closest to the niche, same years for all.
+- M1 and M2: Eurostat investment and persons employed in the closest industry class, same years for all where the data allow.
+
+It first commits its match of each niche to a class and a field, made from the niche list alone. These figures are marked `proxy`. They replace a scanner's score only if
+that score is unknown or is itself a proxy. A figure about the niche itself always stays. The ranking is run both ways. The evened version is the main one and picks the 30; the
+other is reported beside it.
+
+The ranking also shows how many known scores are about the niche itself (`own_scores`), because a niche can reach 4 known scores mostly on wide figures.
+
 ## Ranking
 
 1. A niche is ranked only if at least 4 of the 7 scores are known. Others are listed as "not enough data", never as low.

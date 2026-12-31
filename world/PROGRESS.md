@@ -8,6 +8,7 @@ File names and counts only. **Never write a finding here.** Rules: PLAN.md secti
 2. Find the first stage below that is not done. The log at the end shows which files are saved.
 3. If `.claude/settings.json` already blocks `world/sealed/`, ask the owner before changing it.
 4. Give agents only the brief and their item numbers. Tell the owner progress only.
+5. Agents can be cut off by the account's 5-hour usage limit. Run about five at a time.
 
 Hosts that open with curl: www.bls.gov (some pages), www.worldbank.org, openknowledge.worldbank.org, www.imf.org, www.wto.org, www.fao.org, www.ilo.org,
 www.who.int, unstats.un.org, pubs.usgs.gov, www.itu.int, www.unesco.org, www.bis.org, ec.europa.eu (data service), pmc.ncbi.nlm.nih.gov (some pages), api.openalex.org,
@@ -21,7 +22,8 @@ eutils.ncbi.nlm.nih.gov, api.crossref.org, export.arxiv.org, api.worldbank.org, 
 | A. 28 industry entries, challenged and answered | `sealed/entry-01.md` to `entry-28.md` | done |
 | 1a. Niche list fixed | `niches/list.csv` | done |
 | 1b. Scan and score every main niche, in batches of 7 by list order | `niches/scores/batch-NN.csv`, `seen-NN.csv` | in progress |
-| 1c. Blind second scorer, 12 random niches | `niches/scores/second-NN.csv`, then `python code/niches.py compare` | not started |
+| 1b2. One common method for M1, M2, M4 (see "Evening out" in the rules) | `niches/matching.csv`, `scores/even-NN.csv` | in progress |
+| 1c. Blind second scorer, 12 random niches | `niches/scores/second-NN.csv`, then `python code/niches.py compare` | in progress |
 | 1d. Rank the scan, take the top 30 | `python code/niches.py rank` | not started |
 | 2. Study 30 in depth and score again | `niches/deep/NNN.md`, `scores/deep-NNN.csv`, then `rank --deep` | not started |
 | 3a. Attack the top 10, answer, rank again | `niches/attack/NNN.md` | not started |

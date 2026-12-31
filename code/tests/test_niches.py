@@ -71,6 +71,18 @@ class Ranking(unittest.TestCase):
         self.assertEqual([x.label(v) for v in (.8, .79, .5, .49)], ["robust", "moderate", "moderate", "fragile"])
 
 
+class EveningOut(unittest.TestCase):
+    def test_wide_figures_replace_only_unknowns_and_proxies(self):
+        rows = niche("N001", (5, 4, 3, None, 3, 3, 3))
+        rows[1] |= dict(proxy="yes", low="3", high="5")
+        wide = [row("N001", m, "1", "0", "2", proxy="yes") for m in x.EVENED]
+        out = x.table(x.even_out(rows, wide))["N001"]
+        self.assertEqual([out[m][0] for m in x.MEASURES], [5, 1, 3, 1, 3, 3, 3])
+        self.assertEqual(x.own(x.even_out(rows, wide)), {"N001": 5})
+        self.assertEqual(x.score_problems(wide, x.EVENED), [])
+        self.assertEqual(x.score_problems(wide[:2], x.EVENED), ["N001: 2 of 3 measures"])
+
+
 class Files(unittest.TestCase):
     def test_rank_and_compare_print_no_contents(self):
         with tempfile.TemporaryDirectory() as d:
@@ -85,6 +97,7 @@ class Files(unittest.TestCase):
                 x.main(["compare", "--root", d])
             self.assertNotIn("N001", out.getvalue())
             ranking = (scores.parent / "ranking-scan.csv").read_text()
+            self.assertTrue((scores.parent / "ranking-scan-uneven.csv").exists())
             self.assertIn("1,N001,4.000", ranking)
             self.assertIn("not enough data,N002", ranking)
             self.assertIn("1,N001,1.000", (scores.parent / "ranking-deep.csv").read_text())
