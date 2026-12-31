@@ -28,6 +28,17 @@ every niche, whether you expect high or low scores. Find the figure first, then 
   These usually describe a wider field, so mark `proxy`.
 - Trend lists for the "little discussed" check: `world/sealed/niches/trend-lists.md`.
 
+**Studying a niche (wave 2).** Do not look at any `ranking-*.csv`. Your niches are in `wave2.csv` under your agent number.
+1. Start from the niche's rows in `scores/batch-*.csv` and `scores/even-*.csv`. Treat them as leads to check, not as facts. Open or search for every source again.
+2. Write `deep/NNN.md` (NNN = the number in the niche_id) with these headings: `## 1. Value chain`, `## 2. Money` (size, who pays, prices, margins, investment), `## 3. Bottlenecks`,
+   `## 4. Who profits` (which step keeps the margin, who loses), `## 5. Entry barriers`, `## 6. Case for and against` (equal length), `## 7. Gaps`, `## 8. Sources`.
+   Sections 1 to 5 are tables: `ID | Claim | Range and unit | Period and region | Source | Read as | Confidence, and why | What would change it`, 3 to 6 rows each. "Read as" is
+   `full`, `calculated` or `extract` for every claim, so claims seen only as search summaries are marked. Sources: `ID | Publisher and title | Published | Accessed | Read as | Kind | URL`,
+   at least 10, one document per row.
+3. Write `scores/deep-NNN.csv` with all seven measures scored again by the bands in RULES.md. Prefer figures about the niche itself. If nothing better exists for M1, M2 or M4,
+   copy the `even-*.csv` row. Look as hard for evidence that lowers a score as for evidence that raises it. A score that no longer stands up becomes lower or unknown.
+4. Save both files together, then start the next niche. About 15 to 25 look-ups per niche.
+
 **Files**, all in `world/sealed/niches/`
 - `list.csv`: niche_id (N001...), role (main or reserve), field, name, definition, excludes, mainly_ai (yes/no), order. Fixed before scoring.
 - `scores/batch-NN.csv` (wave 1), `scores/second-NN.csv` (second scorer), `scores/deep-NNN.csv` (waves 2 and 3, one per niche): one row for each of M1 to M7:

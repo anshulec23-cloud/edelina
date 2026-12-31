@@ -21,11 +21,11 @@ eutils.ncbi.nlm.nih.gov, api.crossref.org, export.arxiv.org, api.worldbank.org, 
 | 0. Rules committed | `protocol/world-research/` | done |
 | A. 28 industry entries, challenged and answered | `sealed/entry-01.md` to `entry-28.md` | done |
 | 1a. Niche list fixed | `niches/list.csv` | done |
-| 1b. Scan and score every main niche, in batches of 7 by list order | `niches/scores/batch-NN.csv`, `seen-NN.csv` | in progress |
-| 1b2. One common method for M1, M2, M4 (see "Evening out" in the rules) | `niches/matching.csv`, `scores/even-NN.csv` | in progress |
+| 1b. Scan and score every main niche, in batches of 7 by list order | `niches/scores/batch-NN.csv`, `seen-NN.csv` | done |
+| 1b2. One common method for M1, M2, M4 (see "Evening out" in the rules) | `niches/matching.csv`, `scores/even-NN.csv` | done |
 | 1c. Blind second scorer, 12 random niches | `niches/scores/second-NN.csv`, then `python code/niches.py compare` | in progress |
-| 1d. Rank the scan, take the top 30 | `python code/niches.py rank` | not started |
-| 2. Study 30 in depth and score again | `niches/deep/NNN.md`, `scores/deep-NNN.csv`, then `rank --deep` | not started |
+| 1d. Rank the scan, take the top 30 | `python code/niches.py rank` | done |
+| 2. Study 30 in depth and score again | list and agent numbers in `niches/wave2.csv`; `niches/deep/NNN.md`, `scores/deep-NNN.csv`, then `rank --deep` | in progress |
 | 3a. Attack the top 10, answer, rank again | `niches/attack/NNN.md` | not started |
 | 3b. Predictions for the final top 10 | `niches/predictions/NNN.csv` | not started |
 | 4. Turn on the read block, open the pull request | `.claude/settings.json` | not started |
