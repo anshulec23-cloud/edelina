@@ -1,6 +1,6 @@
 # PLAN.md: Project Blank Canvas
 
-Version 0.1, draft. Not frozen until the owner approves it after critique.
+Version 0.1, draft, last updated 2026-12-31. Not frozen until the owner approves it after critique. No data has been collected.
 
 ## 1. Question
 Can AI learn how one person works, study the economy, choose a direction and help that person get there, with evidence for each step?
@@ -35,7 +35,7 @@ Can AI learn how one person works, study the economy, choose a direction and hel
 ## 6. H2 procedure
 1. Choose two topics of similar difficulty. A coin flip assigns the method.
 2. A separate chat writes both tests, 30 items each, before study starts. It is not told which topic has which method. Neither the subject nor the coach sees the tests.
-3. Give both equal study time.
+3. Give both equal study time. The minutes per topic are not set yet; the owner sets them before the freeze.
 4. Test 7 days later without AI.
 5. A fresh chat grades both topics of a pair together, without knowing the methods.
 6. All 30 assigned pairs are analysed. A pair that breaks this procedure counts as its actual difference or zero, whichever is lower. A pair not finished by the end of week 24 counts as -10 points. No mark is shown to the subject until both topics of the pair are graded.
@@ -51,14 +51,15 @@ Outsiders pay for, use or select the subject's work, and prediction error has fa
 
 ## 9. Files
     PLAN.md
-    protocol/        frozen versions and change log
+    PLAIN.md         the plan explained for a beginner
+    protocol/        frozen versions, change log, open questions, rule flaws, log templates
     human-model/
       CLAUDE.md      rules
       raw/           tests and daily logs
       wiki/          claims with evidence and confidence
       ledger.md      predictions, results, failures
     world/           sources and direction estimates
-    code/            backtest.py and scoring
+    code/            backtest.py, scoring.py, rule_checks.py and tests
 
 Keep the repository private. Record the date and model version for every output.
 

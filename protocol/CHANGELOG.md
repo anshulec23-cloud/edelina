@@ -2,6 +2,13 @@
 
 No version is frozen yet. PLAN.md is still the version 0.1 draft.
 
+## 2026-12-31, PLAN.md tidy-up
+
+Requested by the owner; made by Claude (model version in the commit message). No rule changed.
+
+- Added the update date, the current file list (section 9) and a note that study minutes per topic are still
+  unset (section 6, step 3).
+
 ## 2026-12-31, pass-rule fixes
 
 Approved by the owner (option B for all three flaws in `RULE_FLAWS.md`); made by Claude (model version in the
