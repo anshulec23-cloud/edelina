@@ -23,7 +23,7 @@ Can AI learn how one person works, study the economy, choose a direction and hel
 - Skill: success rate theta ~ Beta(a, b), from Beta(1, 1). Each result is weighted by 0.9^(age in weeks). a adds weighted correct answers, b adds weighted wrong ones.
 - Direction j: V_j = p_j * B_j - C_j. B and C are in the same money units over a stated period. Use ranges, run 10,000 draws and count how often each option ranks first.
 - "Carry on as now" is always an option and scores zero. B and C are measured against it.
-- Loss gate: a direction whose worst-case loss is above the owner's limit is out, whatever its V_j. Maximum loss beyond the Claude subscription: **___ (the owner fills this in before the freeze)**.
+- Loss gate: the most the owner can lose, beyond the Claude subscription, is 4,000 Indian rupees in total for the whole project. A direction whose worst-case loss is above what is left of that is out, whatever its V_j.
 - p_j is a guess until tests narrow it. Label it as one.
 
 ## 5. Stages

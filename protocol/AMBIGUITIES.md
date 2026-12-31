@@ -15,7 +15,8 @@ repeated topics in 39.
 
 **Still open:**
 
-- **The maximum loss is blank.** The owner must set it before the freeze. The scorer does not apply it.
+- The maximum loss is 4,000 rupees. *Assumed:* Indian rupees, and one total shared by all directions, not 4,000 each.
+  The scorer does not apply it; the owner tracks what is left.
 - The 8 skills are not named. Name them before the first test, and do not swap them later. `h1` does not check the names, the number
   of skills or the weekly rhythm.
 - Nobody is named to write the H1 tests. The coach may not see them, so a separate chat is needed, as in H2.

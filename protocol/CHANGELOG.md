@@ -12,7 +12,8 @@ has not been run on real data. **No pass rule was loosened.** -10 remains the ma
   the tests are written. The finished-pairs average is reported but cannot change the verdict.
 - H3: outcome and job rules written down. **Stricter:** it must also pass with only the jobs whose code did not change.
 - Directions: "carry on as now" always included at zero; loss gate; pass marks name an outside event, a number and a date.
-- Dates and limits set by the owner: start 4 January 2027, 10 hours a week, no planned break. **The maximum loss is still blank.**
+- Dates and limits set by the owner: start 4 January 2027, 10 hours a week, no planned break, and a maximum loss of
+  4,000 Indian rupees in total beyond the Claude subscription.
 - Stop rules, success measure in week 50, scope of conclusions, and no rule changes after the first real result.
 - `code/scoring.py`: `h1` counts only 20-question tests taken by the end of week 8. `h2` treats wrong study time, an early coin flip or a
   repeated topic as a broken pair, and its deadline is now fixed in the code instead of typed in. `h3` runs twice and

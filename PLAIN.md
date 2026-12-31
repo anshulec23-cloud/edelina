@@ -116,8 +116,9 @@ A direction is a possible path, such as a kind of job or product. Each gets a ro
 These are guesses given as ranges. The computer draws 10,000 combinations and counts how often each direction comes
 first. **This formula is not tested by anything in the project.** Treat it as a thinking aid.
 
-"Carry on as now" is always one of the options and scores zero. Any direction that could lose more than your limit
-is out, however good its value looks. **You still have to set that limit; it is blank in `PLAN.md`.**
+"Carry on as now" is always one of the options and scores zero. Your loss limit is 4,000 Indian rupees in total, on top of
+your Claude subscription. All three directions share it. Any direction that could lose more than what is left is out, however good its
+value looks.
 
 Each direction also needs a pass mark that names an outside event, a number and a date. For example: "two paying customers by
 1 May 2027".
@@ -153,7 +154,7 @@ and that is acceptable: you then use the fixed method.
   "10 years" sounds.
 - **Passing all three questions would not prove the whole idea.** It would not show that AI can pick and deliver a good career.
 - **Four pass-rule flaws were found and fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
-- **Some details are undecided**, such as your loss limit and the names of the 8 skills. See `protocol/AMBIGUITIES.md`.
+- **Some details are undecided**, such as the names of the 8 skills. See `protocol/AMBIGUITIES.md`.
 
 ## What is in the folders
 
