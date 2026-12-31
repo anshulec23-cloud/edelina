@@ -1,6 +1,6 @@
 # PLAN.md: Project Blank Canvas
 
-Version 1.1, frozen on 2026-12-31 with the owner's approval. It replaces version 1.0 and adds an exploratory user profile (section 11); H1, H2, H3 and their pass rules are unchanged. No data had been collected.
+Version 1.2, frozen on 2026-12-31 at the owner's instruction. It replaces version 1.1 and allows a sealed, neutral world map to be made before the profile report (section 12); H1, H2, H3 and their pass rules are unchanged. No data had been collected.
 
 ## 1. Question
 Can AI learn how one person works, study the economy, choose a direction and help that person get there, with evidence for each step?
@@ -31,9 +31,9 @@ Week 1 starts on Monday 4 January 2027. All project work together is at most 10 
 
 | Weeks | Work | Exit condition |
 |---|---|---|
-| 0 | Critique, fix, freeze | Owner approves |
+| 0 | Critique, fix, freeze. AI agents may start the sealed world map (section 12) | Owner approves |
 | 1-6 | Measure the subject: H1 tests and user profile (section 11) | Baseline skills, hours and sleep; profile report |
-| 7-8 | Only after the profile report: map the economy, backtest, choose directions. Finish H1 (make-up tests until week 8) | Three unlike directions, each with a pass mark |
+| 7-8 | Only after the profile report: open the sealed map, check and update it, backtest, choose directions. Finish H1 (make-up tests until week 8) | Three unlike directions, each with a pass mark |
 | 9-20 | Test all three; run H2 (30 pairs, 2 a week, weeks 9-23) | Pick one, or none |
 | 21-52 | Build the chosen direction; finish H2 (last tests in week 24) | Monthly review |
 
@@ -71,6 +71,7 @@ Passing H1, H2 and H3 does not answer the whole question in section 1. One subje
       wiki/          claims with evidence and confidence, including the profile report
       ledger.md      predictions, study plans, results, failures
     world/           sources and direction estimates
+      sealed/        world map, closed until the owner has checked the profile report (section 12)
     code/            backtest.py, scoring.py, user_profile.py, rule_checks.py and tests
 
 Keep the repository private. Record the date and model version for every output.
@@ -86,8 +87,11 @@ Keep the repository private. Record the date and model version for every output.
 ### Judge (Claude Fable 5.2, or a fresh Opus session)
 > You get PLAN.md and the Critic's report. Decide for each criticism: accept or reject, with evidence. Mark what is unresolved. Propose exact text changes. Do not approve the plan yourself.
 
+### Map makers and challenger (any time, sealed)
+> Follow section 12. Describe each industry from cited sources, with dates and ranges. A separate agent challenges every entry. No rankings and no career advice. Write only in `world/sealed/` and report only progress.
+
 ### Researcher (weeks 7-8, only after the profile report)
-> Map value chains from raw inputs to customers across all fields and countries. Screen broadly, then study the strongest candidates. Cite a source and date for each number, give ranges and state what would change your view.
+> Start from the sealed map and update it. Map value chains from raw inputs to customers across all fields and countries. Screen broadly, then study the strongest candidates. Cite a source and date for each number, give ranges and state what would change your view.
 
 ### Coach (from stage 1)
 > Before each test, record your predicted score in the ledger. Never look at a test before the subject has taken it. Teach using only the assigned method. Never edit raw data. Report failures plainly.
@@ -111,4 +115,15 @@ It describes how the subject works. It has no pass rule and changes nothing in H
 
 **Report.** By the end of week 6 (14 February 2027) a chat that made no H1 predictions writes `human-model/wiki/profile-week-6.md` from the template. Each claim gives its evidence, confidence, another possible explanation and what would disprove it. Confidence is medium only with at least 5 observations (5 in each group, if groups are compared) and the same pattern in weeks 1-3 and 4-6; otherwise it is low. High is not used. Missing data is reported as "not enough data".
 
-**Use.** Market research, the backtest and direction choice start only after the owner has checked the report. If it is late, they wait; H1 and H2 dates do not move. The profile may suggest directions to look at. It never sets p_j, B_j, C_j, a pass mark or a gate. The AI that makes H1 predictions does not see profile logs or the report until H1 is finished. If H1 fails, section 7 still applies: AI does not use the profile for decisions, though the owner may read it.
+**Use.** Market research, the backtest and direction choice start only after the owner has checked the report. The one exception is the sealed map in section 12. If it is late, they wait; H1 and H2 dates do not move. The profile may suggest directions to look at. It never sets p_j, B_j, C_j, a pass mark or a gate. The AI that makes H1 predictions does not see profile logs or the report until H1 is finished. If H1 fails, section 7 still applies: AI does not use the profile for decisions, though the owner may read it.
+
+## 12. Sealed world map
+AI agents may map the world's industries before the profile report, so that weeks 7-8 start with checked material. It changes nothing in H1, H2 or H3.
+
+**Seal.** The map stays in `world/sealed/`. Until the owner has checked the profile report, only the agents that make or challenge the map may open it. The owner, the coach, the AI that makes H1 predictions, the chats that write or grade tests and the chat that writes the profile report may not. Those agents tell the owner only about progress, never about findings. The owner records the date of opening in the ledger. If someone sees part of the map early, that is recorded in the ledger under Failures, and the profile report names it as another possible explanation.
+
+**Neutral.** The map covers the whole economy in the order of the United Nations industry classification (ISIC), so that neither the choice nor the order carries a message. It holds no rankings, no scores, no career advice, nothing about the subject, and no p_j, B_j, C_j or V_j. The agents are told nothing about the subject.
+
+**Content.** At least 20 industries worldwide. Each entry covers money flow, investment, bottlenecks, shortages, entry barriers and emerging technology. Each figure has a source, a date and a range, and each claim says what would change it. A separate agent challenges each entry, and both the challenge and the answer are kept. Each entry is saved as soon as it is finished.
+
+**Limits.** The map does not use the BLS files that H3 needs and does not run the backtest. It goes out of date, so the Researcher checks it again in weeks 7-8. The seal is a rule, not a lock: the owner can open the files at any time.

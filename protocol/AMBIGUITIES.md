@@ -1,10 +1,21 @@
 # Ambiguities and assumptions
 
-For PLAN.md version 1.1, written 2026-12-31 by Claude Opus 5.6. Nothing here changes
+For PLAN.md version 1.2, written 2026-12-31 by Claude Opus 5.6. Nothing here changes
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
 Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner approved fixes for all three.
+
+## Update for version 1.2: the sealed world map
+
+- "Until the profile report is done" is read as: until the owner has checked it, the same gate as for market research.
+- The seal is wider than the owner asked. It also covers the H1 predictor and the chats that write or grade tests, because
+  economics/finance is a tested skill and textiles is a probe topic.
+- **The seal is not a lock.** The files are plain text in the owner's repository. The text could also appear in the working steps of the
+  session that made the map, so do not open those, and do not let a coach or profile chat search past sessions.
+- H1 make-up tests run until the end of week 8, so the owner may read the map before a late economics/finance test. *Suggested:* take that
+  skill's make-up tests before opening the map.
+- "Neutral" is judged by a separate agent. Agents built on the same kind of model can share blind spots, so their agreement is not evidence.
 
 ## Update for version 1.1: the user profile
 

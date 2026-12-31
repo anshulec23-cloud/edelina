@@ -1,0 +1,2 @@
+# Hides the sealed world map in diffs and pull requests (PLAN.md section 12).
+world/sealed/** -diff linguist-generated

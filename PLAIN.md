@@ -2,8 +2,8 @@
 
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
-**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Version 1.1,
-frozen the same day, adds a profile of how you work. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
+**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Two versions
+frozen the same day followed: 1.1 adds a profile of how you work, and 1.2 allows a sealed map of the world's industries. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea
@@ -132,7 +132,12 @@ it wrong. "High" confidence is not allowed, because six weeks is short.
 **How rough is it?** Five probes with 10-question tests can put your average learning speed about 20 points off either way, from
 question luck alone (an estimate, assuming scores near 65% and independent questions). Treat it as a hint, not a measurement.
 
-Market research starts only after you have checked the report. The report can suggest directions to look at, but it cannot choose one.
+Market research starts only after you have checked the report, with one exception. AI agents may already make a **sealed map** of at least 20
+industries: where money flows, investment, bottlenecks, shortages, barriers and new technology. It has no rankings and no career advice.
+You, the coach and the profile chat do not open it until you have checked the report, because knowing what is in it could change what you
+choose, enjoy or score. The seal is a promise, not a lock.
+
+The report can suggest directions to look at, but it cannot choose one.
 
 ## Choosing a direction
 
@@ -166,7 +171,7 @@ citizenship, money and time can still rule out an option.
 **Your limit is 10 hours a week for everything.** Estimated use, not counting time to set up tests:
 
 - Weeks 1-6: 8 skill tests a week. At 20 minutes each, about 2.7 hours. The profile adds at most 1 hour 50 minutes, so about 4.5 hours in all.
-- Weeks 7-8: market research now has 2 weeks instead of 4, so it must be narrower or use more of your 10 hours.
+- Weeks 7-8: market research has 2 weeks instead of 4. The sealed map gives it a head start, but it must be checked again.
 - Weeks 9-23: 4 topics at 45 minutes and 4 tests at about 30 minutes, so about 5 hours a week, or 75 hours in all.
   That leaves about 5 hours a week for all three directions.
 
@@ -192,7 +197,7 @@ and that is acceptable: you then use the fixed method.
 | `protocol/` | Open questions, fixed rule flaws, change log and blank log sheets |
 | `human-model/raw/` | Your test results and daily logs. Only you write here. Empty now |
 | `human-model/ledger.md` | AI predictions, probe topics, study plans, results and failures. Empty now |
-| `world/` | Job-market sources and directions. Empty now |
+| `world/` | Job-market sources and directions. `world/sealed/` holds the map: do not open it yet |
 | `code/` | Programs that apply the pass rules, with tests |
 
 To check the programs on made-up data: `python -m unittest discover -s code/tests`

@@ -1,7 +1,22 @@
 # Change log
 
-**Version 1.1 is frozen** and replaces version 1.0. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`);
-never edit them.
+**Version 1.2 is frozen** and replaces version 1.1. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`,
+`PLAN-v1.2.md`); never edit them.
+
+## 2026-12-31, version 1.2: sealed world map
+
+Requested by the owner; wording by Claude (model version in the commit message). No data had been collected, so the rule against
+changes after the first real result is not broken. **Sections 1, 2, 3, 4, 6, 7 and 8 are word for word the same as in version 1.1**, and
+no code that scores H1, H2 or H3 changed. A test compares the copies.
+
+- New section 12: AI agents may map at least 20 industries now, in `world/sealed/`. Nobody else opens it until the owner has checked the
+  profile report.
+- Section 5 (weeks 0 and 7-8), section 9 (file list), section 10 (new map-maker role; the Researcher starts from the map) and section 11
+  (one exception sentence) follow from that.
+- The ledger has a line for the opening date. `human-model/CLAUDE.md` bars the coach and the profile chat from the folder.
+- `world/README.md` explains the seal. `.gitattributes` hides the folder's text in pull requests, and `.claude/settings.json`
+  stops Claude Code from reading it.
+- Added `protocol/evidence/measurement-review.md`, a review of ways to measure interest, retention and learning. It changes no rule.
 
 ## 2026-12-31, skills and probe topics named
 
