@@ -2,7 +2,7 @@
 
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
-**Status: nothing has started.** The plan is a draft. No one has been measured and no real job data has been
+**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea
@@ -22,6 +22,10 @@ exists. That fixing is called the **freeze**. Without it, it is easy to move the
 Before each test, the AI writes down the score it expects, such as 0.65 for 65%. Afterwards the guess is compared
 with the real mark. The gap is the **error**. This is done 40 times.
 
+You take one 20-question test a week in each of 8 skills, for 6 weeks. The first test in each skill only sets a starting
+point, so the other 5 weeks give 8 x 5 = 40 predictions. A missed test can be made up until 28 February 2027. Fewer than 40 by then
+means no result, which is not a pass. The study tests in question 2 do not count here.
+
 A low error alone proves little, because most people score close to what they scored before. So the AI must beat
 a simple formula that averages your earlier results and gives old ones less weight (the **Beta estimate**).
 
@@ -36,13 +40,14 @@ repeating your last score. Luck must be an unlikely explanation for beating the 
 
 ## Question 2: does AI coaching help?
 
-You learn 60 topics, in 30 pairs of similar difficulty. In each pair:
+You learn 60 topics, in 30 pairs of similar difficulty. The two topics share no content, and no topic is used twice. In each pair:
 
-1. A coin decides which topic gets the AI-chosen method. The other gets the fixed method: testing yourself, with
-   reviews spread over time.
-2. A separate AI chat writes both tests, 30 questions each. You and the coach never see them early.
-3. You spend equal time on both topics.
-4. Seven days later you take both tests without AI.
+1. A separate AI chat writes both tests, 30 questions each. You and the coach never see them early.
+2. Then a coin decides which topic gets the AI-chosen method. The other gets the fixed method: three 15-minute
+   sessions on days 1, 3 and 5, mostly testing yourself.
+3. You study each topic for 45 minutes in total, with the same materials and tools. The AI may change only the order,
+   explanations, practice questions and timing. It writes its plan down first.
+4. Seven days after your last session on a topic, you take its test without AI. For the fixed method that is day 12.
 5. A fresh chat marks both together, without knowing which method was used. You see no mark until both are done.
 
 **To pass:** the AI side wins by at least 5 percentage points on average, and luck is an unlikely explanation.
@@ -51,8 +56,9 @@ You learn 60 topics, in 30 pairs of similar difficulty. In each pair:
 - If AI coaching truly adds 10 points, the rule spots it about 8 to 10 times in 10, depending on how well the
   topics are matched (simulation). A true gain of only 5 points would
   be missed at least half the time.
-- **Finish every pair you start.** A pair not finished by the end of week 24 counts as a 10-point loss for the AI side. This
-  stops bad-looking pairs from being quietly dropped.
+- **Finish every pair you start.** A pair not finished by 20 June 2027 (the end of week 24) counts as a 10-point loss
+  for the AI side. This stops bad-looking pairs from being quietly dropped. The average of finished pairs is also shown, but it
+  cannot change the result.
 - If it fails, you use the fixed method. That is a good outcome too: it is free and
   [well supported by research](https://www.nature.com/articles/s44159-022-00089-1).
 
@@ -73,7 +79,7 @@ search was short and found no study making your exact comparison, so there is no
 **This test uses United States data only.** It says nothing directly about Kuwait or any other country.
 
 The signal is called **shortage**. It scores each job by how fast its employment **and** its pay grew over the last
-three years. The idea is that when both rise, employers may be short of people.
+three years. The idea is that when both rise, employers may be short of people. But it measures growth, so a pass does not prove a shortage.
 
 A **backtest** checks this on history: stand in an old year, pick the 20 top-scoring jobs, then see what happened
 over the next three years. It needs the US files for every year from 2010 to 2025. That allows 10 starting years, 2013 to 2022.
@@ -83,6 +89,14 @@ With fewer, there is no verdict.
 
 - the 20 picked by employment growth alone (**momentum**), and
 - 95% of 10,000 random picks.
+
+**They must do this twice:** once with all jobs, and once without the jobs whose codes were split, merged or changed. The US
+statistics office brought in new job definitions between 2019 and 2021. That can look like steady growth. In simulation, with 5% of jobs
+redefined, a useless signal passed 7% to 50% of the time without this second check and about 5% with it. How big
+the real effect is, nobody has measured here. The check will not catch every changed definition.
+
+Growth here means employment times typical pay, compared with the average job. Jobs without the same code in all three years needed are
+left out and counted.
 
 **What a pass would not mean:**
 
@@ -102,6 +116,13 @@ A direction is a possible path, such as a kind of job or product. Each gets a ro
 These are guesses given as ranges. The computer draws 10,000 combinations and counts how often each direction comes
 first. **This formula is not tested by anything in the project.** Treat it as a thinking aid.
 
+"Carry on as now" is always one of the options and scores zero. Your loss limit is 4,000 Indian rupees in total, on top of
+your Claude subscription. All three directions share it. Any direction that could lose more than what is left is out, however good its
+value looks.
+
+Each direction also needs a pass mark that names an outside event, a number and a date. For example: "two paying customers by
+1 May 2027".
+
 "No country limits" means every country is considered. It does not remove real barriers: visas, licences,
 citizenship, money and time can still rule out an option.
 
@@ -110,16 +131,20 @@ citizenship, money and time can still rule out an option.
 | Weeks | What happens |
 |---|---|
 | 0 | You review and approve the plan (freeze) |
-| 1-4 | Your starting skills, study hours and sleep are measured |
-| 5-8 | Job market mapped, backtest run, three different directions chosen |
+| 1-4 (from 4 January 2027) | Your starting skills, study hours and sleep are measured; skill tests start |
+| 5-8 | Skill tests finish; job market mapped, backtest run, three different directions chosen |
 | 9-20 | Try all three directions; study 2 topic pairs a week |
-| 21-52 | Build the chosen direction; finish the last pairs by week 24 |
+| 21-52 | Build the chosen direction; finish the last pairs by week 24; one last test per skill in week 50 |
 
-**The study test is the big cost.** Two pairs a week is 4 topics and 4 tests. If each topic takes 1 hour and each
-test 30 minutes, that is about 6 hours a week for 15 weeks, or 90 hours. This is an estimate; the plan does not set
-study time. Decide whether you can afford it alongside your final year **before** the freeze.
+**Your limit is 10 hours a week for everything.** Estimated use, not counting time to set up tests:
 
-Built-in brakes: university and work come first, and sleep averaging under 7 hours in a week means doing less.
+- Weeks 1-6: 8 skill tests a week. At 20 minutes each, about 2.7 hours.
+- Weeks 9-23: 4 topics at 45 minutes and 4 tests at about 30 minutes, so about 5 hours a week, or 75 hours in all.
+  That leaves about 5 hours a week for all three directions.
+
+Built-in brakes: university and work come first, and sleep averaging under 7 hours in a week means doing less. When time is
+short, cut direction work first, then study pairs. You can stop at any time, for any reason. Dropped pairs may make question 2 fail,
+and that is acceptable: you then use the fixed method.
 
 ## Known weak points
 
@@ -127,8 +152,9 @@ Built-in brakes: university and work come first, and sleep averaging under 7 hou
 - **You know which method you are using.** Your expectations can affect the result.
 - **The 10 starting years overlap.** They hold only about 4 separate three-year periods, so the job test is weaker than
   "10 years" sounds.
-- **Three pass rules had flaws, now fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
-- **Some details are undecided**, such as the exact review schedule. See `protocol/AMBIGUITIES.md`.
+- **Passing all three questions would not prove the whole idea.** It would not show that AI can pick and deliver a good career.
+- **Four pass-rule flaws were found and fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
+- **Some details are undecided**, such as the names of the 8 skills. See `protocol/AMBIGUITIES.md`.
 
 ## What is in the folders
 
@@ -137,7 +163,7 @@ Built-in brakes: university and work come first, and sleep averaging under 7 hou
 | `PLAN.md` | The full plan |
 | `protocol/` | Open questions, fixed rule flaws, change log and blank log sheets |
 | `human-model/raw/` | Your test results and daily logs. Only you write here. Empty now |
-| `human-model/ledger.md` | AI predictions, results and failures. Empty now |
+| `human-model/ledger.md` | AI predictions, study plans, results and failures. Empty now |
 | `world/` | Job-market sources and directions. Empty now |
 | `code/` | Programs that apply the pass rules, with tests |
 

@@ -11,6 +11,7 @@ From PLAN.md. If the two differ, PLAN.md wins.
 - Existing study and work obligations come first.
 - Record a predicted score in `ledger.md` before each test. Never change it afterwards.
 - Never look at a test before the subject has taken it.
-- Teach using only the assigned method.
+- Teach using only the assigned method. For the AI method, write the plan in `ledger.md` before study starts. Only the
+  order, explanations, practice questions and timing may differ from the fixed method.
 - Report failures plainly, and record the date and model version for every output.
-- If average sleep is below 7 hours in a week, reduce workload.
+- If average sleep is below 7 hours in a week, reduce workload: direction work first, then H2. The subject can stop at any time.

@@ -1,7 +1,6 @@
 """Score the hypotheses and estimates defined in PLAN.md. Standard library only.
 
-    python code/scoring.py skill|h1|sleep|directions [--root REPO]
-    python code/scoring.py h2 --deadline TIME
+    python code/scoring.py skill|h1|h2|sleep|directions [--root REPO]
     python code/scoring.py h3 --data FOLDER
     python -m unittest discover -s code/tests
 
@@ -15,13 +14,17 @@ from pathlib import Path
 
 import backtest
 
+START = datetime(2027, 1, 4, tzinfo=timezone(timedelta(hours=3)))     # a Monday, Kuwait time
+H1_DEADLINE, H2_DEADLINE = (START + timedelta(weeks=w, seconds=-1) for w in (8, 24))   # last second of the week
 DECAY = 0.9                                  # per week of age
 H1_N, H1_MAX_RATIO, H1_ALPHA = 40, 0.9, 0.05  # AI error at least 10% lower than both baselines
-H2_PAIRS, H2_ITEMS, H2_DELAY_DAYS = 30, 30, 7
+H1_ITEMS = 20
+H2_PAIRS, H2_ITEMS, H2_DELAY_DAYS, H2_MINUTES = 30, 30, 7, 45
 H2_MIN_GAIN, H2_ALPHA = 5, 0.025             # percentage points; one-sided p
 H2_UNFINISHED = -10                          # points for a pair not finished by the deadline
 H3_PERCENTILE, H3_MIN_YEARS = 0.95, 10
 DRAWS, MIN_SLEEP, SIGN_FLIPS = 10_000, 7, 100_000
+STAY = "carry on as now"                     # the option of changing nothing; it scores zero
 
 
 # ---------- reading ----------
@@ -117,12 +120,12 @@ def sign_flip_p(diffs, draws=SIGN_FLIPS, seed=0):
     return (hits + 1) / (draws + 1)
 
 
-def h1(tests, predictions):
+def h1(tests, predictions, items=H1_ITEMS, deadline=H1_DEADLINE):
     """AI mean absolute error against the section 4 Beta estimate and the last score, same skill.
 
-    Uses the first 40 eligible tests in test order. Eligible: predicted before the test,
-    and the skill already had a result when the prediction was recorded. The AI must beat
-    both by 10%; the sign-flip test is against the Beta estimate only.
+    Uses the first 40 eligible tests in test order. Eligible: 20 questions, taken by the end of
+    week 8, predicted before the test, and the skill already had a result when the prediction was
+    recorded. The AI must beat both by 10%; the sign-flip test is against the Beta estimate only.
     """
     tests = sorted(current(tests), key=lambda r: when(r["tested_at"]))
     ids = [r["test_id"] for r in tests]
@@ -136,9 +139,15 @@ def h1(tests, predictions):
         else:
             first[p["test_id"]] = p
     pairs = []
-    skipped = {"no_prediction": 0, "late_prediction": 0, "no_earlier_score": 0}
+    skipped = {"after_week_8": 0, "wrong_length": 0, "no_prediction": 0, "late_prediction": 0, "no_earlier_score": 0}
     for r in tests:
         actual, p = float(score(r)), first.get(r["test_id"])
+        if when(r["tested_at"]) > deadline:
+            skipped["after_week_8"] += 1
+            continue
+        if int(r["total"]) != items:
+            skipped["wrong_length"] += 1
+            continue
         if p is None:
             skipped["no_prediction"] += 1
             continue
@@ -194,8 +203,10 @@ def pair_difference(assignment, results):
         if Fraction(r["study_minutes"]) <= 0:
             raise ValueError(f"pair {assignment['pair_id']}: study_minutes must be above zero")
     broken = None
-    if Fraction(ai["study_minutes"]) != Fraction(fixed["study_minutes"]):
-        broken = "unequal study time"
+    if when(assignment["assigned_at"]) < when(assignment["tests_written_at"]):
+        broken = "coin was flipped before the tests were written"
+    if any(Fraction(r["study_minutes"]) != H2_MINUTES for r in (ai, fixed)):
+        broken = f"study time was not {H2_MINUTES} minutes for each topic"
     for r in (ai, fixed):
         ended, tested = when(r["study_ended_at"]), when(r["tested_at"])
         # study_minutes is a total, so the start time catches only certain violations
@@ -209,11 +220,12 @@ def pair_difference(assignment, results):
     return 100 * (score(ai) - score(fixed)), broken
 
 
-def h2(assignments, results, deadline, now):
+def h2(assignments, results, now, deadline=H2_DEADLINE):
     """The first 30 assigned pairs, as section 6 step 6 says.
 
-    A broken pair counts as its difference or zero, whichever is lower. Once the deadline
-    (the end of week 24) has passed, every unfinished pair counts as -10 points.
+    A broken pair, including one that reuses a topic from an earlier pair, counts as its difference
+    or zero, whichever is lower. Once the deadline (the end of week 24) has passed, every unfinished
+    pair counts as -10 points. The average of finished pairs is printed but never affects the verdict.
     """
     assignments = sorted(current(assignments), key=lambda r: when(r["assigned_at"]))
     ids = [a["pair_id"] for a in assignments]
@@ -227,11 +239,15 @@ def h2(assignments, results, deadline, now):
             late += 1
         else:
             by_pair[r["pair_id"]].append(r)
-    diffs, broken, half = {}, {}, []
+    diffs, broken, half, used = {}, {}, [], set()
     for a in assignments[:H2_PAIRS]:
+        topics = {" ".join(a[t].casefold().split()) for t in ("topic_1", "topic_2")}
+        repeated, used = topics & used, used | topics
         found = pair_difference(a, by_pair[a["pair_id"]])
         if found:
             diff, reason = found
+            if repeated:
+                reason = "topic already used in an earlier pair"
             if reason:
                 broken[a["pair_id"]], diff = reason, min(diff, 0)
             diffs[a["pair_id"]] = diff
@@ -248,7 +264,9 @@ def h2(assignments, results, deadline, now):
     values = list(diffs.values()) + [Fraction(H2_UNFINISHED)] * unfinished
     mean, p_value = sum(values) / H2_PAIRS, sign_flip_p([float(v) for v in values])
     passed = mean >= H2_MIN_GAIN and p_value < H2_ALPHA
-    return out | {"mean_gain": float(mean), "p": p_value, "verdict": "pass" if passed else "fail"}
+    return out | {"mean_gain": float(mean), "p": p_value, "verdict": "pass" if passed else "fail",
+                  "finished_pairs_only_mean_NOT_used_for_verdict":
+                      float(sum(diffs.values()) / len(diffs)) if diffs else None}
 
 
 # ---------- H3 ----------
@@ -278,14 +296,25 @@ def random_rankings(panels, draws=DRAWS, seed=0):
     return scores
 
 
-def h3(data, draws=DRAWS):
-    """Shortage signal against momentum and random rankings. Takes backtest.load() output.
+def h3(data, unchanged, draws=DRAWS):
+    """H3 passes only if the signal wins twice: with all jobs, and with only the `unchanged` ones.
 
-    Gives no scores until every year from 2010 to 2025 is there and 10 test years are usable.
+    Takes the output of backtest.load() and backtest.unchanged_jobs(). Gives no scores until every
+    year from 2010 to 2025 is there and 10 test years are usable both times.
     """
     data, missing = backtest.select(data)
     if missing:
         return {"missing_years": missing, "verdict": "incomplete"}
+    out = {"all_jobs": h3_once(data, draws), "unchanged_jobs_only": h3_once(
+        {y: {c: v for c, v in rows.items() if c in unchanged} for y, rows in data.items()}, draws)}
+    verdicts = {o["verdict"] for o in out.values()}
+    if "incomplete" in verdicts:
+        return {k: {"test_years": o["test_years"]} for k, o in out.items()} | {"verdict": "incomplete"}
+    return out | {"verdict": "pass" if verdicts == {"pass"} else "fail"}
+
+
+def h3_once(data, draws):
+    """Shortage signal against momentum and random rankings on one set of jobs."""
     results = backtest.run(data)
     found = len(results.get("shortage", []))
     if found < H3_MIN_YEARS:
@@ -304,9 +333,17 @@ def h3(data, draws=DRAWS):
 # ---------- section 4: directions ----------
 
 def directions(rows, draws=DRAWS, seed=0):
-    """Share of draws in which each direction has the highest V = p*B - C."""
+    """Share of draws in which each direction has the highest V = p*B - C.
+
+    B and C are compared with carrying on as now, so that option is always added and scores zero.
+    The maximum loss is a gate the owner applies first; it is not checked here.
+    """
     if len({(r["period"], r["money_unit"]) for r in rows}) > 1:
         raise ValueError("all directions need the same period and money unit")
+    if any(r["direction"].casefold() == STAY for r in rows):
+        raise ValueError(f"leave out {STAY!r}; it is added automatically and scores zero")
+    if rows:
+        rows = rows + [{"direction": STAY} | {f"{k}_{end}": "0" for k in "pbc" for end in ("low", "high")}]
     names = [r["direction"] for r in rows]
     if len(set(names)) != len(names):
         raise ValueError("a direction is listed twice")
@@ -356,8 +393,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Score PLAN.md hypotheses and estimates.")
     ap.add_argument("what", choices=["skill", "h1", "h2", "h3", "sleep", "directions"])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    ap.add_argument("--data", help="folder with oews_2010.csv to oews_2025.csv, for h3")
-    ap.add_argument("--deadline", help="end of week 24 as an ISO time with offset, for h2")
+    ap.add_argument("--data", help=f"folder with oews_2010.csv to oews_2025.csv and {backtest.CROSSWALK}, for h3")
     a = ap.parse_args(argv)
     raw = a.root / "human-model" / "raw"
     try:
@@ -366,10 +402,8 @@ def main(argv=None):
         elif a.what == "h1":
             out = h1(read_csv(raw / "tests.csv"), read_predictions(a.root / "human-model" / "ledger.md"))
         elif a.what == "h2":
-            if not a.deadline:
-                ap.error("h2 needs --deadline, the end of week 24")
             out = h2(read_csv(raw / "h2_assignments.csv"), read_csv(raw / "h2_results.csv"),
-                     when(a.deadline), datetime.now(timezone.utc))
+                     datetime.now(timezone.utc))
         elif a.what == "sleep":
             out = sleep(read_csv(raw / "daily.csv"))
         elif a.what == "directions":
@@ -377,7 +411,7 @@ def main(argv=None):
         else:
             if not a.data:
                 ap.error("h3 needs --data")
-            out = h3(backtest.load(a.data))
+            out = h3(backtest.load(a.data), backtest.unchanged_jobs(a.data))
     except FileNotFoundError as e:
         sys.exit(f"No data yet: {e.filename} does not exist.")
     except ValueError as e:

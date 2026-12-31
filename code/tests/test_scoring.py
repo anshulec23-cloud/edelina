@@ -9,7 +9,7 @@ sys.path.insert(0, str(CODE))
 import backtest
 import scoring as s
 
-T0 = datetime(2030, 1, 7, 12, tzinfo=timezone.utc)      # a Monday
+T0 = datetime(2027, 1, 4, 12, tzinfo=timezone.utc)      # a Monday
 
 
 def at(days, hours=0):
@@ -46,7 +46,7 @@ class Skill(unittest.TestCase):
         self.assertAlmostEqual(out["mean"], out["a"] / (out["a"] + out["b"]))
 
     def test_bad_input(self):
-        for row in (result(1, 0, 11), result(1, 0, 0, 0), result(1, 0, 1) | {"tested_at": "2030-01-07T12:00"}):
+        for row in (result(1, 0, 11), result(1, 0, 0, 0), result(1, 0, 1) | {"tested_at": "2027-01-04T12:00"}):
             with self.assertRaises(ValueError):
                 s.skills([row], T0)
 
@@ -57,6 +57,11 @@ class SignFlip(unittest.TestCase):
         self.assertAlmostEqual(s.sign_flip_p([3, 2, -1]), 2 / 8, delta=0.006)   # 6 and 4 of 8 flips
         self.assertAlmostEqual(s.sign_flip_p([-1] * 5), 1, delta=0.001)
         self.assertEqual(s.sign_flip_p([0] * 5), 1)
+
+
+def h1(tests, preds, items=10):
+    """The made-up tests have 10 questions, for round numbers. The real rule is 20."""
+    return s.h1(tests, preds, items)
 
 
 class H1(unittest.TestCase):
@@ -71,41 +76,41 @@ class H1(unittest.TestCase):
         return tests, preds
 
     def test_needs_10_percent(self):
-        out = s.h1(*self.data(40, 0.9))
+        out = h1(*self.data(40, 0.9))
         self.assertEqual((out["verdict"], out["n"]), ("pass", 40))
         self.assertAlmostEqual(out["ai_mae"], 0.9 * out["beta_mae"])
-        out = s.h1(*self.data(40, 0.91))                         # significant but too small
+        out = h1(*self.data(40, 0.91))                         # significant but too small
         self.assertLess(out["p"], 0.05)
         self.assertEqual(out["verdict"], "fail")
 
     def test_needs_significance(self):
         # Perfect on 4 tests and level on 36: over 10% lower, but the exact p is 1/16
-        out = s.h1(*self.data(40, 1.0, perfect=4))
+        out = h1(*self.data(40, 1.0, perfect=4))
         self.assertLess(out["ai_mae"], 0.9 * out["beta_mae"])
         self.assertAlmostEqual(out["p"], 1 / 16, delta=0.004)
         self.assertEqual(out["verdict"], "fail")
 
     def test_39_is_incomplete_and_41st_is_ignored(self):
-        self.assertEqual(s.h1(*self.data(39, 0))["verdict"], "incomplete")
+        self.assertEqual(h1(*self.data(39, 0))["verdict"], "incomplete")
         tests, preds = self.data(41, 0.9)
         preds[-1]["predicted"] = "1"
-        self.assertEqual(s.h1(tests, preds)["verdict"], "pass")
+        self.assertEqual(h1(tests, preds)["verdict"], "pass")
 
     def test_formula_copy_fails(self):
-        self.assertEqual(s.h1(*self.data(40, 1.0))["verdict"], "fail")
+        self.assertEqual(h1(*self.data(40, 1.0))["verdict"], "fail")
 
     def test_formula_uses_only_results_before_the_prediction(self):
         tests = [result(0, 0, 8), result(1, 5, 0), result(2, 7, 5)]
         early = guess(2, 7, .5) | {"recorded_at": at(4)}         # before test 1 was taken
         w = 0.9 ** (4 / 7)
-        out = s.h1(tests, [early])
+        out = h1(tests, [early])
         self.assertAlmostEqual(out["beta_mae"], (1 + 8 * w) / (2 + 10 * w) - 0.5)
 
     def test_must_also_beat_last_score(self):
         # Marks rise 2 points a day, so the last score is always 2 points out and the formula lags
         tests = [result(i, i, 2 * i, 100) for i in range(41)]
         for share, verdict in ((1, "fail"), (.91, "fail"), (.9, "pass")):
-            out = s.h1(tests, [guess(i, i, (2 * i - 2 * share) / 100) for i in range(1, 41)])
+            out = h1(tests, [guess(i, i, (2 * i - 2 * share) / 100) for i in range(1, 41)], 100)
             self.assertAlmostEqual(out["last_score_mae"], 0.02)
             self.assertLess(out["ai_mae"], 0.9 * out["beta_mae"])
             self.assertLess(out["p"], 0.05)
@@ -113,13 +118,13 @@ class H1(unittest.TestCase):
 
     def test_last_score_is_the_latest_before_the_prediction(self):
         tests = [result(0, 0, 2), result(1, 5, 9), result(9, 6, 0, skill="y"), result(2, 7, 5)]
-        out = s.h1(tests, [guess(2, 7, .5)])
+        out = h1(tests, [guess(2, 7, .5)])
         self.assertAlmostEqual(out["last_score_mae"], 0.4)       # 9/10, not the older 2/10
 
     def test_exclusions_are_counted(self):
         tests = [result(0, 0, 5), result(1, 1, 5), result(2, 2, 5), result(3, 3, 5)]
         late = guess(2, 2, 0.5) | {"recorded_at": at(2)}         # same moment as the test
-        out = s.h1(tests, [guess(0, 0, .5), late, guess(3, 3, .5), guess(3, 3.01, .9), guess(7, 7, .5)])
+        out = h1(tests, [guess(0, 0, .5), late, guess(3, 3, .5), guess(3, 3.01, .9), guess(7, 7, .5)])
         self.assertEqual([out[k] for k in ("no_earlier_score", "no_prediction", "late_prediction", "n",
                           "repeat_predictions_ignored", "predictions_without_result", "ai_mae")],
                          [1, 1, 1, 1, 1, 1, 0])
@@ -128,7 +133,14 @@ class H1(unittest.TestCase):
         tests = [result(0, 0, 5), result(1, 1, 5)]
         for p in (guess(1, 1, 50), guess(1, 1, .5, skill="y")):
             with self.assertRaises(ValueError):
-                s.h1(tests, [p])
+                h1(tests, [p])
+
+    def test_only_20_question_tests_by_the_end_of_week_8_count(self):
+        self.assertEqual(s.H1_DEADLINE.isoformat(), "2027-02-28T23:59:59+03:00")
+        tests = [result(0, 0, 10, 20), result(1, 1, 10, 20), result(2, 2, 10, 21), result(3, 54, 10, 20),
+                 result(4, 56, 10, 20)]                          # day 54 is in week 8, day 56 in week 9
+        out = s.h1(tests, [guess(i, day, .5) for i, day in ((1, 1), (2, 2), (3, 54), (4, 56))])
+        self.assertEqual([out[k] for k in ("n", "wrong_length", "after_week_8")], [2, 1, 1])
 
 
 DEADLINE = T0 + timedelta(days=100)
@@ -136,17 +148,18 @@ DEADLINE = T0 + timedelta(days=100)
 
 def pair(i, ai, fixed, coin="heads", **change):
     """Marks out of 30. `change` alters the AI-method result."""
-    a = dict(entry_id=f"a{i}", corrects="", pair_id=f"p{i}", assigned_at=at(i), topic_1="A", topic_2="B",
+    one, two = f"A{i}", f"B{i}"
+    a = dict(entry_id=f"a{i}", corrects="", pair_id=f"p{i}", assigned_at=at(i), topic_1=one, topic_2=two,
              coin=coin, tests_written_at=at(i))
-    r = [dict(entry_id=f"r{i}{t}", corrects="", pair_id=f"p{i}", topic=t, study_minutes="60",
+    r = [dict(entry_id=f"r{i}{t}", corrects="", pair_id=f"p{i}", topic=t, study_minutes="45",
               study_ended_at=at(i, 2), tested_at=at(i + 7), correct=str(c), total="30")
-         for t, c in zip("AB" if coin == "heads" else "BA", (ai, fixed))]
+         for t, c in zip((one, two) if coin == "heads" else (two, one), (ai, fixed))]
     r[0] |= change
     return a, r
 
 
 def h2(pairs, now=T0):
-    return s.h2([a for a, _ in pairs], [x for _, r in pairs for x in r], DEADLINE, now)
+    return s.h2([a for a, _ in pairs], [x for _, r in pairs for x in r], now, DEADLINE)
 
 
 class H2(unittest.TestCase):
@@ -186,11 +199,41 @@ class H2(unittest.TestCase):
         self.assertEqual((out["mean_gain"], out["extra_pairs_ignored"]), (-10, 1))
 
     def test_broken_pair_cannot_help_but_can_hurt(self):
-        for change in ({"study_minutes": "90"}, {"tested_at": at(8)}, {"study_ended_at": at(0, 0.5)},
+        for change in ({"study_minutes": "90"}, {"study_minutes": "44"}, {"tested_at": at(8)}, {"study_ended_at": at(0, 0.5)},
                        {"total": "31"}):
             out = h2([pair(0, 30, 0, **change)])
             self.assertEqual((out["differences"], list(out["broken"]), out["ties"]), ({"p0": 0}, ["p0"], 0))
         self.assertEqual(h2([pair(0, 0, 30, study_minutes="90")])["differences"], {"p0": -100})
+
+    def test_equal_but_wrong_study_time_breaks_the_pair(self):
+        a, r = pair(0, 30, 0)
+        for row in r:
+            row["study_minutes"] = "60"
+        self.assertEqual(h2([(a, r)])["broken"], {"p0": "study time was not 45 minutes for each topic"})
+
+    def test_coin_flipped_before_tests_breaks_the_pair(self):
+        a, r = pair(0, 30, 0)
+        out = h2([(a | {"tests_written_at": at(0, 1)}, r)])      # before study, but after the coin
+        self.assertEqual((out["differences"], out["broken"]),
+                         ({"p0": 0}, {"p0": "coin was flipped before the tests were written"}))
+
+    def test_repeated_topic_breaks_the_later_pair(self):
+        a, r = pair(1, 30, 0)
+        a["topic_1"] = r[0]["topic"] = "a0 "                     # pair 0 used "A0"
+        out = h2([pair(0, 30, 0), (a, r)])
+        self.assertEqual(out["differences"], {"p0": 100, "p1": 0})
+        self.assertEqual(out["broken"], {"p1": "topic already used in an earlier pair"})
+
+    def test_finished_pairs_average_never_changes_the_verdict(self):
+        key = "finished_pairs_only_mean_NOT_used_for_verdict"
+        pairs = [pair(i, 18, 15) for i in range(22)]
+        self.assertNotIn(key, h2(pairs))                         # nothing extra before the verdict
+        out = h2(pairs, now=DEADLINE + timedelta(days=1))
+        self.assertEqual((out[key], out["verdict"]), (10, "fail"))
+        self.assertIsNone(h2([], now=DEADLINE + timedelta(days=1))[key])
+
+    def test_deadline_is_fixed(self):
+        self.assertEqual(s.H2_DEADLINE.isoformat(), "2027-06-20T23:59:59+03:00")
 
     def test_impossible_results_rejected(self):
         for change in ({"pair_id": "zz"}, {"topic": "C"}, {"study_minutes": "0"}):
@@ -204,24 +247,53 @@ def economy(emp, wage, years=range(2010, 2026), n=60):
                 for c in range(n)} for y in years}
 
 
+def h3(data, draws, unchanged=None):
+    """All jobs count as unchanged unless a test says otherwise."""
+    return s.h3(data, {c for rows in data.values() for c in rows} if unchanged is None else unchanged, draws)
+
+
 class H3(unittest.TestCase):
     def test_useful_signal_passes(self):
-        out = s.h3(economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100), draws=500)
-        self.assertEqual((out["test_years"], out["verdict"]), (10, "pass"))
-        self.assertGreater(out["shortage"], out["random_95th_percentile"])
+        out = h3(economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100), draws=500)
+        self.assertEqual((out["all_jobs"]["test_years"], out["verdict"]), (10, "pass"))
+        self.assertGreater(out["all_jobs"]["shortage"], out["all_jobs"]["random_95th_percentile"])
+
+    def test_must_also_win_without_the_changed_jobs(self):
+        # Only jobs 0 to 19 get steady pay rises. Without them, shortage ranks exactly like momentum.
+        data = economy(lambda c: 5 / 10_000 if c < 20 else c % 7 / 10_000, lambda c: (c < 20) / 50)
+        out = h3(data, draws=500, unchanged={str(c) for c in range(20, 60)})
+        self.assertEqual([out[k]["verdict"] for k in ("all_jobs", "unchanged_jobs_only")], ["pass", "fail"])
+        self.assertEqual(out["verdict"], "fail")
+        self.assertEqual(h3(data, draws=500)["verdict"], "pass")
+
+    def test_must_also_win_with_all_jobs(self):
+        # Employment in changed jobs 0 to 19 jumps up and down, so a top score is followed by a fall
+        data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100, n=80)
+        for y, rows in data.items():
+            for c in range(20):
+                rows[str(c)] = (20_000 * 9 ** (y % 2), 100)
+        out = h3(data, draws=500, unchanged={str(c) for c in range(20, 80)})
+        self.assertEqual([out[k]["verdict"] for k in ("all_jobs", "unchanged_jobs_only")], ["fail", "pass"])
+        self.assertEqual(out["verdict"], "fail")
+
+    def test_too_few_unchanged_jobs_is_incomplete(self):
+        data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
+        out = h3(data, draws=20, unchanged={str(c) for c in range(20)})
+        self.assertEqual(out, {"all_jobs": {"test_years": 10}, "unchanged_jobs_only": {"test_years": 0},
+                               "verdict": "incomplete"})
 
     def test_must_beat_momentum(self):
         # Wages do not move, so shortage ranks exactly like momentum
-        out = s.h3(economy(lambda c: c / 1000, lambda c: 0), draws=500)
-        self.assertGreater(out["shortage"], out["random_95th_percentile"])
-        self.assertEqual((out["shortage"], out["verdict"]), (out["momentum"], "fail"))
+        out = h3(economy(lambda c: c / 1000, lambda c: 0), draws=500)
+        self.assertGreater(out["all_jobs"]["shortage"], out["all_jobs"]["random_95th_percentile"])
+        self.assertEqual((out["all_jobs"]["shortage"], out["verdict"]), (out["all_jobs"]["momentum"], "fail"))
 
     def test_must_beat_random_rankings(self):
         rng, level = random.Random(3), economy(lambda c: 0, lambda c: 0)
         data = {y: {c: (e * rng.uniform(.9, 1.1), w * rng.uniform(.9, 1.1)) for c, (e, w) in rows.items()}
                 for y, rows in level.items()}                       # noise every year, no trends
-        out = s.h3(data, draws=500)
-        self.assertLess(out["shortage"], out["random_95th_percentile"])
+        out = h3(data, draws=500)
+        self.assertLess(out["all_jobs"]["shortage"], out["all_jobs"]["random_95th_percentile"])
         self.assertEqual(out["verdict"], "fail")
 
     def test_same_shuffle_in_every_year(self):
@@ -241,22 +313,23 @@ class H3(unittest.TestCase):
     def test_dropped_occupations_are_shown(self):
         data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
         del data[2016]["5"]
-        dropped = s.h3(data, draws=20)["occupations_dropped"]
-        self.assertEqual(dropped, {y: int(y == 2013) for y in range(2013, 2023)})
+        dropped = h3(data, draws=20)["all_jobs"]["occupations_dropped"]     # no outcome, then no score
+        self.assertEqual(dropped, {y: int(y in (2013, 2019)) for y in range(2013, 2023)})
 
     def test_needs_every_year_from_2010_to_2025(self):
         full = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
         for year in (2010, 2017, 2025):
-            out = s.h3({y: rows for y, rows in full.items() if y != year}, draws=20)
+            out = h3({y: rows for y, rows in full.items() if y != year}, draws=20)
             self.assertEqual(out, {"missing_years": [year], "verdict": "incomplete"})
-        self.assertEqual(len(s.h3({})["missing_years"]), 16)
+        self.assertEqual(len(h3({}, 20)["missing_years"]), 16)
         wider = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100, years=range(2005, 2030))
-        self.assertEqual(s.h3(wider, draws=20)["test_years"], 10)       # other years are ignored
+        self.assertEqual(h3(wider, draws=20)["all_jobs"]["test_years"], 10)       # other years are ignored
 
     def test_needs_10_usable_test_years(self):
         data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
         data[2025] = dict(list(data[2025].items())[:20])                # too few outcomes for 2022
-        self.assertEqual(s.h3(data, draws=20), {"test_years": 9, "verdict": "incomplete"})
+        self.assertEqual(h3(data, draws=20),
+                         {k: {"test_years": 9} for k in ("all_jobs", "unchanged_jobs_only")} | {"verdict": "incomplete"})
 
 
 class Load(unittest.TestCase):
@@ -286,6 +359,28 @@ class Load(unittest.TestCase):
                 self.load(text, *names)
 
 
+class Crosswalk(unittest.TestCase):
+    HEAD = "2010 SOC to 2018 SOC,,,\n,,,\n2010 SOC Code,2010 SOC Title,2018 SOC Code,2018 SOC Title\n"
+
+    def read(self, rows):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / backtest.CROSSWALK).write_text(rows)
+            return backtest.unchanged_jobs(d)
+
+    def test_split_merged_and_recoded_jobs_are_left_out(self):
+        rows = ("11-1011,Same,11-1011 ,Same\n"
+                "11-2011,Split (#),11-2011,Part\n11-2011,Split (#),11-2012,Part\n"
+                "11-3011,Keeps code,11-3011,Merged (##)\n11-3012,Goes,11-3011,Merged (##)\n"
+                "15-1132,Recoded,15-1252,New code\n,,,\nA note without codes,,,\n")
+        self.assertEqual(self.read(self.HEAD + rows), {"11-1011"})
+
+    def test_unreadable_files_rejected(self):
+        for text in ("a,b\n11-1011,11-1011\n", self.HEAD, self.HEAD + "11-1011,Same,,\n",
+                     self.HEAD + "11-1011,Same,11-1011,Same\n11-2011,Split\n"):
+            with self.assertRaises(ValueError):
+                self.read(text)
+
+
 def direction(name, p, b, c, **change):
     row = dict(direction=name, period="1y", money_unit="USD")
     for k, (lo, hi) in zip("pbc", (p, b, c)):
@@ -301,10 +396,17 @@ class Directions(unittest.TestCase):
         self.assertAlmostEqual(out["a"]["mean_v"], 40)
 
     def test_identical_options_split_and_seed_repeats(self):
-        rows = [direction(n, (0, 1), (0, 100), (0, 10)) for n in "ab"]
+        rows = [direction(n, (.5, 1), (50, 100), (0, 10)) for n in "ab"]    # always above zero
         out = s.directions(rows)
         self.assertAlmostEqual(out["a"]["first"], 0.5, delta=0.03)
         self.assertEqual(out, s.directions(rows))
+
+    def test_changing_nothing_is_always_an_option_and_scores_zero(self):
+        out = s.directions([direction("a", (.1, .1), (100, 100), (20, 20))], draws=10)
+        self.assertEqual(out[s.STAY], {"first": 1, "mean_v": 0})
+        self.assertEqual(s.directions([]), {})
+        with self.assertRaises(ValueError):
+            s.directions([direction("Carry on as now", (0, 1), (0, 1), (0, 1))])
 
     def test_bad_rows_rejected(self):
         good = direction("a", (0, 1), (0, 1), (0, 1))
@@ -320,9 +422,9 @@ class Sleep(unittest.TestCase):
         rows = [dict(entry_id=str(i), corrects="", date=(T0 + timedelta(days=i)).date().isoformat(),
                      sleep_hours=h) for i, h in enumerate(hours)]
         out = s.sleep(rows)
-        self.assertFalse(out["2030-01-07"]["reduce_workload"])          # exactly 7 is not below 7
-        self.assertTrue(out["2030-01-14"]["reduce_workload"])
-        self.assertEqual(out["2030-01-14"]["days_logged"], 2)
+        self.assertFalse(out["2027-01-04"]["reduce_workload"])          # exactly 7 is not below 7
+        self.assertTrue(out["2027-01-11"]["reduce_workload"])
+        self.assertEqual(out["2027-01-11"]["days_logged"], 2)
 
 
 class Files(unittest.TestCase):
@@ -345,12 +447,12 @@ class Files(unittest.TestCase):
             (root / "human-model/raw").mkdir(parents=True)
             with self.assertRaises(SystemExit):
                 s.main(["h1", "--root", d])
-            head, rest = template.split("## Results")
+            head, rest = template.split("## H2 study plans")
             ledger = root / "human-model/ledger.md"
-            ledger.write_text(head.rstrip() + f"\n| {at(1, -1)} | t1 | x | 0.5 | m |\n\n## Results" + rest)
+            ledger.write_text(head.rstrip() + f"\n| {at(1, -1)} | t1 | x | 0.5 | m |\n\n## H2 study plans" + rest)
             (root / "human-model/raw/tests.csv").write_text(
                 "entry_id,corrects,test_id,tested_at,skill,correct,total,conditions,note\n"
-                f"e0,,t0,{at(0)},x,4,10,,\ne1,,t1,{at(1)},x,5,10,,\n")
+                f"e0,,t0,{at(0)},x,8,20,,\ne1,,t1,{at(1)},x,10,20,,\n")
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 s.main(["h1", "--root", d])

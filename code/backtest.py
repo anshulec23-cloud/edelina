@@ -1,13 +1,16 @@
 """Walk-forward backtest of direction-picking rules on BLS OEWS national data (United States only).
 
 Needs one file per year for 2010 to 2025, named oews_2010.csv to oews_2025.csv. Other years are ignored.
+H3 also needs the BLS "2010 SOC to 2018 SOC" crosswalk, saved as CSV under the name in CROSSWALK.
 Not to be run on real data before PLAN.md is frozen.
 """
-import csv, math, statistics as st, sys
+import csv, math, re, statistics as st, sys
+from collections import defaultdict
 from pathlib import Path
 
 LOOKBACK, HORIZON, TOP_N, MIN_EMP = 3, 3, 20, 10_000
 DATA_YEARS = range(2010, 2026)      # gives the 10 test years 2013 to 2022
+CROSSWALK = "soc_2010_to_2018_crosswalk.csv"
 
 def num(s):
     try:
@@ -39,6 +42,30 @@ def load(folder):
         data[year] = rows
     return data
 
+def unchanged_jobs(folder):
+    """Codes the BLS crosswalk maps one-to-one onto themselves: not split, merged or recoded.
+
+    It cannot show a job whose definition changed while its code and mapping stayed the same.
+    """
+    with (Path(folder) / CROSSWALK).open(encoding="utf-8-sig", newline="") as fh:
+        rows = [[" ".join(c.split()).lower() for c in r] for r in csv.reader(fh)]
+    top = next((i for i, r in enumerate(rows) if {"2010 soc code", "2018 soc code"} <= set(r)), None)
+    if top is None:
+        raise ValueError(f"{CROSSWALK}: no columns named '2010 SOC Code' and '2018 SOC Code'")
+    columns = [rows[top].index(f"{y} soc code") for y in (2010, 2018)]
+    to_new, to_old = defaultdict(set), defaultdict(set)
+    for r in rows[top + 1:]:
+        old, new = (re.search(r"\d\d-\d{4}", r[i]) if i < len(r) else None for i in columns)
+        if old and new:
+            to_new[old[0]].add(new[0])
+            to_old[new[0]].add(old[0])
+        elif old or new:            # guessing here could hide a changed job
+            raise ValueError(f"{CROSSWALK}: a row has only one code: {r}")
+    same = {c for c in to_new if to_new[c] == {c} and to_old[c] == {c}}
+    if not same:
+        raise ValueError(f"{CROSSWALK}: no unchanged jobs found; check the file")
+    return same
+
 def select(data):
     """The required years only, and a list of those missing."""
     return ({y: data[y] for y in DATA_YEARS if y in data}, [y for y in DATA_YEARS if y not in data])
@@ -65,10 +92,10 @@ def years(data):
         past, future = t - LOOKBACK, t + HORIZON
         if past not in data or future not in data:
             continue
-        # `codes` uses only year t and earlier. `kept` looks ahead: an occupation with no usable
-        # figure at t + 3 has no outcome, so it is dropped here and counted.
-        codes = [c for c, (e, _) in data[t].items() if c in data[past] and e >= MIN_EMP]
-        kept = [c for c in codes if c in data[future]]
+        # An occupation needs the same code and usable figures at t - 3, t and t + 3. Without the
+        # first it has no score, without the last no outcome. Either way it is dropped and counted.
+        codes = [c for c, (e, _) in data[t].items() if e >= MIN_EMP]
+        kept = [c for c in codes if c in data[past] and c in data[future]]
         if len(kept) <= TOP_N:
             continue
         emp_g = [math.log(data[t][c][0] / data[past][c][0]) for c in kept]

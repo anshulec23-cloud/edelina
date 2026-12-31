@@ -1,6 +1,37 @@
 # Change log
 
-No version is frozen yet. PLAN.md is still the version 0.1 draft.
+**Version 1.0 is frozen.** The frozen copy is `PLAN-v1.0.md` in this folder; never edit it.
+
+## 2026-12-31, version 1.0 frozen
+
+Approved by the owner; made by Claude (model version in the commit message). The text is the version 0.2 draft with only the
+version line changed. No data existed, and the backtest has not been run on real data.
+
+## 2026-12-31, version 0.2 after the critique
+
+Approved by the owner (11 changes); made by Claude (model version in the commit message). No data existed, and the backtest
+has not been run on real data. **No pass rule was loosened.** -10 remains the main H2 analysis.
+
+- H1: target, "relative" 10%, 8 skills x 20 questions x 6 weeks, make-up tests until the end of week 8, H2 tests excluded.
+- H2: both methods defined, 45 minutes per topic, same materials and tools, no shared or repeated topics, coin flip after
+  the tests are written. The finished-pairs average is reported but cannot change the verdict.
+- H3: outcome and job rules written down. **Stricter:** it must also pass with only the jobs whose code did not change.
+- Directions: "carry on as now" always included at zero; loss gate; pass marks name an outside event, a number and a date.
+- Dates and limits set by the owner: start 4 January 2027, 10 hours a week, no planned break, and a maximum loss of
+  4,000 Indian rupees in total beyond the Claude subscription.
+- Stop rules, success measure in week 50, scope of conclusions, and no rule changes after the first real result.
+- `code/scoring.py`: `h1` counts only 20-question tests taken by the end of week 8. `h2` treats wrong study time, an early coin flip or a
+  repeated topic as a broken pair, and its deadline is now fixed in the code instead of typed in. `h3` runs twice and
+  needs the BLS crosswalk file. `directions` adds "carry on as now".
+- `code/backtest.py` reads that crosswalk, and also counts jobs dropped for having no earlier figure.
+- `code/rule_checks.py h3` reproduces the H3 figures in `RULE_FLAWS.md`.
+
+## 2026-12-31, PLAN.md tidy-up
+
+Requested by the owner; made by Claude (model version in the commit message). No rule changed.
+
+- Added the update date, the current file list (section 9) and a note that study minutes per topic are still
+  unset (section 6, step 3).
 
 ## 2026-12-31, pass-rule fixes
 
