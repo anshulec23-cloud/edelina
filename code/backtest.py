@@ -42,8 +42,8 @@ def ranks(xs):
         i = j + 1
     return out
 
-def run(data):
-    results = {}
+def years(data):
+    """Yield (year, occupations kept, rule scores, outcomes, number dropped) per test year."""
     for t in sorted(data):
         past, future = t - LOOKBACK, t + HORIZON
         if past not in data or future not in data:
@@ -61,12 +61,17 @@ def run(data):
             "momentum": emp_g,
             "high_pay": [data[t][c][1] for c in kept],
         }
+        yield t, kept, rules, outcome, len(codes) - len(kept)
+
+def run(data):
+    results = {}
+    for t, kept, rules, outcome, dropped in years(data):
         for name, score in rules.items():
             top = sorted(range(len(kept)), key=score.__getitem__, reverse=True)[:TOP_N]
             excess = st.fmean(outcome[i] for i in top) - st.fmean(outcome)
             ra, rb = ranks(score), ranks(outcome)
             rho = st.correlation(ra, rb) if len(set(ra)) > 1 and len(set(rb)) > 1 else 0.0
-            results.setdefault(name, []).append((t, excess, rho, len(codes) - len(kept)))
+            results.setdefault(name, []).append((t, excess, rho, dropped))
     return results
 
 if __name__ == "__main__":

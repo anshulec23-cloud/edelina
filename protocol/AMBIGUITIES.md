@@ -10,22 +10,28 @@ These can change a verdict or make it meaningless.
 
 1. **H1's baseline: decided on 2026-12-31.** The AI must now beat the section 4 Beta estimate and pass a
    sign-flip test. Still open:
-   - The owner did not say one-sided or two-sided. *Current choice:* one-sided, because H1 only claims
-     the AI is better and the 10% margin already guards against luck.
+   - Settled: the owner confirmed a one-sided test.
    - **H1 is now hard to pass.** In simulation (8 skills, 5 weekly predictions each, 20 items), an AI
      that knew the subject's true skill exactly passed 53% of runs if skill was stable (39% two-sided),
      and 82% if skill drifted by about 5 points a week (71% two-sided). So a fail does not show the AI
      knows nothing. Copies of the formula with small random changes passed under 1%.
    - "The same earlier data" fixes what the formula sees: results recorded up to the prediction. It is
      unclear whether the AI may also use daily logs. *Current choice:* not checked.
-2. **H3 does not test the direction rule in section 4.** `backtest.py` compares "shortage",
-   "momentum" and "high_pay". None uses p, B or C. *Current choice:* "the rule" means "shortage".
-3. **H3 has no margin or minimum number of test years.** Any positive difference passes, even
-   from one year. *Current choice:* scored literally; the number of test years is printed.
+2. **H3 and section 4: decided on 2026-12-31.** H3 now says it tests only the shortage signal, not V_j.
+   Nothing in the plan tests V_j. *Current choice:* V_j is an untested aid.
+3. **H3's margin: decided on 2026-12-31.** It must beat momentum and the 95th percentile of random
+   rankings. Still open:
+   - No minimum number of test years. *Current choice:* one is enough; the number is printed.
+   - Related occupations rising and falling together are not fully handled. In simulation a useless
+     signal then passed about 8% of runs, against 5% when occupations moved independently.
+   - Occupations with a unique set of test years keep their own score in every shuffle.
 4. **H1 has no schedule, skill list, test length or deadline.** Can H2 tests count? *Current
    choice:* the first 40 eligible tests in test order, from `tests.csv` only.
-5. **What happens to an H2 pair that breaks the procedure?** *Current choice:* it stays among the
-   20 and is not a win, so pairs cannot be dropped after seeing scores.
+5. **Broken or unfinished H2 pairs: decided on 2026-12-31** (section 6, step 6). Still open: the plan
+   gives no start date, so "the end of week 24" has no calendar date. *Current choice:* the scorer needs
+   the date typed in, ignores results after it, and counts pairs never assigned as zero too.
+   **The stages now overlap.** H2 runs to week 24, but a direction is picked by week 20 and building
+   starts in week 21. *Current choice:* those dates are unchanged and the table shows the overlap.
 6. **How equal is "equal study time", and how exact is "7 days later"?** *Current choice:*
    identical minutes and exactly 7 calendar days. This is strict; a tolerance must be set in advance.
 7. **What is the "fixed method", exactly?** Self-testing with spaced review needs a set schedule.
@@ -68,10 +74,16 @@ These can change a verdict or make it meaningless.
 25. The first prediction for a test stands. Later ones are ignored and counted, and so are tests
     with no prediction or a late one. Times are typed by hand, so they are only as reliable as the log.
 26. H1 predictions are proportions from 0 to 1, and all skills count equally per prediction.
-27. H1 and H2 give no verdict until 40 predictions or 20 pairs are complete. Extras are ignored.
+27. H1 gives no verdict until 40 predictions are complete, and H2 none until 30 pairs are complete or
+    its deadline has passed. Extras are ignored.
 28. The H2 scorer checks the assignment and test-writing times only roughly, because it knows total
     study minutes and the end time, not each session.
 29. The Python standard library is enough. `code/` must not become a package (no `__init__.py`),
     because Python already has a module named `code`.
-30. `backtest.py` is unchanged and was not run on real data. Its default folder, `data`, is not in
-    section 9, so `scoring.py h3` asks for the folder.
+30. `backtest.py` was not run on real data. It was split into two functions so that `scoring.py` can
+    reuse its rankings; its output is the same. Its default folder, `data`, is not in section 9, so
+    `scoring.py h3` asks for the folder.
+31. "5 points" in H2 means percentage points, so 1.5 marks on a 30-item test. A test without exactly 30
+    items breaks the procedure.
+32. H2's power figures assume average scores near 65%, topics varying by 10 points and independent
+    items. If paired topics differ by about 10 points, a real 5-point gain passes only 38% of the time.

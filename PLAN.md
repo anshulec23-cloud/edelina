@@ -15,8 +15,8 @@ Can AI learn how one person works, study the economy, choose a direction and hel
 
 ## 3. Hypotheses
 - **H1, the model knows the subject.** Over 40 predictions made before testing, AI mean absolute error is at least 10% lower than that of the section 4 Beta estimate (its mean, a / (a + b)) for the same skill. The estimate uses the same earlier data: only results that existed when the prediction was recorded. A paired sign-flip test on the 40 differences in absolute error must also give one-sided p < 0.05.
-- **H2, the coaching helps.** Over 20 matched topic pairs, AI-chosen study beats a fixed method (self-testing with spaced review) on at least 15 pairs on a 7-day test. Ties are not wins. Chance alone: about 2.1%. Power if AI truly wins 75% of pairs: about 62%.
-- **H3, the direction rule is useful.** In the backtest, the rule beats momentum on mean excess outcome. If not, it is not used to rank directions.
+- **H2, the coaching helps.** Over 30 matched topic pairs, AI-chosen study beats a fixed method (self-testing with spaced review) on a 30-item test taken 7 days later. Each pair's difference is the AI-method score minus the fixed-method score, in percentage points. H2 passes only if the mean difference is at least 5 points and a one-sided paired sign-flip test on the 30 differences gives p < 0.025. Ties count as zero and stay in. Simulated power for a true gain of 10 points, ties included: 99% if paired topics are equally hard, 92% if their gap varies with a standard deviation of 10 points, 78% if 15. A fail means "not shown", not "no effect".
+- **H3, the shortage signal is useful.** This tests only the shortage signal in `code/backtest.py` (standardised employment growth plus standardised median-wage growth). It does not test V_j, and a pass is not evidence for V_j. The score is the mean excess outcome of the 20 top-ranked occupations, averaged over all test years. H3 passes only if the shortage score is higher than both (a) the momentum score and (b) the 95th percentile of the scores of 10,000 random rankings. To allow for overlapping years, each random ranking shuffles whole score histories among occupations present in the same test years, and uses the same shuffle in every year. The random seed is 0. If H3 fails, the shortage signal is not used. If it passes, it may help shortlist directions but never sets p_j, B_j or C_j. The backtest is not run on real data before this plan is frozen.
 
 ## 4. Maths
 - Skill: success rate theta ~ Beta(a, b), from Beta(1, 1). Each result is weighted by 0.9^(age in weeks). a adds weighted correct answers, b adds weighted wrong ones.
@@ -29,15 +29,16 @@ Can AI learn how one person works, study the economy, choose a direction and hel
 | 0 | Critique, fix, freeze | Owner approves |
 | 1-4 | Measure the subject | Baseline skills, hours, sleep, retention |
 | 5-8 | Map the economy; backtest | Three unlike directions, each with a pass mark |
-| 9-20 | Test all three; run H2 (2 pairs a week, weeks 9-18) | Pick one, or none |
-| 21-52 | Build the chosen direction | Monthly review |
+| 9-20 | Test all three; run H2 (30 pairs, 2 a week, weeks 9-23) | Pick one, or none |
+| 21-52 | Build the chosen direction; finish H2 (last tests in week 24) | Monthly review |
 
 ## 6. H2 procedure
 1. Choose two topics of similar difficulty. A coin flip assigns the method.
-2. A separate chat writes both tests before study starts. The subject does not see them.
+2. A separate chat writes both tests, 30 items each, before study starts. The subject does not see them.
 3. Give both equal study time.
 4. Test 7 days later without AI.
 5. A fresh chat grades without knowing the method.
+6. All 30 assigned pairs are analysed. A pair that breaks this procedure counts as its actual difference or zero, whichever is lower. A pair not finished by the end of week 24 counts as zero.
 
 ## 7. Stop rules
 - A direction that misses its pass mark is dropped.

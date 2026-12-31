@@ -23,3 +23,18 @@ Approved by the owner; made by Claude Opus 5.6. No data existed, so no result in
 - `code/scoring.py` and its tests follow the new rule. The last-score comparison is removed.
 - H2 and H3 are unchanged. New wording is drafted for them outside the repository, not applied.
 - The backtest must not be run on real data before the freeze (owner's instruction).
+
+## 2026-12-31, H2 and H3
+
+Approved by the owner; made by Claude Opus 5.6. No data existed, and the backtest has not been run on real data.
+
+- H1: the owner confirmed the one-sided test.
+- H2, section 3. Before: at least 15 wins in 20 pairs. After: 30 pairs, 30-item tests, a mean gain of at
+  least 5 points, and one-sided sign-flip p < 0.025. Power figures are for 30 pairs.
+- H3, section 3. Before: beat momentum. After: beat momentum and the 95th percentile of 10,000 random
+  rankings. It now says it tests only the shortage signal, not V_j.
+- Section 5: H2 runs 2 pairs a week in weeks 9-23, with last tests in week 24. This overlaps the start of
+  the build stage; the other stage dates are unchanged.
+- Section 6: step 2 sets 30 items; new step 6 covers broken and unfinished pairs, with a week 24 deadline.
+- `code/scoring.py` and its tests follow the new rules. `code/backtest.py` was split into two functions
+  so the scoring can reuse its rankings; its output is identical on made-up data.

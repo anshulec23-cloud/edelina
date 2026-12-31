@@ -1,12 +1,11 @@
 """All data here is synthetic."""
-import contextlib, io, sys, tempfile, unittest
+import contextlib, io, random, sys, tempfile, unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1]
 ROOT = CODE.parent
 sys.path.insert(0, str(CODE))
-import backtest
 import scoring as s
 
 T0 = datetime(2030, 1, 7, 12, tzinfo=timezone.utc)      # a Monday
@@ -116,44 +115,58 @@ class H1(unittest.TestCase):
                 s.h1(tests, [p])
 
 
+DEADLINE = T0 + timedelta(days=100)
+
+
 def pair(i, ai, fixed, coin="heads", **change):
+    """Marks out of 30. `change` alters the AI-method result."""
     a = dict(entry_id=f"a{i}", corrects="", pair_id=f"p{i}", assigned_at=at(i), topic_1="A", topic_2="B",
              coin=coin, tests_written_at=at(i))
     r = [dict(entry_id=f"r{i}{t}", corrects="", pair_id=f"p{i}", topic=t, study_minutes="60",
-              study_ended_at=at(i, 2), tested_at=at(i + 7), correct=str(c), total="10")
+              study_ended_at=at(i, 2), tested_at=at(i + 7), correct=str(c), total="30")
          for t, c in zip("AB" if coin == "heads" else "BA", (ai, fixed))]
     r[0] |= change
     return a, r
 
 
-def h2(pairs):
-    return s.h2([a for a, _ in pairs], [x for _, r in pairs for x in r])
+def h2(pairs, now=T0):
+    return s.h2([a for a, _ in pairs], [x for _, r in pairs for x in r], DEADLINE, now)
 
 
 class H2(unittest.TestCase):
-    def test_plan_probabilities(self):
-        self.assertAlmostEqual(s.binom_tail(20, 15, 0.5), 0.0207, places=4)
-        self.assertAlmostEqual(s.binom_tail(20, 15, 0.75), 0.6172, places=4)
+    def test_needs_5_points_and_a_low_p(self):
+        # 3 marks of 30 is 10 points, so 15 gains and 15 ties average exactly 5
+        half = [pair(i, 18, 15, "tails" if i % 2 else "heads") for i in range(15)]
+        out = h2(half + [pair(i, 15, 15) for i in range(15, 30)])
+        self.assertEqual((out["mean_gain"], out["ties"], out["verdict"]), (5, 15, "pass"))
+        out = h2(half + [pair(i, 15, 15) for i in range(15, 29)] + [pair(29, 14, 15)])
+        self.assertLess(out["p"], 0.025)
+        self.assertEqual(out["verdict"], "fail")                    # significant but under 5
+        out = h2([pair(i, 30, 0) for i in range(5)] + [pair(i, 15, 15) for i in range(5, 30)])
+        self.assertAlmostEqual(out["p"], 1 / 32, delta=0.003)       # 16.7 points but p too high
+        self.assertEqual(out["verdict"], "fail")
 
-    def test_15_wins_pass_and_ties_do_not_count(self):
-        pairs = [pair(i, 9, 5, "tails" if i % 2 else "heads") for i in range(15)]
-        rest = [pair(i, 5, 5) for i in range(15, 20)]
-        self.assertEqual(h2(pairs + rest)["verdict"], "pass")
-        out = h2(pairs[:14] + [pair(14, 5, 5)] + rest)
-        self.assertEqual((out["wins"], out["verdict"]), (14, "fail"))
+    def test_unfinished_pairs_wait_then_count_as_zero(self):
+        a, r = pair(29, 30, 0)
+        pairs = [pair(i, 18, 15) for i in range(29)] + [(a, r[:1])]
+        self.assertEqual(h2(pairs)["verdict"], "incomplete")
+        out = h2(pairs, now=DEADLINE + timedelta(days=1))
+        self.assertAlmostEqual(out["mean_gain"], 290 / 30)
+        self.assertEqual((out["unfinished"], out["verdict"]), (1, "pass"))
+        self.assertEqual(h2(pairs[:10], now=DEADLINE + timedelta(days=1))["unfinished"], 20)
 
-    def test_incomplete_then_extra_pairs_ignored(self):
-        self.assertEqual(h2([pair(i, 9, 5) for i in range(19)])["verdict"], "incomplete")
-        a, r = pair(19, 9, 5)
-        self.assertEqual(h2([pair(i, 9, 5) for i in range(19)] + [(a, r[:1])])["verdict"], "incomplete")
-        out = h2([pair(i, 5, 9) for i in range(20)] + [pair(20, 9, 5)])
-        self.assertEqual((out["wins"], out["extra_pairs_ignored"]), (0, 1))
+    def test_results_after_deadline_and_extra_pairs_ignored(self):
+        out = h2([pair(99, 30, 0)], now=DEADLINE + timedelta(days=9))
+        self.assertEqual((out["results_after_deadline_ignored"], out["mean_gain"]), (2, 0))
+        out = h2([pair(i, 15, 18) for i in range(30)] + [pair(30, 30, 0)])
+        self.assertEqual((out["mean_gain"], out["extra_pairs_ignored"]), (-10, 1))
 
-    def test_broken_protocol_is_not_a_win(self):
-        for change in ({"study_minutes": "90"}, {"tested_at": at(8)}, {"study_ended_at": at(0, 0.5)}):
-            out = h2([pair(0, 9, 5, **change)])
-            self.assertTrue(out["outcomes"]["p0"].startswith("broken"), change)
-            self.assertEqual(out["wins"], 0)
+    def test_broken_pair_cannot_help_but_can_hurt(self):
+        for change in ({"study_minutes": "90"}, {"tested_at": at(8)}, {"study_ended_at": at(0, 0.5)},
+                       {"total": "31"}):
+            out = h2([pair(0, 30, 0, **change)])
+            self.assertEqual((out["differences"], list(out["broken"]), out["ties"]), ({"p0": 0}, ["p0"], 0))
+        self.assertEqual(h2([pair(0, 0, 30, study_minutes="90")])["differences"], {"p0": -100})
 
     def test_unknown_pair_or_topic_rejected(self):
         for change in ({"pair_id": "zz"}, {"topic": "C"}):
@@ -161,19 +174,49 @@ class H2(unittest.TestCase):
                 h2([pair(0, 9, 5, **change)])
 
 
-class H3(unittest.TestCase):
-    def test_strictly_better(self):
-        rows = lambda *xs: [(2000 + i, x, 0, 0) for i, x in enumerate(xs)]
-        self.assertEqual(s.h3({"shortage": rows(.1, .4), "momentum": rows(.2, .2)})["verdict"], "pass")
-        self.assertEqual(s.h3({"shortage": rows(.2), "momentum": rows(.2)})["verdict"], "fail")
-        self.assertEqual(s.h3({})["verdict"], "incomplete")
+def economy(emp, wage, years=(2000, 2003, 2006), n=60):
+    """Constant yearly growth per occupation, from growth functions of its number."""
+    return {y: {str(c): (20_000 * (1 + emp(c)) ** (y - 2000), 100 * (1 + wage(c)) ** (y - 2000))
+                for c in range(n)} for y in years}
 
-    def test_reads_real_backtest_output(self):
-        # Wages rise fastest where employment growth is only average, so the rules differ
-        data = {y: {str(c): (20_000 * (1 + c / 1000) ** (y - 2000), 100 * (1 + (c % 7) / 100) ** (y - 2000))
-                    for c in range(40)} for y in (2000, 2003, 2006)}
-        out = s.h3(backtest.run(data))
+
+class H3(unittest.TestCase):
+    def test_useful_signal_passes(self):
+        out = s.h3(economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100), draws=500)
         self.assertEqual((out["test_years"], out["verdict"]), (1, "pass"))
+        self.assertGreater(out["shortage"], out["random_95th_percentile"])
+
+    def test_must_beat_momentum(self):
+        # Wages do not move, so shortage ranks exactly like momentum
+        out = s.h3(economy(lambda c: c / 1000, lambda c: 0), draws=500)
+        self.assertGreater(out["shortage"], out["random_95th_percentile"])
+        self.assertEqual((out["shortage"], out["verdict"]), (out["momentum"], "fail"))
+
+    def test_must_beat_random_rankings(self):
+        # Every occupation in 2006 grows by noise unrelated to the past
+        data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
+        rng = random.Random(3)
+        data[2006] = {c: (e * rng.uniform(.9, 1.1), w) for c, (e, w) in data[2003].items()}
+        out = s.h3(data, draws=500)
+        self.assertLess(out["shortage"], out["random_95th_percentile"])
+        self.assertEqual(out["verdict"], "fail")
+
+    def test_same_shuffle_in_every_year(self):
+        outcome = {str(c): c for c in range(50)}
+        panel = ([str(c) for c in range(20)], outcome)
+        one, three = (s.random_rankings([panel] * n, draws=200) for n in (1, 3))
+        for a, b in zip(one, three):                 # separate shuffles would average out
+            self.assertAlmostEqual(a, b)
+
+    def test_histories_stay_within_the_same_years(self):
+        # "x" is the only occupation missing from year 2, so its score cannot move
+        first = {"x": 100.0} | {str(c): 0.0 for c in range(9)}
+        second = {str(c): 0.0 for c in range(9)}
+        scores = s.random_rankings([(["x"], first), (["0"], second)], draws=50)
+        self.assertEqual(set(scores), {45.0})
+
+    def test_no_test_year(self):
+        self.assertEqual(s.h3({})["verdict"], "incomplete")
 
 
 def direction(name, p, b, c, **change):

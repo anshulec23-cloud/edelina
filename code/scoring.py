@@ -1,6 +1,7 @@
 """Score the hypotheses and estimates defined in PLAN.md. Standard library only.
 
-    python code/scoring.py skill|h1|h2|sleep|directions [--root REPO]
+    python code/scoring.py skill|h1|sleep|directions [--root REPO]
+    python code/scoring.py h2 --deadline TIME
     python code/scoring.py h3 --data FOLDER
     python -m unittest discover -s code/tests
 
@@ -12,9 +13,13 @@ from datetime import date, datetime, timedelta, timezone
 from fractions import Fraction
 from pathlib import Path
 
+import backtest
+
 DECAY = 0.9                                  # per week of age
 H1_N, H1_MAX_RATIO, H1_ALPHA = 40, 0.9, 0.05  # AI error at least 10% lower, and p below 0.05
-H2_PAIRS, H2_WINS, H2_DELAY_DAYS = 20, 15, 7
+H2_PAIRS, H2_ITEMS, H2_DELAY_DAYS = 30, 30, 7
+H2_MIN_GAIN, H2_ALPHA = 5, 0.025             # percentage points; one-sided p
+H3_PERCENTILE = 0.95
 DRAWS, MIN_SLEEP, SIGN_FLIPS = 10_000, 7, 100_000
 
 
@@ -165,13 +170,11 @@ def h1(tests, predictions):
 
 # ---------- H2 ----------
 
-def binom_tail(n, k, p):
-    """P(at least k wins in n)."""
-    return sum(math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k, n + 1))
+def pair_difference(assignment, results):
+    """(AI-method score minus fixed-method score in points, reason the pair is broken or None).
 
-
-def pair_outcome(assignment, results):
-    """win, tie, loss, pending, or 'broken: reason'. Only a win counts towards H2."""
+    Returns None if the pair is not finished.
+    """
     topics = (assignment["topic_1"], assignment["topic_2"])
     if assignment["coin"] not in ("heads", "tails") or topics[0] == topics[1]:
         raise ValueError(f"pair {assignment['pair_id']}: bad coin or identical topics")
@@ -181,50 +184,104 @@ def pair_outcome(assignment, results):
             raise ValueError(f"pair {assignment['pair_id']}: unexpected result for {r['topic']!r}")
         by_topic[r["topic"]] = r
     if len(by_topic) < 2:
-        return "pending"
+        return None
     ai, fixed = (by_topic[t] for t in (topics if assignment["coin"] == "heads" else topics[::-1]))
+    broken = None
     if Fraction(ai["study_minutes"]) != Fraction(fixed["study_minutes"]):
-        return "broken: unequal study time"
+        broken = "unequal study time"
     for r in (ai, fixed):
         ended, tested = when(r["study_ended_at"]), when(r["tested_at"])
-        if (tested.date() - ended.date()).days != H2_DELAY_DAYS:
-            return f"broken: not tested {H2_DELAY_DAYS} days after study"
-        # study_minutes is a total, so this catches only certain violations
+        # study_minutes is a total, so the start time catches only certain violations
         start = ended - timedelta(minutes=float(r["study_minutes"]))
-        if start < max(when(assignment["assigned_at"]), when(assignment["tests_written_at"])):
-            return "broken: study began before the coin flip or the tests"
-    a, f = score(ai), score(fixed)
-    return "win" if a > f else "tie" if a == f else "loss"
+        if int(r["total"]) != H2_ITEMS:
+            broken = f"test did not have {H2_ITEMS} items"
+        elif (tested.date() - ended.date()).days != H2_DELAY_DAYS:
+            broken = f"not tested {H2_DELAY_DAYS} days after study"
+        elif start < max(when(assignment["assigned_at"]), when(assignment["tests_written_at"])):
+            broken = "study began before the coin flip or the tests"
+    return 100 * (score(ai) - score(fixed)), broken
 
 
-def h2(assignments, results):
-    """The first 20 assigned pairs. Broken pairs stay in and are not wins."""
+def h2(assignments, results, deadline, now):
+    """The first 30 assigned pairs, as section 6 step 6 says.
+
+    A broken pair counts as its difference or zero, whichever is lower. Once the deadline
+    (the end of week 24) has passed, every unfinished pair counts as zero.
+    """
     assignments = sorted(current(assignments), key=lambda r: when(r["assigned_at"]))
     ids = [a["pair_id"] for a in assignments]
     if len(set(ids)) != len(ids):
         raise ValueError("a pair_id is assigned more than once")
-    by_pair = defaultdict(list)
+    by_pair, late = defaultdict(list), 0
     for r in current(results):
-        by_pair[r["pair_id"]].append(r)
-    if set(by_pair) - set(ids):
-        raise ValueError(f"results without an assignment: {sorted(set(by_pair) - set(ids))}")
-    outcomes = {a["pair_id"]: pair_outcome(a, by_pair[a["pair_id"]]) for a in assignments[:H2_PAIRS]}
-    wins = sum(o == "win" for o in outcomes.values())
-    done = len(outcomes) == H2_PAIRS and "pending" not in outcomes.values()
-    return {"outcomes": outcomes, "wins": wins, "needed": H2_WINS,
-            "extra_pairs_ignored": max(0, len(ids) - H2_PAIRS),
-            "verdict": "incomplete" if not done else "pass" if wins >= H2_WINS else "fail"}
+        if r["pair_id"] not in ids:
+            raise ValueError(f"result without an assignment: {r['pair_id']}")
+        if when(r["tested_at"]) > deadline:
+            late += 1
+        else:
+            by_pair[r["pair_id"]].append(r)
+    diffs, broken = {}, {}
+    for a in assignments[:H2_PAIRS]:
+        found = pair_difference(a, by_pair[a["pair_id"]])
+        if found:
+            diff, reason = found
+            if reason:
+                broken[a["pair_id"]], diff = reason, min(diff, 0)
+            diffs[a["pair_id"]] = diff
+    unfinished = H2_PAIRS - len(diffs)
+    out = {"differences": {k: round(float(v), 2) for k, v in diffs.items()}, "broken": broken,
+           "ties": sum(v == 0 and k not in broken for k, v in diffs.items()),
+           "unfinished": unfinished, "results_after_deadline_ignored": late,
+           "extra_pairs_ignored": max(0, len(ids) - H2_PAIRS)}
+    if unfinished and now <= deadline:
+        return out | {"verdict": "incomplete"}
+    values = list(diffs.values()) + [Fraction(0)] * unfinished
+    mean, p_value = sum(values) / H2_PAIRS, sign_flip_p([float(v) for v in values])
+    passed = mean >= H2_MIN_GAIN and p_value < H2_ALPHA
+    return out | {"mean_gain": float(mean), "p": p_value, "verdict": "pass" if passed else "fail"}
 
 
 # ---------- H3 ----------
 
-def h3(results, rule="shortage", baseline="momentum"):
-    """Takes the output of backtest.run()."""
-    if not results.get(rule) or not results.get(baseline):
+def random_rankings(panels, draws=DRAWS, seed=0):
+    """Mean excess outcome of the top 20 under random rankings, one value per draw.
+
+    `panels` holds (top occupations, {occupation: outcome}) per test year. Each draw moves
+    whole score histories between occupations present in the same test years, and uses the
+    same shuffle in every year, so overlapping years stay as related as they really are.
+    """
+    present = defaultdict(list)
+    for year, (_, outcome) in enumerate(panels):
+        for c in outcome:
+            present[c].append(year)
+    groups = defaultdict(list)
+    for c, seen in present.items():
+        groups[tuple(seen)].append(c)
+    averages = [st.fmean(outcome.values()) for _, outcome in panels]
+    rng, scores = random.Random(seed), []
+    for _ in range(draws):
+        moved = {}
+        for members in groups.values():
+            moved.update(zip(members, rng.sample(members, len(members))))
+        scores.append(st.fmean(sum(outcome[moved[c]] for c in top) / len(top) - avg
+                               for (top, outcome), avg in zip(panels, averages)))
+    return scores
+
+
+def h3(data, draws=DRAWS):
+    """Shortage signal against momentum and random rankings. Takes backtest.load() output."""
+    results = backtest.run(data)
+    if not results:
         return {"verdict": "incomplete"}
-    ours, theirs = (st.fmean(r[1] for r in results[k]) for k in (rule, baseline))
-    return {rule: ours, baseline: theirs, "test_years": len(results[rule]),
-            "verdict": "pass" if ours > theirs else "fail"}
+    panels = []
+    for _, kept, rules, outcome, _ in backtest.years(data):
+        order = sorted(range(len(kept)), key=rules["shortage"].__getitem__, reverse=True)
+        panels.append(([kept[i] for i in order[:backtest.TOP_N]], dict(zip(kept, outcome))))
+    ours, theirs = (st.fmean(r[1] for r in results[k]) for k in ("shortage", "momentum"))
+    bar = sorted(random_rankings(panels, draws))[math.ceil(H3_PERCENTILE * draws) - 1]
+    return {"shortage": ours, "momentum": theirs, "random_95th_percentile": bar,
+            "test_years": len(panels),
+            "verdict": "pass" if ours > theirs and ours > bar + 1e-12 else "fail"}
 
 
 # ---------- section 4: directions ----------
@@ -283,6 +340,7 @@ def main(argv=None):
     ap.add_argument("what", choices=["skill", "h1", "h2", "h3", "sleep", "directions"])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     ap.add_argument("--data", help="folder of oews_YEAR.csv files, for h3")
+    ap.add_argument("--deadline", help="end of week 24 as an ISO time with offset, for h2")
     a = ap.parse_args(argv)
     raw = a.root / "human-model" / "raw"
     try:
@@ -291,7 +349,10 @@ def main(argv=None):
         elif a.what == "h1":
             out = h1(read_csv(raw / "tests.csv"), read_predictions(a.root / "human-model" / "ledger.md"))
         elif a.what == "h2":
-            out = h2(read_csv(raw / "h2_assignments.csv"), read_csv(raw / "h2_results.csv"))
+            if not a.deadline:
+                ap.error("h2 needs --deadline, the end of week 24")
+            out = h2(read_csv(raw / "h2_assignments.csv"), read_csv(raw / "h2_results.csv"),
+                     when(a.deadline), datetime.now(timezone.utc))
         elif a.what == "sleep":
             out = sleep(read_csv(raw / "daily.csv"))
         elif a.what == "directions":
@@ -299,8 +360,7 @@ def main(argv=None):
         else:
             if not a.data:
                 ap.error("h3 needs --data")
-            import backtest
-            out = h3(backtest.run(backtest.load(a.data)))
+            out = h3(backtest.load(a.data))
     except FileNotFoundError as e:
         sys.exit(f"No data yet: {e.filename} does not exist.")
     except ValueError as e:
