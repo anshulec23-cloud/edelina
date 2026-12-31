@@ -93,9 +93,28 @@ hides change even when it looks precise.
 | Forms of different difficulty | Change | No statistical trick can separate "forgot" from "harder form" when each form is used once and in a fixed order | Reasoning, table A | Weak | Difficulty and time are mixed up | Random order of forms |
 | Feeling of having learned | Learning | Correlation between judged and tested understanding of texts: 0.18 to 0.24. In a randomised physics class, students learned more from active teaching (+0.46 SD) but felt they learned less (-0.56 SD). Self-assessed knowledge follows motivation and satisfaction more than test results. Judging after a delay works better than judging at once | R8 (2019), R9 (2010), R10 (2023), R11 (2020), R12 (2021), R13 (2023) | Against, as a stand-in for a test | Ease feels like learning | None likely |
 
+### 2.5 Persistence
+
+| Method | What it claims to measure | Evidence | Sources and dates | Strength here | Main weakness | What would change this view |
+|---|---|---|---|---|---|---|
+| Minutes on a hard or unsolvable problem | Willingness to keep going | Times on several impossible word puzzles agree well within one sitting (r 0.70 to 0.86, 54 people). Different persistence tasks agree only partly: common factors covered 37% of the variation | P1 (2021), P2 (2018) | Weak to moderate | Mixes persistence with ability, belief that it is solvable, tiredness and sensible quitting | Same person, several kinds of task, several weeks |
+| Boring but useful work against a tempting alternative | Diligence | Links with self-report were tiny (r 0.08 to 0.17) in 921 school students, yet it added something when predicting grades and later study | P3 (2014) | Moderate for groups | Not tested on single adults over time | A repeat in adults |
+| Grit questionnaires | Long-term persistence | 88 samples, about 66,800 people: only moderately linked to performance and retention, and very strongly to conscientiousness, an older trait. The "effort" half predicts better than the "steady interest" half | P4 (2017), P5 (2021) | Weak | Mostly an old trait with a new name; easy to answer flatteringly | A version that predicts beyond conscientiousness |
+| Self-report and behaviour as the same thing | Self-control | Average link between all types of measure 0.27. Between questionnaires and tasks usually about 0.05 to 0.15 | F3 (2011), F5 (2020) | Against treating them as interchangeable | Two different things with one name | Better tasks with higher reliability |
+| Planned sessions missed | Follow-through | Real behaviour, not opinion. In studies of adults asked to log things, about 81% to 82% of prompts were answered, with very large differences between studies. 72% of studies did not deal with missing data properly | P6 (2021), P7 (2022) | Moderate, if reasons are noted | Illness, work and bad plans also cause misses | A log that separates "could not" from "did not want to" |
+
+### 2.6 Designs with one person
+
+| Method | What it claims to do | Evidence | Sources and dates | Strength here | Main weakness | What would change this view |
+|---|---|---|---|---|---|---|
+| Counting observations | Enough data to trust a pattern | Design standards ask for at least 3, better 5, points **in each phase**. That is a minimum for a readable chart, not proof. Simulations suggest at least 20 occasions when conditions are in random order. For some one-person designs, power is close to zero unless the effect is huge (d above 1.5) and there are more than 40 measurements | D1 (2012), D2 (2017), D3 (2020), D4 (2022) | Strong that 5 is few | Rules of thumb depend on the effect size | A simulation based on the first weeks' real spread |
+| Treating repeated scores as independent | Normal statistics | Neighbouring days resemble each other (autocorrelation). Published averages are near zero but vary much between cases, and with 20 points the estimate can fall anywhere from -0.26 to 0.66 when the truth is 0.22. It is almost impossible to see by eye and raises false alarms | D5 (2011), D6 (year not shown), D7 (2021), D1 (2012) | Strong that it must be considered | Six weeks are too short to measure it well | Longer logs |
+| Random order | Fair comparison inside one person | Random order is what lets a one-person trial separate cause from drift. Ignoring carry-over from one session to the next raises false alarms. In 54 health trials, fewer than 20% planned their sample size | D8 (2018), D9 (2019), D10 (2022) | Strong | Learning cannot be undone, so different topics are needed | None likely |
+| Looking at many patterns | Finding what stands out | Freedom in what to look at sharply raises false findings. A result picked because it stands out is no longer a fair test | D11 (2011), D12 (2016) | Strong warning | The report has six areas and many ways to slice them | A list of comparisons written before the data |
+
 ## 5. Sources
 
-All accessed on 2026-12-31. 65 sources: 32 read as full text (the relevant parts), 33 seen only as search extracts. Where a title was cut off
+All accessed on 2026-12-31. 82 sources: 43 read as full text (the relevant parts), 39 seen only as search extracts. Where a title was cut off
 or not shown in the search result, the table says so instead of guessing.
 
 | ID | Authors, title, journal | Published | Accessed | Read as | Kind | URL |
@@ -163,8 +182,25 @@ or not shown in the search result, the table says so instead of guessing.
 | R11 | Prinz, Golke, Wittwer. Meta-analysis of metacomprehension accuracy (title not shown). Educational Research Review, doi 10.1016/j.edurev.2020.100358. Figure cited in R10 | 2020 | 2026-12-31 | extract | Meta-analysis, second-hand | https://discovery.ucl.ac.uk/10150804/2/Shanks_Mind%20the%20Gap%20Between%20Comprehension%20and%20Metacomprehension_AAM.pdf |
 | R12 | Tekin, Roediger. The effect of delayed judgments of learning on retention. Metacognition and Learning | 2021-02-27 | 2026-12-31 | full | Three experiments | https://pmc.ncbi.nlm.nih.gov/articles/PMC7912969/ |
 | R13 | Hausman, Kubik. Delayed metacomprehension judgments do not directly improve learning from texts. Journal of Intelligence | 2023-07-24 | 2026-12-31 | full | Experiments | https://pmc.ncbi.nlm.nih.gov/articles/PMC10381644/ |
+| P1 | Määttänen and others. Evidence for a behaviourally measurable perseverance trait in humans. Behavioral Sciences | 2021-09-09 | 2026-12-31 | full | Laboratory study, 54 people | https://pmc.ncbi.nlm.nih.gov/articles/PMC8468401/ |
+| P2 | Gignac, Wong. A psychometric examination of the Anagram Persistence Task: more than two unsolvable anagrams may not be better. Assessment | 2018 | 2026-12-31 | extract | Reliability study; reports adequate consistency | https://www.sciencegate.app/document/10.1177/1073191118789260 |
+| P3 | Galla and others. The Academic Diligence Task (ADT). Contemporary Educational Psychology | 2014-10 | 2026-12-31 | full | Study, 921 school students | https://pmc.ncbi.nlm.nih.gov/articles/PMC4170650/ |
+| P4 | Credé, Tynan, Harms. Much ado about grit: a meta-analytic synthesis of the grit literature. Journal of Personality and Social Psychology 113(3), 492-511 | 2017 (online 2016) | 2026-12-31 | extract | Meta-analysis, 88 samples | https://pubmed.ncbi.nlm.nih.gov/27845531/ |
+| P5 | Datu. Beyond passion and perseverance: review and future research initiatives on the science of grit. Frontiers in Psychology | 2021-01-27 | 2026-12-31 | full | Narrative review | https://pmc.ncbi.nlm.nih.gov/articles/PMC7873055/ |
 | P6 | Williams and others. Compliance with mobile ecological momentary assessment of self-reported health-related behaviors and psychological constructs in adults. Journal of Medical Internet Research | 2021-03-03 | 2026-12-31 | full | Meta-analysis, 68 data sets | https://pmc.ncbi.nlm.nih.gov/articles/PMC7970161/ |
 | P7 | Perski and others. Understanding health behaviours in context. Health Psychology Review | 2022-09-15 | 2026-12-31 | full | Systematic review, 633 studies | https://pmc.ncbi.nlm.nih.gov/articles/PMC9704370/ |
+| D1 | Smith. Single-case experimental designs: a systematic review of published research and current standards. Psychological Methods | 2012-07-30 | 2026-12-31 | full | Systematic review, 409 studies | https://pmc.ncbi.nlm.nih.gov/articles/PMC3652808/ |
+| D2 | Michiels, Heyvaert, Onghena. Simulation of randomisation tests in single-case designs (title not shown). Behavior Research Methods | 2017 | 2026-12-31 | extract | Simulation | https://rd.springer.com/content/pdf/10.3758/s13428-017-0885-7.pdf |
+| D3 | Bouwmeester, Jongerling. Power of a randomization test in a single case multiple baseline AB design. PLoS ONE | 2020-02-06 | 2026-12-31 | full | Simulation; cites earlier work for the "close to zero" statement | https://pmc.ncbi.nlm.nih.gov/articles/PMC7004358/ |
+| D4 | Tueller and others. Power analysis for idiographic (within-subject) clinical trials. Behavior Research Methods | 2022-12-16 | 2026-12-31 | full | Simulation: larger effects and more observations raise power most | https://pmc.ncbi.nlm.nih.gov/articles/PMC9757638/ |
+| D5 | Shadish, Sullivan. Characteristics of single-case designs (end of title not shown). Behavior Research Methods | 2011 | 2026-12-31 | extract | Review, 809 designs | https://doi.org/10.3758/s13428-011-0111-y |
+| D6 | Paper on autocorrelation in single-case designs (title and authors not shown). Behavior Research Methods | not shown | 2026-12-31 | extract | Statistical paper | https://dx.doi.org/10.3758/s13428-012-0282-1 |
+| D7 | Natesan Batley, Nandakumar, Palka, Shrestha. Comparing the Bayesian unknown change-point model and simulation modeling analysis to analyze single case experimental designs. Frontiers in Psychology | 2021-01-15 | 2026-12-31 | full | Method comparison | https://pmc.ncbi.nlm.nih.gov/articles/PMC7843386/ |
+| D8 | Shaffer, Kronish, Falzon, Cheung, Davidson. N-of-1 randomized intervention trials in health psychology. Annals of Behavioral Medicine | 2018-02-03 | 2026-12-31 | full | Systematic review, 54 studies | https://pmc.ncbi.nlm.nih.gov/articles/PMC6128372/ |
+| D9 | Blackston, Chapple, McGree, McDonald, Nikles. Comparison of aggregated N-of-1 trials with parallel and crossover randomized controlled trials using simulation studies. Healthcare | 2019-11-06 | 2026-12-31 | full | Simulation | https://pmc.ncbi.nlm.nih.gov/articles/PMC6955665/ |
+| D10 | Schmid, Yang. Bayesian models for N-of-1 trials. Harvard Data Science Review | 2022-09-08 | 2026-12-31 | full | Method paper | https://pmc.ncbi.nlm.nih.gov/articles/PMC10817775/ |
+| D11 | Simmons, Nelson, Simonsohn. False-positive psychology. Psychological Science 22(11), 1359-1366 | 2011-11 | 2026-12-31 | extract | Simulation and experiments | https://pubmed.ncbi.nlm.nih.gov/22006061/ |
+| D12 | Greenland and others. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. European Journal of Epidemiology | 2016-05-21 | 2026-12-31 | full | Method guide | https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/ |
 
 ## 6. Challenge
 
