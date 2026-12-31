@@ -42,12 +42,13 @@ date in the ledger, and let the profile report name it as another possible expla
 | One enjoyment rating (1 to 5) | Enjoyment at that moment | One-item ratings are defensible for momentary feelings (153 people, preregistered), but about 27% of the variation in one study was plain measurement error | I11 (2022), I12 (2023) | Moderate for the moment, weak for lasting interest | One rating is noisy; the error is invisible unless an item is repeated | A repeat rating a few minutes later that agrees closely |
 | Experience sampling (short ratings many times over days) | Usual level and ups and downs | Interest ratings move a lot from day to day: only 30% to 49% of the variation was stable difference between people (54 students, three weeks). Averages over many sessions are stable: r about 0.7 to 0.9 between two halves of 20 sessions. People answer about 80% to 84% of prompts | I10 (2018), I13 (2015), P6 (2021), P7 (2022) | Moderate to strong with 20 or more ratings; weak with 6 | Burden and missing answers | Evidence that 5 or 6 ratings already give a stable average |
 | "Wanted to continue" (yes or no) | Lasting interest | Closest evidence is on intentions: they explain about 18% to 23% of the variation in later behaviour. Changing an intention changes behaviour less than the link suggests. Steady intentions predict better (r about 0.60) than unsteady ones (about 0.27) | I14 (2022) | Weak | Costs nothing to say yes. Health behaviours, not hobbies | A check of whether the activity really was taken up again |
-| First-weeks interest as a forecast of lasting interest | Lasting interest | Theory says a spark can grow into lasting interest if it is repeated and feels meaningful. Studies disagree on how much a rating reflects the moment or the person. No pooled estimate was found | I8 (2016), I9 (2015) | Weak | Newness itself raises interest. In one course study the effect of a new game-like format faded after about 4 weeks | Follow-up of the same person after 6 to 12 months |
+| First-weeks interest as a forecast of lasting interest | Lasting interest | Theory says a spark can grow into lasting interest if it is repeated and feels meaningful. Studies disagree on how much a rating reflects the moment or the person. No pooled estimate was found | I8 (2016), I9 (2015) | Weak | Newness itself raises interest. In one course study the effect of a new game-like format began to fade after about 4 weeks (I18) | Follow-up of the same person after 6 to 12 months |
 
 **Being watched and being new.** A review of 19 studies found that taking part in research does change behaviour, but the size cannot be
 stated with confidence (I15, 2014). A later pooled estimate was an odds ratio of 1.41 (95% range 1.13 to 1.75), and it disappeared in well-designed
 studies (I16, 2022). Logging one's own behaviour on a device had small effects, d 0.27 to 0.30, mostly shown for physical activity (I17, 2022).
-Newness faded after about four weeks in a study of 756 students (I18, 2022), so a six-week profile is mostly made of "new" weeks.
+In a study of about 756 students the effect of something new began to fade after about four weeks and partly came back between weeks 6 and 10
+(I18, 2022). So a six-week profile is mostly made of "new" weeks.
 Whether first ratings are too high is disputed: one team found it, mostly for negative feelings (I19, 2018), and a pooled analysis of seven data
 sets found little (d from -0.05 to 0.14; I20, year not seen).
 
@@ -187,7 +188,7 @@ approval before the first real result. The `note` columns in the log templates a
 | W7 | Section 11, focus 1-5 as focus | A feeling, weakly linked to performance across people (F1, F4), though not empty (F2) | Medium | *Caution:* write "rated focus". After H1 ends, check it against test scores |
 | W8 | Section 11, interest: one free hour a week | Six choices. Average uncertain by ±0.9 points; 6 of 6 "yes" still allows 54% (table B). A set hour that is logged is not quite free (I7, I15) | **High** for claims about lasting interest; medium for a list of choices | *Caution:* list the choices, do not rank interests. Note in `note` whether the same activity was also done unasked that week |
 | W9 | Section 11, "wanted to continue" | Easy to say, moderate predictor at best (I14) | Medium | *Caution:* treat as a feeling. A later, unasked return to the activity counts for more |
-| W10 | Section 11, six weeks for interest | Newness may last about 4 weeks (I18). Six weeks cannot show lasting interest (I8) | Medium | *Caution:* say "in the first six weeks". Compare again at a later monthly review if the owner wants |
+| W10 | Section 11, six weeks for interest | The effect of newness may last about 4 weeks or longer (I18). Six weeks cannot show lasting interest (I8) | Medium | *Caution:* say "in the first six weeks". Compare again at a later monthly review if the owner wants |
 | W11 | Section 11, persistence: minutes on a hard problem, at most 10 | Limit hides long efforts (27% to 61% may hit it, table B). Solved problems are left out, so fewer than 5 values may remain. Mixes ability with persistence (P1) | **High** | *Caution:* give the count "stopped early, reached the limit, solved" instead of an average. Low confidence whenever fewer than 5 unsolved problems remain |
 | W12 | Section 11, planned sessions missed | Misses also come from illness, work or an overfull plan (P7) | Medium | *Caution:* write the reason in `note` and count "could not" apart from "did not" |
 | W13 | Section 11, "unfamiliar" probe topics | The subject's own guess. A near-zero first score hides differences; near 100% afterwards hides gain. If multiple choice, guessing adds 25% with four options | Medium | *Caution:* show before and after scores, not only the gain, and mark scores under 10% or over 90%. *Procedure:* let the test-writing chat state the question type for all three tests |
@@ -219,7 +220,7 @@ approval before the first real result. The `note` columns in the log templates a
 - Little evidence covers adults learning alone at home. Much of it comes from students, patients or laboratories.
 - Evidence on AI-written and AI-graded tests is new, mostly medical, and ages quickly as models change.
 - The calculations use assumed spreads. The first weeks of real data could replace them, but only to describe precision, not to change rules.
-- Many web pages were not reachable, so just over half of the sources are marked `extract`.
+- Many web pages were not reachable, so about half of the sources are marked `extract`.
 
 ## 5. Sources
 
