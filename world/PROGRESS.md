@@ -18,7 +18,7 @@ eutils.ncbi.nlm.nih.gov, api.crossref.org, export.arxiv.org, api.worldbank.org, 
 | Stage | Files | State |
 |---|---|---|
 | 0. Rules committed | `protocol/world-research/` | done |
-| A. 28 industry entries, challenged and answered | `sealed/entry-01.md` to `entry-28.md` | in progress |
+| A. 28 industry entries, challenged and answered | `sealed/entry-01.md` to `entry-28.md` | done |
 | 1a. Niche list fixed | `niches/list.csv` | done |
 | 1b. Scan and score every main niche, in batches of 7 by list order | `niches/scores/batch-NN.csv`, `seen-NN.csv` | in progress |
 | 1c. Blind second scorer, 12 random niches | `niches/scores/second-NN.csv`, then `python code/niches.py compare` | not started |
