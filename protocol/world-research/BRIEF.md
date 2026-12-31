@@ -39,6 +39,28 @@ every niche, whether you expect high or low scores. Find the figure first, then 
    copy the `even-*.csv` row. Look as hard for evidence that lowers a score as for evidence that raises it. A score that no longer stands up becomes lower or unknown.
 4. Save both files together, then start the next niche. About 15 to 25 look-ups per niche.
 
+**Attacking a niche (wave 3).** You did not study it. Your aim is to destroy the case for its high score, not to be balanced. Do not look at `ranking-*.csv`.
+Read `deep/NNN.md` and `scores/deep-NNN.csv`, then write `attack/NNN.md` with these headings:
+- `## 1. Case against`: the strongest reasons why the scores, or the story behind them, are wrong: old or misread figures, wide figures passed off as the niche, one-off deals,
+  demand that depends on one subsidy, customer or country, substitutes, past booms that failed, bottlenecks already easing, shortages claimed by interested parties.
+- `## 2. Claims checked`: at least 10 claims, all seven scores included: does the cited source say it, for that year, region and unit? Table: `ID | Checked against (URL, date) | Read as |
+  Result: held, wrong, or could not check`.
+- `## 3. Score changes`: table `Measure | Old score and range | New score and range | Reason and source | Read as`. Apply the bands in RULES.md literally. Changes go up as well as down if the
+  evidence says so.
+- `## 4. Verdict`: destroyed, weakened or survived, with the one fact that would change it.
+- `## 5. Sources`: one document per row, as in wave 2.
+- `## 6. Answer`: leave empty; the settling agent fills it.
+Do not change the deep files. Save with `save.sh`.
+
+**Settling a niche.** A third agent, who neither studied nor attacked it, reads both files, opens or searches the disputed sources, and fills `## 6. Answer`: one row per score change
+(`Measure | Decision | Final score and range | Reason and source`). The better source wins. If neither is better, the range covers both and the score is the middle, rounded towards the
+lower score. It then updates `scores/deep-NNN.csv`, corrects wrong claims in `deep/NNN.md` (marked "corrected after attack"), and saves all three.
+
+**Predicting (final top 10 only).** `predictions/NNN.csv`, one row for 12 months (`check_on` 2027-12-31) and one for 24 months (2028-12-31), columns as in `code/niches.py`.
+Use a measure that a named public source publishes regularly, and one that will be out soon after the check date; say in `check_source` where and when. `value_now` was seen in a source.
+`trend_would_give` is what simple continuation of the last 3 years gives, so that the prediction can be compared with it. The probability range is an estimate from how often such series moved that
+much in the past; put that base rate in `prediction`. Avoid thresholds that are almost certain either way. `would_disprove` names the exact result that makes it wrong. No advice.
+
 **Files**, all in `world/sealed/niches/`
 - `list.csv`: niche_id (N001...), role (main or reserve), field, name, definition, excludes, mainly_ai (yes/no), order. Fixed before scoring.
 - `scores/batch-NN.csv` (wave 1), `scores/second-NN.csv` (second scorer), `scores/deep-NNN.csv` (waves 2 and 3, one per niche): one row for each of M1 to M7:

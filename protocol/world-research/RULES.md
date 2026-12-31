@@ -127,4 +127,7 @@ reported. If fewer than 70% are within 1 point, the ranking is labelled unreliab
 - Four of seven measures are growth measures and tend to move together, so equal weights favour growth. Test A shows how much that matters.
 - Little-discussed niches have less data, so more of them may be left unranked. The number is reported.
 - The top 30 are partly there by luck in the scan. Their scores will tend to drop on a second look, and niches outside the 30 get no second look.
+- The pass mark for the second scorer (70% within 1 point) turned out to be too easy: scores shuffled at random within each measure already agree about 73% of the time. The result
+  should be read against that. Noted on 2026-12-31 after the comparison was run; the pass mark was not changed.
+- "Little discussed" is probably claimed too often, because many search results show no date and were not counted.
 - All agents are the same kind of model, so agreement between them is not independent evidence.
