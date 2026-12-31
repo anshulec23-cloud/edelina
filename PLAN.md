@@ -63,7 +63,7 @@ Keep the repository private. Record the date and model version for every output.
 
 ## 10. Roles and prompts
 
-### Builder (Claude Code, Opus 5.5)
+### Builder (Claude Code, Opus 5.6)
 > Read PLAN.md. Do not start any stage or collect data. Create the folder structure, log templates and scoring code with tests. List every ambiguity and assumption. Then stop for approval.
 
 ### Critic (GPT-6.3 Astra, or another lab's model)

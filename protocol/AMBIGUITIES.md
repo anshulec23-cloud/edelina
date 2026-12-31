@@ -1,0 +1,72 @@
+# Ambiguities and assumptions
+
+For PLAN.md version 0.1 (draft), written 2026-12-31 by Claude Opus 5.6. Nothing here changes
+the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
+Simulated figures come from made-up data under stated assumptions; they are estimates.
+
+## A. Settle before freezing
+
+These can change a verdict or make it meaningless.
+
+1. **H1's baseline is weak.** One past score is noisy, so plain averaging beats it. With stable
+   skill, one test a week and no knowledge of the subject, the section 4 formula itself passed H1 in
+   74-89% of simulated runs (10 or 20 items; 8 skills with 5 predictions each, or 4 with 10).
+   Changing skill would alter this. *Current choice:* the plan's rule decides the verdict. The
+   formula's error is also printed, labelled as an addition.
+2. **H3 does not test the direction rule in section 4.** `backtest.py` compares "shortage",
+   "momentum" and "high_pay". None uses p, B or C. *Current choice:* "the rule" means "shortage".
+3. **H3 has no margin or minimum number of test years.** Any positive difference passes, even
+   from one year. *Current choice:* scored literally; the number of test years is printed.
+4. **H1 has no schedule, skill list, test length or deadline.** Can H2 tests count? *Current
+   choice:* the first 40 eligible tests in test order, from `tests.csv` only.
+5. **What happens to an H2 pair that breaks the procedure?** *Current choice:* it stays among the
+   20 and is not a win, so pairs cannot be dropped after seeing scores.
+6. **How equal is "equal study time", and how exact is "7 days later"?** *Current choice:*
+   identical minutes and exactly 7 calendar days. This is strict; a tolerance must be set in advance.
+7. **What is the "fixed method", exactly?** Self-testing with spaced review needs a set schedule.
+   The AI may also choose that same method, which would make the pair a comparison of nothing.
+   *Current choice:* none; the scorer cannot detect it.
+8. **Who judges "similar difficulty", and how?** *Current choice:* none.
+
+## B. Other ambiguities in the plan
+
+9. "At least 10% lower" could mean 10% or 10 percentage points. *Current choice:* AI error is at
+   most 0.9 times the baseline error. If the baseline error is zero, H1 fails.
+10. A first test in a skill has no last score. *Current choice:* it is excluded and counted.
+11. "Age in weeks" could be whole or fractional. *Current choice:* fractional.
+12. "Each result" could be a test or a question. *Current choice:* every question counts, so longer
+    tests carry more weight.
+13. The shape of the p, B and C ranges, and whether they move together, is not stated. *Current
+    choice:* uniform and independent; a tie shares the draw; the random seed is fixed at 0.
+14. "How often each option ranks first" favours wide, risky ranges, and "none" is not an option in
+    the draws although stage 9-20 allows it. *Current choice:* scored literally, with mean V printed too.
+15. "Average sleep in a week" does not define the week or missing days. *Current choice:* Monday to
+    Sunday, averaged over logged days, with the number of days printed. "Reduce workload" has no amount.
+16. "Pass mark" for a direction has no format or deadline. *Current choice:* a free-text column, not scored.
+17. "Confidence level" has no scale. *Current choice:* low, medium or high with a reason.
+18. Section 8 success has no number or minimum, and "prediction error has fallen" has no comparison
+    period. *Current choice:* not scored.
+19. Section 6 asks for a coin flip but not who flips it or how it is evidenced. *Current choice:* the
+    owner records it before study; heads gives topic 1 the AI-chosen method.
+20. "Test without AI" and "the subject does not see the tests" depend on the owner. The subject also
+    knows which method is in use, so only the grader is blind.
+21. "Fresh Opus session" (Judge) has no version. *Current choice:* left as written.
+22. PLAN.md is still labelled 0.1 after the model-name edit. *Current choice:* the change log
+    records the edit; the owner decides on a new number.
+
+## C. Assumptions made for the scaffold
+
+23. The owner writes everything in `raw/`. AI may read it but not append to it. A correction is a
+    full new row naming the row it replaces. The scripts do not prevent edits; Git history shows them.
+24. Section 9 has no place for templates, so they are in `protocol/templates/`. `raw/`, `wiki/` and
+    `world/` are empty apart from placeholder files.
+25. The first prediction for a test stands. Later ones are ignored and counted, and so are tests
+    with no prediction or a late one. Times are typed by hand, so they are only as reliable as the log.
+26. H1 predictions are proportions from 0 to 1, and all skills count equally per prediction.
+27. H1 and H2 give no verdict until 40 predictions or 20 pairs are complete. Extras are ignored.
+28. The H2 scorer checks the assignment and test-writing times only roughly, because it knows total
+    study minutes and the end time, not each session.
+29. The Python standard library is enough. `code/` must not become a package (no `__init__.py`),
+    because Python already has a module named `code`.
+30. `backtest.py` is unchanged and was not run on real data. Its default folder, `data`, is not in
+    section 9, so `scoring.py h3` asks for the folder.
