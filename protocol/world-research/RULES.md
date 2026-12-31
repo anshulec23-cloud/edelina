@@ -137,5 +137,8 @@ reported. If fewer than 70% are within 1 point, the ranking is labelled unreliab
 - The top 30 are partly there by luck in the scan. Their scores will tend to drop on a second look, and niches outside the 30 get no second look.
 - The pass mark for the second scorer (70% within 1 point) turned out to be too easy: scores shuffled at random within each measure already agree about 73% of the time. The result
   should be read against that. Noted on 2026-12-31 after the comparison was run; the pass mark was not changed.
+- The distortion check can miss a jump when Eurostat hides a country's figures. Settling agents found cases in two attacked niches and changed only those, so other niches that share the same
+  industry class may be treated slightly differently.
+- Attacked niches had their scores checked harder than the others, so a niche that has not been attacked can rise past them. That is why newcomers to the top 10 are attacked too.
 - "Little discussed" is probably claimed too often, because many search results show no date and were not counted.
 - All agents are the same kind of model, so agreement between them is not independent evidence.
