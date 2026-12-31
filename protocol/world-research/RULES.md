@@ -98,6 +98,11 @@ other is reported beside it.
 
 The ranking also shows how many known scores are about the niche itself (`own_scores`), because a niche can reach 4 known scores mostly on wide figures.
 
+**Correction, 2026-12-31, after the first scan ranking and before any attack.** 21 of the 169 common investment and hiring figures were distorted by one country in one year. Following
+the "unusual year" rule above, their scores now leave that country out and their ranges cover both. A figure was corrected if one country's jump (at least 1.5 times the neighbouring year)
+changed the band and moved growth by at least 2.5 points a year. That last limit was chosen after seeing first results; at 1 point 27 figures would change, at 5 points 13. The correction
+moved 3 niches into the top 30 and 3 out. All 33 are studied and ranked together. Both rankings are kept (`ranking-scan.csv` and `ranking-scan-before-fix.csv`).
+
 ## Ranking
 
 1. A niche is ranked only if at least 4 of the 7 scores are known. Others are listed as "not enough data", never as low.
