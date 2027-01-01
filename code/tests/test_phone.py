@@ -1,5 +1,6 @@
 """A full practice run of phone logging on made-up data: 24 weeks, a fake GitHub and a fake clock."""
-import json, random, shutil, sys, tempfile, unittest
+import contextlib, io, json, random, shutil, sys, tempfile, unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -211,6 +212,56 @@ class Refusals(Base):
         w.hub.say = real
         w.run()
         self.assertIn("Question", w.hub.sent[-1][1])
+
+
+class Chats(Refusals):
+    """The question chat and the guess chat, with a made-up model."""
+
+    def fake(self, prompt, model):
+        self.prompts.append(prompt)
+        if prompt.startswith("Write"):
+            self.n += 100
+            return questions(70, f"SECRET{self.n}-"), "made-up"
+        if prompt.startswith("Answer"):                              # the checker rejects every 7th question
+            asked = json.loads(prompt[prompt.index("[{"):])
+            return ["?" if x["n"] % 7 == 0 else next(a for a, o in x["options"].items() if o.startswith("right")) for x in asked], "made-up"
+        return {line: 0.4321 for line in prompt.split("improvement over time.\n")[1].split("\n\n")[0].split("\n")}, "made-up"
+
+    def chat(self, command):
+        self.prompts, self.n, posted, out = [], 0, [], io.StringIO()
+        def latest(root, folder):
+            for f in ("phone/state.json", "phone/public.key", "human-model/ledger.md", "human-model/raw/tests.csv", "protocol/START_DATE"):
+                if (self.w.root / f).exists():
+                    (Path(folder) / f).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(self.w.root / f, Path(folder) / f)
+            return "x/y"
+        with mock.patch.multiple(phone, latest=latest, post=lambda repo, number, lines: posted.extend(lines)), contextlib.redirect_stdout(out), \
+                mock.patch.object(phone.write_tests, "__defaults__", (self.fake,)), mock.patch.object(phone.make_guesses, "__defaults__", (self.fake,)):
+            phone.chat(self.w.root, command)
+        return posted, out.getvalue()
+
+    def test_question_chat_posts_sealed_tests_and_prints_no_question(self):
+        posted, shown = self.chat("tests")
+        self.assertEqual(len(posted), 80)                            # weeks 2 to 6; week 1 is already there
+        self.assertNotIn("SECRET", shown + "".join(posted))
+        for line in posted[:5]:
+            phone.check(phone.unseal(line, KEY), self.w.skills)
+        self.w.reply("\n".join(posted), number=self.w.state["mailbox"])
+        self.assertEqual(len(self.w.state["tests"]), 96)
+        self.assertIn("no probability", "".join(self.prompts))
+
+    def test_guess_chat_sees_only_marks_and_prints_no_guess(self):
+        w = self.w
+        self.assertEqual(self.chat("guess")[0], [])
+        w.reply("start")
+        w.reply(w.letters(7) + " 2", 12)
+        posted, shown = self.chat("guess")
+        self.assertEqual((len(posted), len(self.prompts)), (1, 1))
+        self.assertNotIn("0.43", shown)
+        for word in ("Question", "focus", "minutes", "sealed"):
+            self.assertNotIn(word, self.prompts[0])
+        self.assertIn("received", w.reply(posted[0], number=w.state["mailbox"]))
+        self.assertEqual(self.chat("guess")[0], [])                  # not twice
 
 
 class Everything(Base):

@@ -11,7 +11,7 @@
 5. Wait about 2 minutes. A message called **Practice** arrives. Do what it says: reply `start`, then your letters and focus, then `7.5 3 0`.
 6. It answers **Everything works**.
 
-Then a test-writing chat must send the 16 tests for week 1 (`AI-STEPS.md`). Only after both does week 1 start on 4 January. Otherwise it starts on 11 January.
+Then start the question chat, which sends the tests, and the guess chat (`AI-STEPS.md`). Only after both does week 1 start on 4 January. Otherwise it starts on 11 January.
 
 ## Every day
 

@@ -2,22 +2,27 @@
 
 Use a **separate chat for each role**. Read `phone/WANTED.md` first: it says what is missing and gives the mailbox number. Never open `world/sealed/`.
 
+The question chat and the guess chat each run one command (below). The others work by hand:
+
 1. Write a JSON file **outside the repository**, holding one message or a list of them (forms below).
 2. Run `python code/phone.py seal FILE.json`. It checks the file, shuffles the answer options and prints one sealed line per message. It needs `pip install cryptography`.
 3. Post the sealed lines as one comment on the mailbox issue. Keep a comment under 60,000 characters. Read the program's reply: it says what was received or refused.
 4. Delete the JSON file. Never show questions, answers or guesses to the owner, and never commit them.
 
-## Test writer (H1)
-Reads only the skill and its limits in `human-model/ledger.md`. Ten multiple-choice questions, four options, one clearly right answer, mixed difficulty, aimed at about 55-65% for an engineer.
-Keep the difficulty the same from week 1 to week 6 and repeat no question. Check every answer a second time.
+## Question chat (H1)
+Runs one command, which writes the tests for every skill and week still missing:
 
-    {"kind": "test", "skill": "chemistry", "week": 1, "model": "...", "questions": [{"q": "...", "options": ["...", "...", "...", "..."], "answer": "B"}]}
+    python code/phone.py tests
 
-## Predictor (H1)
-Reads `human-model/raw/tests.csv`, never `profile_*.csv`, the profile report, `world/` or any test. Run it **every morning** in weeks 2-8, before the 05:17 message,
-because a guess counts only after the latest mark in that skill and before the test is sent.
+A separate model call without tools or files writes the questions. A second model answers them without the key, and a question is used only if both agree. All six weeks of a
+skill are written together and dealt out at random, so no week is harder by design. Only counts are printed. Run it again if a skill fails.
 
-    {"kind": "guess", "skill": "chemistry", "week": 2, "predicted": 0.6, "model": "..."}
+## Guess chat (H1)
+Runs one command **every morning** in weeks 1-8, before the 05:17 message, because a guess counts only after the latest mark in that skill and before the test is sent:
+
+    python code/phone.py guess
+
+The model that guesses gets only skill names, dates and marks. It can't open files, so it can't see tests, answer keys, `profile_*.csv` or `world/`. Only a count is printed.
 
 ## Test writer (H2), from a different lab than the coach's model
 Thirty questions for each topic, in the same form as above. A chat that is not the coach has first judged the two topics to be of similar difficulty. At most four weeks ahead, in order.

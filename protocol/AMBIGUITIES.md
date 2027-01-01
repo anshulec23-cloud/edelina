@@ -9,8 +9,8 @@ Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner ap
 ## Update for version 1.5: new test rules and phone logging
 
 - **Where this section and an older one disagree, this one wins.** It settles who writes H1 tests, the number of skills, the H1 schedule check and who flips the coin.
-- **The questions are not written.** H1 needs 96 tests (960 questions). Without the 16 for week 1 by the cutoff, week 1 moves.
-- **The predictor must run every morning** in weeks 2-8. Without its guess a test is not sent. Nothing starts that chat by itself yet.
+- **The questions are not written yet.** `python code/phone.py tests` writes them. Two models must agree on each answer, but no person checks the questions or their difficulty.
+- **The predictor must run every morning** in weeks 2-8. Without its guess a test is not sent. A daily scheduled task in the guess chat runs `python code/phone.py guess`.
 - AI chats post with the owner's GitHub account, so the program can't tell a chat's message from the owner's. *Current choice:* sealed lines count only in the
   mailbox, and plain replies only in the daily messages.
 - The owner could open the seal with the password, and can see AI chats that wrote a test or guess. *Current choice:* do not look.

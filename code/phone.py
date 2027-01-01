@@ -1,11 +1,14 @@
 """Phone logging (PLAN.md section 13). The subject replies to GitHub messages; this program keeps the logs.
 
     python code/phone.py run                 what .github/workflows/phone.yml calls. Needs PHONE_KEY and GITHUB_TOKEN
+    python code/phone.py tests               for the question chat: write, check, seal and post every missing H1 test
+    python code/phone.py guess               for the guess chat: guess, seal and post every score that can be guessed now
     python code/phone.py seal FILE.json      for AI chats: check a file, print one sealed line for the mailbox
 
 Every run reads all new messages in order, so a missed or cancelled run loses nothing. It never reads world/.
 """
-import argparse, base64, copy, csv, io, json, os, re, secrets, subprocess, sys, urllib.error, urllib.request, zlib
+import argparse, base64, copy, csv, io, json, os, re, secrets, subprocess, sys, tempfile, urllib.request, zlib
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -532,12 +535,18 @@ class Phone:
             (self.root / s.START_FILE).write_text(f"{s.PLANNED}\n")
         self.say(f"All is ready. Week 1 starts on **{self.start.date()}**.")
 
+    def missing(self):
+        """(skill, week) of each H1 test not yet received, and of each guess that can be made now."""
+        st, done = self.state, self.marks()
+        tests = [(k, w) for w in range(1, s.H1_TESTS + 1) for k in self.skills if test_id(k, w) not in st["tests"]]
+        guesses = [(k, w) for w in range(2, s.H1_TESTS + 1) for k in self.skills
+                   if test_id(k, w - 1) in done and not {test_id(k, w)} & (done.keys() | st["guesses"].keys()) and not st["tests"].get(test_id(k, w), {}).get("sent_at")]
+        return tests, guesses
+
     def wanted(self):
         """What AI chats should send next. Holds no question, answer or guess."""
-        st, done = self.state, self.marks()
-        tests = [test_id(k, w) for w in range(1, s.H1_TESTS + 1) for k in self.skills if test_id(k, w) not in st["tests"]]
-        guesses = [test_id(k, w) for w in range(2, s.H1_TESTS + 1) for k in self.skills
-                   if test_id(k, w - 1) in done and test_id(k, w) not in done and test_id(k, w) not in st["guesses"]]
+        st = self.state
+        tests, guesses = ([test_id(*x) for x in part] for part in self.missing())
         checks = [n for n, p in st["pairs"].items() if len(p["answers"]) == 2 and not p["marked"]]
         lines = [f"# Wanted from AI chats\n\nWritten by `code/phone.py`. Steps: `protocol/phone/AI-STEPS.md`. Mailbox: issue {st['mailbox']}. Week 1: {self.start.date()}.\n"]
         for title, items in (("H1 tests", tests), ("H1 guesses", guesses), ("H2 pairs to compare", checks)):
@@ -615,12 +624,147 @@ def git_save(root):
     return save
 
 
+# ---------- the question chat and the guess chat ----------
+# The chat only starts a command. A separate model call with no tools, files or memory does the thinking, and its text is never printed.
+
+def ask(prompt, model):
+    """One isolated model call. Returns (parsed JSON, model name). Errors never repeat what the model wrote."""
+    with tempfile.TemporaryDirectory() as empty:
+        out = subprocess.run(["claude", "-p", "--model", model, "--tools", "", "--safe-mode", "--strict-mcp-config", "--no-session-persistence",
+                              "--output-format", "json", "--system-prompt", "You answer with one JSON value and nothing else."],
+                             input=prompt, cwd=empty, capture_output=True, text=True, timeout=900)
+    try:
+        reply = json.loads(out.stdout)
+        text = reply["result"]
+        names = reply["modelUsage"]
+        return json.loads(text[min(i for i in (text.find("["), text.find("{")) if i >= 0):max(text.rfind("]"), text.rfind("}")) + 1]), max(names, key=lambda n: names[n]["outputTokens"])
+    except (ValueError, KeyError, TypeError):
+        raise ValueError("the model call gave no usable answer") from None
+
+
+def write_tests(skill, limits, weeks, ask=ask):
+    """Tests for one skill. A second model answers every question without the key; a question counts only if both agree."""
+    need, good, writer = len(weeks) * s.H1_ITEMS, {}, ""
+    for _ in range(4):
+        short = need - len(good)
+        if short <= 0:
+            break
+        got, writer = ask(f"""Write {short + max(3, short // 5)} multiple-choice questions on "{skill}" for an engineer who last studied it years ago.
+Limits: {limits or "none"}. Stay inside the skill. Four different options, exactly one clearly right, believable wrong ones of similar length. Mixed difficulty, so that this
+person would get about 60% right. Each question stands alone, covers a different point, needs no picture and can be done in 90 seconds with pen and paper. Put any table or code
+in the question text. Do not mention options by letter. Check each answer.
+Give a JSON list: [{{"q": "...", "options": ["...", "...", "...", "..."], "answer": "B"}}]
+""" + ("Do not repeat these questions:\n" + "\n".join(good) if good else ""), "opus")
+        fresh = []
+        for q in got if isinstance(got, list) else []:
+            try:
+                check_questions([q], 1)
+                fresh += shuffled([q])
+            except (ValueError, KeyError, TypeError, AttributeError):
+                pass
+        if not fresh:
+            continue
+        blind, _ = ask("Answer each question. Use \"?\" if no option or more than one option is right, or if the question is unclear.\nGive a JSON list of "
+                       + f"{len(fresh)} strings, each A, B, C, D or ?, in order.\n"
+                       + json.dumps([{"n": i, "q": q["q"], "options": dict(zip("ABCD", q["options"]))} for i, q in enumerate(fresh, 1)]), "sonnet")
+        if isinstance(blind, list) and len(blind) == len(fresh):
+            good |= {q["q"].strip(): q for q, b in zip(fresh, blind) if b == q["answer"]}
+    if len(good) < need:
+        raise ValueError(f"only {len(good)} of {need} questions passed the check")
+    pool = list(good.values())
+    secrets.SystemRandom().shuffle(pool)                         # so that no week is harder by design
+    return [{"kind": "test", "skill": skill, "week": w, "model": writer, "questions": pool[i * s.H1_ITEMS:(i + 1) * s.H1_ITEMS]} for i, w in enumerate(weeks)]
+
+
+def make_guesses(wanted, rows, ask=ask):
+    """The model sees only skill names, dates and marks."""
+    marks = [f"{r['skill']} | {r['tested_at'][:10]} | {r['correct']} of {r['total']}" for r in rows]
+    names = [f"{k}, week {w}" for k, w in wanted]
+    got, model = ask("One person takes a 10-question multiple-choice test (4 options) in each of 16 skills every week for 6 weeks. All marks so far:\n" + "\n".join(marks)
+                     + "\n\nPredict the next mark for each line below, as a proportion from 0 to 1. Aim for the smallest average absolute error. Single marks are noisy, "
+                     "so weigh the skill's own marks, the other skills and any improvement over time.\n" + "\n".join(names)
+                     + "\n\nGive a JSON object with each line above as a key and the proportion as its value.", "opus")
+    return [{"kind": "guess", "skill": k, "week": w, "predicted": round(float(got[n]), 3), "model": model} for (k, w), n in zip(wanted, names)]
+
+
+def latest(root, folder):
+    """Copy only the files a chat command needs from GitHub's default branch. Nothing from profile files or world/."""
+    def git(*a):
+        return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
+    if git("fetch", "-q", "origin", "HEAD").returncode:
+        sys.exit("Could not reach GitHub.")
+    for name in ("phone/state.json", "phone/public.key", "human-model/ledger.md", "human-model/raw/tests.csv", str(s.START_FILE)):
+        got = git("show", f"FETCH_HEAD:{name}")
+        if got.returncode == 0:
+            (Path(folder) / name).parent.mkdir(parents=True, exist_ok=True)
+            (Path(folder) / name).write_text(got.stdout, encoding="utf-8")
+    repo = "/".join(git("remote", "get-url", "origin").stdout.strip().removesuffix(".git").replace(":", "/").split("/")[-2:])
+    return repo
+
+
+def post(repo, number, lines):
+    """Sealed lines only, in comments short enough for GitHub."""
+    while lines:
+        size, n = 0, 0
+        while n < len(lines) and (n == 0 or size + len(lines[n]) < 55000):
+            size, n = size + len(lines[n]) + 1, n + 1
+        if subprocess.run(["gh", "api", f"repos/{repo}/issues/{number}/comments", "-F", "body=@-"], input="\n".join(lines[:n]), capture_output=True, text=True).returncode:
+            sys.exit("GitHub refused the sealed message. Run the command again.")
+        lines = lines[n:]
+
+
+def chat(root, command, trial=False, weeks=None, only=None):
+    """Prints counts and skill names, never a question, answer or guess."""
+    with tempfile.TemporaryDirectory() as folder:
+        repo, folder = latest(root, folder), Path(folder)
+        if trial:                                                # a throwaway key, nothing posted
+            (folder / "human-model").mkdir(exist_ok=True)
+            (folder / "human-model" / "ledger.md").write_text((root / "human-model" / "ledger.md").read_text(encoding="utf-8"), encoding="utf-8")
+            (folder / "phone").mkdir(exist_ok=True)
+            (folder / "phone" / "public.key").write_text(public_text(private_key(secrets.token_hex(16))))
+        elif not (folder / "phone" / "public.key").exists() or not (folder / "phone" / "state.json").exists():
+            sys.exit("Phone logging is not running yet. First finish protocol/phone/PHONE-STEPS.md.")
+        public, p = (folder / "phone" / "public.key").read_text().strip(), Phone(folder, None, None, "", datetime.now(timezone.utc))
+        tests, guesses = p.missing()
+        if command == "guess":
+            if not guesses:
+                return print("No guess is needed now.")
+            lines = [seal(prepare(g, p.skills), public) for g in make_guesses(guesses, s.current(p.read("tests.csv")))]
+            post(repo, p.state["mailbox"], lines)
+            return print(f"{len(lines)} guesses sealed and posted.")
+        limits = {r["skill"]: r.get("limits for the test writer", "") for r in s.table(folder / "human-model" / "ledger.md", "Tested skills")}
+        todo = {k: [w for x, w in tests if x == k and (not weeks or w in weeks)] for k in p.skills if not only or k in only}
+        todo = {k: v for k, v in todo.items() if v}
+
+        def one(skill):
+            try:
+                lines = [seal(prepare(t, p.skills), public) for t in write_tests(skill, limits[skill], todo[skill])]
+                print(f"{skill}: {len(lines)} tests of {s.H1_ITEMS} written, checked and sealed", flush=True)
+                return lines
+            except (ValueError, KeyError, subprocess.SubprocessError) as e:
+                print(f"{skill}: failed ({e if type(e) is ValueError else type(e).__name__})", flush=True)
+                return []
+        with ThreadPoolExecutor(6) as pool:
+            done = list(pool.map(one, todo))
+        lines = [x for part in done for x in part]
+        if not trial:
+            post(repo, p.state["mailbox"], lines)
+        print(f"{len(lines)} of {sum(map(len, todo.values()))} tests sealed" + (", then thrown away (trial)." if trial else " and posted."))
+        if not all(done):
+            sys.exit("Run the same command again for the rest.")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Phone logging (PLAN.md section 13).")
-    ap.add_argument("command", choices=("run", "seal"))
+    ap.add_argument("command", choices=("run", "seal", "tests", "guess"))
     ap.add_argument("file", nargs="?", type=Path)
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    ap.add_argument("--trial", action="store_true", help="tests: use a throwaway key and post nothing")
+    ap.add_argument("--weeks", type=int, nargs="+")
+    ap.add_argument("--skills", nargs="+")
     a = ap.parse_args(argv)
+    if a.command in ("tests", "guess"):
+        return chat(a.root, a.command, a.trial, a.weeks, a.skills)
     if a.command == "seal":
         data = json.loads(a.file.read_text(encoding="utf-8"))
         public, skills = (a.root / "phone" / "public.key").read_text().strip(), s.read_skills(a.root / "human-model" / "ledger.md")
