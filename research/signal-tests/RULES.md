@@ -42,3 +42,19 @@ Only file headers, date ranges and column names had been looked at when this was
 | F5 | T11 split into the past 30 years only | Whether growth still persists |
 
 The regressions in T1-T3 were also rewritten to run faster, with the same formula. The results were checked to be identical.
+
+# Second set (batch 6b): rules written before any result was seen (2027-01-01)
+
+Data: FRED (US Federal Reserve), Ken French's data library (US shares to October 2026), and the SEC's company-facts service. Only headers, first rows and last rows had been looked at.
+**Not possible:** raw 13F and insider-trade files. www.sec.gov refuses automated visitors that do not declare a contact address, and none was given. The BIS data service returned errors, so the credit gap is not tested either.
+
+| # | Signal | Predicts what | Rule |
+|---|---|---|---|
+| B1 | Yield curve (10-year minus 3-month), new jobless claims (12-month change), building permits (12-month change), Baa bond spread over the 10-year, financial conditions index (NFCI), consumer sentiment (12-month change) | A US recession month within the next 12 months | Only months that are not already in recession. Score: AUC (0.5 is a coin toss, 1 is perfect) on all data and each half. Forecast: logistic model refitted each month on labels at least 12 months old, first forecast after 15 years, against the past average. 90% range from resampling 5-year blocks |
+| B2 | Real-time Sahm reading at 0.50 or more | That a recession has started | List every first trigger (after 12 clear months) and the gap to the nearest recession start |
+| B3 | Six published share patterns: small size, cheap price, momentum, high profit, low investment, one-month reversal | Same pattern's later return | Average monthly return and t-value before and after the year of the best-known paper: size 1981, reversal 1990, price 1992, momentum 1993, investment 2008, profit 2013. No costs |
+| B4 | Industry momentum, 49 US industries | Next month's return | Past 12 months skipping the last; best 10 minus worst 10; split at 1999. Also report the trading cost that wipes it out |
+| B5 | An industry up over 100% in 2 years, and over 100 points ahead of the market | Next 2 years | Share of cases with a fall of 40% or more from any point within 24 months, and return against the market, compared with all industry-months. Count a case once per industry per 24 months |
+| B6 | A company's jump in capital spending as a share of sales | Change in operating margin over the next 2 years | SEC company facts, sales of at least $500m, signal years 2011 to 2023. Yearly rank correlation after removing the starting margin and that year's sales growth |
+
+**Verdict.** B1 "predicts" if the lower end of the AUC range is above 0.5, both halves are above 0.6, and the forecast beats the past average. B3 and B4 "predict" if the return after publication has t above 2. B6 uses the same rule as the country tests. B2 and B5 are descriptions.
