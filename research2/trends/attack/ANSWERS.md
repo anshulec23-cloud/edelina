@@ -47,7 +47,12 @@ Every finding was attacked by an agent that did not write it. The attack texts a
 | H5 Retractions | B | B (low) | 40 | 33 | No university is known to have been penalised |
 | H6 Mirror life | B | B | 40 | 18 | The US bar is a footnote in a policy, not a law |
 | X1 Home-made theory papers | B | B | 55 | 65 | My first version was mostly a database change; rewritten |
-ROWS_E
+| E1 Korean skincare in the EU | B | B | 65 | 65 | Skincare alone led in 2025; the 2026 claim needs make-up included |
+| E2 Gulf perfume | B | **C** | 50 | 45 | No longer rising by share; falling by weight |
+| E3 Cooling clothes | B, C abroad | B (low), C abroad | 45 | 60 | Weather looks stronger than law; nearer test |
+| E4 Old clothes lose value | B | B | 78 | 45 | Missed the 2025 collection law; test was nearly decided, replaced |
+| E5 Natural food colours | B | B | 65 | 45 | "Voluntary" only under federal rules; test too easy, replaced |
+| E6 Chinese ice cream | C | C | 35 | 30 | About 5% by weight; looks like a fad so far |
 
 ## Where I did not simply take the attacker's number
 - **A3:** the attacker gave 68% for loose wording and 55% for strict wording. I used the strict wording.
@@ -56,7 +61,7 @@ ROWS_E
 - **F4:** 87% rounded down to 86%; the gap means nothing.
 
 ## What the attack shows about this kind of work
-- Three tests had **already come true** or were void when written (B6, G3, and D4 as first worded). Four more were nearly decided (A6, B3, G4, C6's first version). An AI that searches for trends tends to "predict" what has just happened.
+- Three tests had **already come true** or were void when written (B6, G3, and D4 as first worded). Five more were nearly decided or too easy (A6, B3, E4, E5, G4). An AI that searches for trends tends to "predict" what has just happened.
 - Scouts looked for things that fit. They missed failures (F4, H1), earlier cases (D2, D3, F3, G1) and the biggest example (D6).
-- Scouts gave eight A grades. Three survived (C3, C4, F2).
+- Scouts gave eight A grades in 49 findings. Three survived (C3, C4, F2).
 - The attackers are the same kind of AI as the scouts and read the same search summaries. **Agreement between them is not evidence.**

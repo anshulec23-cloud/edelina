@@ -1,0 +1,97 @@
+topics 4407
+articles per year {2012: 1907478, 2013: 2032423, 2014: 2131875, 2015: 2134153, 2016: 2222597, 2017: 2267028, 2018: 2341381, 2019: 2485719, 2020: 2740888, 2021: 2851924, 2022: 2850057, 2023: 2859642, 2024: 3113437, 2025: 3373557, 2026: 3585479}
+                                                       topic                                         field    2023    2024    2025     2026  g23_25  g24_26
+T14414                  Artificial Intelligence in Education                               Social Sciences  1100.0  3347.0  5506.0   8050.0    3.24    1.09
+T11636   Artificial Intelligence in Healthcare and Education                                      Medicine  3500.0  6053.0  8982.0  12516.0    1.18    0.80
+T11714              Multimodal Machine Learning Applications                              Computer Science   899.0  1259.0  2029.0   2921.0    0.91    1.01
+T11902    Intelligent Tutoring Systems and Adaptive Learning                              Computer Science   350.0   473.0   774.0   1305.0    0.87    1.40
+T10883                       Ethics and Social Impacts of AI                              Computer Science  1668.0  2756.0  3747.0   5163.0    0.90    0.63
+T12539                    Pharmacology and Obesity Treatment                                      Medicine   331.0   451.0   627.0    897.0    0.61    0.73
+T12127           Software System Performance and Reliability                              Computer Science   428.0   571.0  1160.0   1007.0    1.30    0.53
+T12128                            AI in Service Interactions           Business, Management and Accounting   815.0  1262.0  1955.0   2232.0    1.03    0.54
+T12042                       Satellite Communication Systems                                   Engineering   575.0   870.0  1208.0   1574.0    0.78    0.57
+T11689            Adversarial Robustness in Machine Learning                              Computer Science  1151.0  1542.0  2072.0   2874.0    0.53    0.62
+T12026             Explainable Artificial Intelligence (XAI)                              Computer Science   957.0  1267.0  1726.0   2326.0    0.53    0.59
+T13812                                AI and HR Technologies           Business, Management and Accounting   515.0   911.0  1315.0   1512.0    1.16    0.44
+T13283                         Mental Health Research Topics                                    Psychology   343.0   455.0   589.0    845.0    0.46    0.61
+T11206                   Model Reduction and Neural Networks                         Physics and Astronomy  2091.0  2727.0  3493.0   5299.0    0.42    0.69
+T10028                                        Topic Modeling                              Computer Science  1828.0  2441.0  3224.0   4119.0    0.50    0.47
+T13702                        Machine Learning in Healthcare                              Computer Science   847.0  1015.0  1412.0   1884.0    0.41    0.61
+T11948                 Machine Learning in Materials Science                             Materials Science  2428.0  3100.0  4107.0   5232.0    0.43    0.47
+T12205                  Time Series Analysis and Forecasting                              Computer Science   588.0   739.0  1047.0   1206.0    0.51    0.42
+T11869          Per- and polyfluoroalkyl substances research                         Environmental Science  1394.0  1789.0  2309.0   3163.0    0.40    0.54
+T12501               Digital Economy and Work Transformation                               Social Sciences   526.0   598.0   852.0   1066.0    0.37    0.55
+T12111        Industrial Vision Systems and Defect Detection                                   Engineering  1723.0  2240.0  2972.0   3654.0    0.46    0.42
+T10764               Privacy-Preserving Technologies in Data                              Computer Science  2495.0  3554.0  4637.0   5551.0    0.58    0.36
+T12357                      Digital Media Forensic Detection                              Computer Science   575.0   852.0  1043.0   1337.0    0.54    0.36
+T11302           CO2 Sequestration and Geologic Interactions                         Environmental Science  1047.0  1435.0  1903.0   2231.0    0.54    0.35
+T11527                            3D IC and TSV technologies                                   Engineering   358.0   484.0   575.0    790.0    0.36    0.42
+T10719                        3D Shape Modeling and Analysis                              Computer Science  1285.0  1712.0  2150.0   2656.0    0.42    0.35
+T11606             Infrastructure Maintenance and Monitoring                                   Engineering  1284.0  1764.0  2253.0   2678.0    0.49    0.32
+T10218                        Sepsis Diagnosis and Treatment                                      Medicine  2433.0  2826.0  3801.0   4626.0    0.32    0.42
+T11943          Pharmacovigilance and Adverse Drug Reactions    Pharmacology, Toxicology and Pharmaceutics  1046.0  1585.0  2075.0   2330.0    0.68    0.28
+T10663                       Battery Modeling and Management                                   Engineering  3292.0  4074.0  5151.0   6450.0    0.33    0.37
+T11355          Inflammatory Biomarkers in Disease Prognosis                                      Medicine  1468.0  1713.0  2307.0   2697.0    0.33    0.37
+T11977                        Technology Use by Older Adults                                      Medicine   857.0  1162.0  1330.0   1830.0    0.32    0.37
+T10653                       Robot Manipulation and Learning                                   Engineering  1110.0  1346.0  1673.0   2242.0    0.28    0.45
+T11091                   Extraction and Separation Processes                             Materials Science  2233.0  2760.0  3577.0   4198.0    0.36    0.32
+T10027      Diabetes, Cardiovascular Risks, and Lipoproteins                                      Medicine  1693.0  2165.0  2802.0   3243.0    0.40    0.30
+T11011                               Frailty in Older Adults                                      Medicine  1604.0  1868.0  2420.0   3062.0    0.28    0.42
+T12338                         Digital literacy in education                               Social Sciences   571.0   713.0   900.0   1089.0    0.34    0.33
+T10743             Software Testing and Debugging Techniques                              Computer Science   673.0   865.0  1106.0   1277.0    0.39    0.28
+T10400              Network Security and Intrusion Detection                              Computer Science  2972.0  4052.0  5293.0   5819.0    0.51    0.25
+T11864           Supply Chain Resilience and Risk Management           Business, Management and Accounting   887.0  1042.0  1334.0   1682.0    0.27    0.40
+T12677                      Sports Dynamics and Biomechanics                                   Engineering   345.0   406.0   520.0    645.0    0.28    0.38
+T10462                    Reinforcement Learning in Robotics                              Computer Science  1446.0  1869.0  2223.0   2874.0    0.30    0.34
+T11519                   Digital Mental Health Interventions                                    Psychology  1008.0  1170.0  1529.0   1829.0    0.29    0.36
+T10766                          Urban Heat Island Mitigation                         Environmental Science  1743.0  2210.0  2782.0   3309.0    0.35    0.30
+T10260                         Software Engineering Research                              Computer Science  1069.0  1251.0  1582.0   2094.0    0.25    0.45
+T12325                     Urban Design and Spatial Analysis                               Social Sciences   606.0   701.0   897.0   1167.0    0.25    0.45
+T12131             Wireless Signal Modulation Classification                              Computer Science   442.0   510.0   654.0    839.0    0.25    0.43
+T11807  Infrastructure Resilience and Vulnerability Analysis                                   Engineering   567.0   656.0   831.0   1136.0    0.24    0.50
+T12246                 Chronic Disease Management Strategies                                      Medicine   529.0   579.0   768.0   1041.0    0.23    0.56
+T10694              Menopause: Health Impacts and Treatments                                      Medicine   835.0   831.0  1223.0   1381.0    0.24    0.44
+T12302                   Advanced Nanomaterials in Catalysis                             Materials Science  1317.0  1711.0  2103.0   2488.0    0.35    0.26
+T12611               Neural Networks and Reservoir Computing                              Computer Science   546.0   674.0   835.0    993.0    0.30    0.28
+T10654                  Pneumonia and Respiratory Infections                                      Medicine   990.0  1135.0  1505.0   1665.0    0.29    0.27
+T10953                      E-Government and Public Services                               Social Sciences   813.0  1019.0  1288.0   1454.0    0.34    0.24
+T10775   Generative Adversarial Networks and Image Synthesis                              Computer Science  1364.0  1787.0  2249.0   2517.0    0.40    0.22
+T11524             Advanced Aircraft Design and Technologies                                   Engineering   461.0   563.0   735.0    799.0    0.35    0.23
+T12534                    Protein Degradation and Inhibitors  Biochemistry, Genetics and Molecular Biology   498.0   712.0   824.0   1002.0    0.40    0.22
+T13364                   Digitalization, Law, and Regulation                               Social Sciences   752.0  1006.0  1255.0   1409.0    0.41    0.22
+T11622                        Maritime Navigation and Safety                                   Engineering   723.0   858.0  1068.0   1305.0    0.25    0.32
+T10586                      Robotic Path Planning Algorithms                                   Engineering  1466.0  1794.0  2237.0   2600.0    0.29    0.26
+T10917                    Smart Grid Security and Resilience                                   Engineering   776.0   966.0  1199.0   1380.0    0.31    0.24
+T12060              Child Development and Digital Technology                               Social Sciences   464.0   559.0   668.0    902.0    0.22    0.40
+T11052                     Energy Load and Power Forecasting                                   Engineering  1359.0  1779.0  2209.0   2495.0    0.38    0.22
+T12838               Photovoltaic Systems and Sustainability                                        Energy   660.0   758.0   953.0   1200.0    0.22    0.37
+T11839                  Hormonal Regulation and Hypertension                                      Medicine   349.0   390.0   527.0    566.0    0.28    0.26
+T10867               Intensive Care Unit Cognitive Disorders                                      Medicine  1095.0  1215.0  1616.0   1820.0    0.25    0.30
+T11400                 Motivation and Self-Concept in Sports                                    Psychology   488.0   528.0   699.0    841.0    0.21    0.38
+T11512         Anomaly Detection Techniques and Applications                              Computer Science   936.0  1163.0  1392.0   1706.0    0.26    0.27
+T12157                     Geochemistry and Geologic Mapping                  Earth and Planetary Sciences   549.0   692.0   807.0   1037.0    0.25    0.30
+T10355                   Impact of Technology on Adolescents                               Social Sciences  2277.0  2676.0  3322.0   4062.0    0.24    0.32
+
+R1/R3: signal t-2->t, outcome t+1->t+3
+2014 n 2962 R1 0.394 R3 0.036 top 5% -> top fifth 0.66 (luck 0.20)
+2015 n 3000 R1 0.330 R3 -0.081 top 5% -> top fifth 0.60 (luck 0.20)
+2016 n 3028 R1 0.328 R3 0.133 top 5% -> top fifth 0.61 (luck 0.20)
+2017 n 3040 R1 0.442 R3 -0.011 top 5% -> top fifth 0.63 (luck 0.20)
+2018 n 3074 R1 0.373 R3 0.040 top 5% -> top fifth 0.63 (luck 0.20)
+2019 n 3100 R1 0.443 R3 -0.039 top 5% -> top fifth 0.79 (luck 0.20)
+2020 n 3128 R1 0.362 R3 -0.066 top 5% -> top fifth 0.73 (luck 0.20)
+2021 n 3167 R1 0.319 R3 0.021 top 5% -> top fifth 0.65 (luck 0.20)
+2022 n 3226 R1 0.348 R3 0.032 top 5% -> top fifth 0.60 (luck 0.20)
+mean R1 0.371  R3 0.007
+
+R2: breakout among topics of 100-1,000 articles in t-2
+2014 breakouts 45, grew another 25%: 33 (73%); all small 10%; breakout share later lower than at t: 16%
+2015 breakouts 39, grew another 25%: 29 (74%); all small 11%; breakout share later lower than at t: 18%
+2016 breakouts 49, grew another 25%: 33 (67%); all small 11%; breakout share later lower than at t: 22%
+2017 breakouts 46, grew another 25%: 35 (76%); all small 10%; breakout share later lower than at t: 22%
+2018 breakouts 53, grew another 25%: 44 (83%); all small 10%; breakout share later lower than at t: 11%
+2019 breakouts 74, grew another 25%: 59 (80%); all small 9%; breakout share later lower than at t: 15%
+2020 breakouts 73, grew another 25%: 54 (74%); all small 11%; breakout share later lower than at t: 16%
+2021 breakouts 57, grew another 25%: 33 (58%); all small 11%; breakout share later lower than at t: 28%
+2022 breakouts 56, grew another 25%: 42 (75%); all small 11%; breakout share later lower than at t: 16%
+pooled: breakouts 362/492 = 74%; all small 2393/22603 = 11%
