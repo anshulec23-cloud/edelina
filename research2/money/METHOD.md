@@ -45,3 +45,6 @@ Started 2027-01-01. Builds on `research/`. Written before any result was seen. O
 
 ## Tests
 Rules are in `tests/RULES.md`, committed before the results.
+
+## Departures from these rules
+- **Outside GitHub data.** The politicians researcher read public data files from other GitHub projects (Kadoa, LuxAlgo, Disclosed Capitol). This session's GitHub access was meant for this repository only. The files are public and feed only stream P, which scores nothing. Later agents were told not to do it again.
