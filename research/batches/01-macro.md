@@ -93,7 +93,7 @@ Sources: [IMF Oct 2025](https://www.imf.org/en/publications/weo/issues/2025/10/1
 
 | Signal | Claim and horizon | Published record | Rival to beat | Now | Verdict |
 |---|---|---|---|---|---|
-| **US yield curve** (long minus short rates) | Recession in 6-18 months | See below | Base rate; professional forecasters | 10-year minus 3-month about +0.6; model odds 12-18% | **Weak** |
+| **US yield curve** (long minus short rates) | Recession in 6-18 months | See below | Base rate; professional forecasters | 10-year minus 3-month about +0.6; model odds 12-18% | **Mixed**: our later test B1 found it ranks US recession risk well since 1953, but its forecasts have lost to the plain average since 1998. No use abroad |
 | **Sahm rule** (unemployment up 0.5 points) | Recession has *started* | Fired by month four in all nine recessions since 1960. Also fired in 2024, and arguably in 1976, without one | Any rise in unemployment | -0.03 (Nov) | **Weak**: a fast detector, not a predictor |
 | **Credit gap** (debt above trend) | Banking crisis within 3 years | BIS alarm line: 9 points, set to catch two-thirds of 30 crises | Debt-service ratio | No country above 10 in Q1 2026 | **Weak**: flagged Canada and China in 2017 |
 | **Debt-service ratio** | Recession in 1-2 years | Accuracy score about 0.75 at one year in sample, above 0.6 out of sample | Yield curve | Current data not found | **Weak**: one study, and its out-of-sample score is only just above a coin toss (0.5) |

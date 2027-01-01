@@ -10,17 +10,17 @@ Written 1 January 2027. Nothing here is investment advice.
 
 1. **Two forces drove 2026: AI building, and a war that shut most of the oil traffic through the Strait of Hormuz.** Growth held up. Prices rose. Most central banks went from cutting rates to raising them.
 2. **AI spending is holding up a lot of other things.** It drives chips, power equipment, share prices, venture money and much of Asia's exports. Investment outside AI is weak in China, the euro area and US factories. So many things that look separate are really one bet.
-3. **Most popular signals do not predict much.** Of my twelve own tests, one clearly works: countries that grew fast tend to keep growing faster. It is not a trading signal.
+3. **Most popular signals do not predict much.** I tested 12 signals, then 15 more in a second set. One clearly holds up: countries that grew fast tend to keep growing faster. The US yield curve has a good long record but a bad recent one.
 4. **Copying famous investors, company insiders or members of Congress has not clearly beaten a cheap index fund** once you count the delay before the public sees the trades.
 5. **The very highest pay is in tiny firms with few seats, and it swings a lot.** The steadier high pay sits behind licences and long training.
 6. **For public proof of skill, choose a judge you do not control.** But no study found shows that a contest result gets people hired. Treat that as unproven.
 
 ## 2. How sure is this?
 
-- Seven research files, twelve tests of my own, two more by a research agent, and one separate agent whose only job was to attack it all.
+- Seven research files, two sets of my own tests, two more tests by a research agent, and one separate agent whose only job was to attack it all. It attacked both sets.
 - The attacker re-checked 40 claims. Most held. It found stale numbers, labels that were too generous, a closed contest and missing news. Most of its points were accepted, one was rejected, and one showed that both sides had the number wrong. See `attack/ANSWERS.md`.
 - The researchers and the attacker are the same kind of AI. **Their agreement is not evidence.**
-- Tests of the yield curve, company insider trades and 13F holdings on raw data are **not done yet**. Those data sites were blocked.
+- Company insider trades and 13F holdings were **not tested on raw data**. The US regulator's site turns away automated visitors that give no contact address.
 
 ## 3. The big picture (macro)
 
@@ -113,13 +113,15 @@ Details: `signal-tests/RESULTS.md` and the signal tables in each batch file. "Wo
 | Verdict | Signals |
 |---|---|
 | **Works** | Market prices for the *next* central bank meeting, though they can still miss. Costs falling as output grows, over long spans. Fast-growing countries staying fast. High-paying industries staying high-paying |
-| **Promising, thin evidence** | Credit *and* asset prices booming together (crisis risk). Debt-service burdens. Layoff notices. Hot research fields. Prediction markets for near dates |
-| **Weak** | Yield curve. Sahm rule. Share valuation over ten years. Share trend rules. Big commodity rises followed by lagging prices. Insider buying. 13F copying. High company spending. Patents. IMF growth forecasts |
-| **Fails** | Share valuation for next year. Strategists' index targets. Investment booms or ordinary credit growth as a growth signal. Expert commodity price forecasts (small sample). Copying Congress. Insider selling. Project announcements at face value |
+| **Good record, recent miss** | US yield curve for recession risk: right before six recessions, wrong in 1966 and 2022. It has lost to a plain average since 1998, and does not work abroad |
+| **Promising, thin evidence** | An industry boom as a crash warning. Credit *and* asset prices booming together (crisis risk). Debt-service burdens. Layoff notices. Hot research fields. Prediction markets for near dates |
+| **Weak** | Sahm rule (it notices recessions, about 2-3 months late). Building permits. Share valuation over ten years. Share trend rules. Big commodity rises followed by lagging prices. Insider buying. 13F copying. High company spending. Patents. IMF growth forecasts |
+| **Fails** | Six famous share patterns, since they were published: none is reliably above zero. Industry momentum since 2000. Share valuation for next year. Strategists' index targets. Investment booms or ordinary credit growth as a growth signal. Expert commodity price forecasts (small sample). Copying Congress. Insider selling. Project announcements at face value |
 | **Untested** | Order-to-sales ratios, lead times, hiring-plan surveys, pay per head as a sign of future pay, crypto signals |
 
-**Two stories worth remembering**
+**Three stories worth remembering**
 - The US yield curve pointed to recession from 2022 to 2024. None was dated.
+- Six well-known ways to beat the market earned about 5.9% a year before they were published and 1.9% after, before costs. Once everyone knows a trick, expect less from it.
 - My own "investment boom" signal passed my first test. Then I compared it with "fast growers keep growing", and it vanished. Always test against a simple rival.
 
 Most signal studies use US data. "Works" or "Fails" often means "in the US".
@@ -144,6 +146,7 @@ Details: `batches/07-niche-pay.md`. Averages mix stars with support staff. They 
 | Signal | Label | Why it might be wrong |
 |---|---|---|
 | Memory-chip prices are near a turn | [E] | Long contracts may hold prices up |
+| Computer hardware shares are in a boom by my test's rule. Since 1950, 37% of such booms were followed by a fall of 40% or more within two years, against 10% normally | [E] | Most booms did not crash that hard, and the average return matched the market |
 | Borrowing terms, not demand, decide how far AI spending goes | [E] | The richest firms can sell shares instead |
 | Falling US job counts without rising unemployment, because the workforce has stopped growing | [E] | Migration could recover |
 | More sudden joint falls in shares that hedge funds crowd into | [E] | November may already have cleared them |
@@ -163,7 +166,7 @@ Details: `batches/07-niche-pay.md`. Averages mix stars with support staff. They 
 
 ## 11. Dated predictions
 
-All 42 are in `predictions.csv`, each with a source, a date and a disproof test. These 14 are the most useful. Chances are judgement [G] helped by base rates.
+All 43 are in `predictions.csv`, each with a source, a date and a disproof test. These 15 are the most useful. Chances are judgement [G] helped by base rates.
 
 | # | Prediction | Chance | Wrong if |
 |---|---|---|---|
@@ -177,14 +180,15 @@ All 42 are in `predictions.csv`, each with a source, a date and a disproof test.
 | C1 | The four big AI spenders report at least $900bn of capital spending for 2027 | 78% | Under $900bn |
 | C2 | The S&P 500 ends 2027 below 8,423, the strategists' average | 62% | 8,423 or more |
 | C5 | Fitch's US private-loan default rate is 5.5% or more for November 2027 | 58% | Below 5.5% |
+| F1 | US computer hardware shares fall 40% or more from their June 2026 peak, or a later one, by 31 Oct 2028 (Ken French's hardware industry) | 50%, range 30-60% | They do not |
 | D1 | GURU, a fund copying hedge funds, trails the S&P 500 in 2027 | 65% | Equal or ahead |
 | D3 | No ban on share buying by members of Congress is signed by end-2027 | 85% | A signed law |
 | D4 | Large US companies whose insiders clustered to buy in November 2026 do not beat the index by more than 2 points in the middle case | 75% | They do |
 | K3 | Google's open-source bug bounty is still closed to general reports on 30 June 2027 | 88% | It reopens |
 
-**These are not 14 separate bets.** G3, C1 and C2 lean on the AI boom. M1 and C5 lean on US interest rates. M3 and G2 lean on oil and war. If one in a group fails, expect others to fail too.
+**These are not 15 separate bets.** G3, C1, C2 and F1 lean on the AI boom. M1 and C5 lean on US interest rates. M3 and G2 lean on oil and war. If one in a group fails, expect others to fail too.
 
-**How to score them.** On 31 December 2027 and 29 February 2028, fill in the `outcome` column. For each, square the gap between the chance (0 to 1) and the result (0 or 1), then average. Saying 50% to everything scores 0.25. **If this list scores 0.25 or worse, ignore its author's next list.**
+**How to score them.** On 31 December 2027 and 29 February 2028, fill in the `outcome` column. Some settle later in 2028. For each, square the gap between the chance (0 to 1) and the result (0 or 1), then average. Saying 50% to everything scores 0.25. **If this list scores 0.25 or worse, ignore its author's next list.**
 
 ## 12. Building public proof of skill within a year
 
@@ -247,7 +251,7 @@ Details: `batches/08-proof-of-skill.md`. This covers any field. It does not look
 
 ## 14. What is missing
 
-- Tests on raw data for the yield curve, company insider trades, 13F copying and fading stock patterns. The data sites were blocked.
+- Tests on raw data for company insider trades, 13F copying and debt gaps. One site needs a contact address and the other was down.
 - Full company filings and union contracts. Pay and results came mostly from search summaries.
 - Good signal evidence outside the US and Europe.
 - Any link between public proof and being hired.

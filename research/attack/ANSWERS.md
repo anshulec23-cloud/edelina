@@ -25,6 +25,15 @@ Written 2027-01-01. Each point in `ATTACK.md` was accepted, partly accepted or r
 | A20-A36 Minor | Accepted | Corrected, except that in A22 the two cases were noted, not deleted, because the rule was fixed before the run |
 | Omissions | Accepted | Crypto, Africa, Latin America and South-East Asia are in `batches/09-gaps.md` |
 
+## Second attack (`ATTACK-B.md`, on tests B1-B6)
+| ID | Answer | What was done |
+|---|---|---|
+| BB1 Financial conditions | Accepted after a re-run: step-by-step score 0.51 | Relabelled "not useful" |
+| BB2 Yield curve | Accepted | Keeps "predicts by the rule", with the recent miss stated beside it. The older "Weak" label in `01-macro.md` now points to this test |
+| BB3 Capital spending | Accepted | "Too small to use" |
+| BB4 Hardware odds | Accepted, with its own number | Prediction F1 counts the June 2026 peak and uses 50%, between the 37% base rate for first boom months and the attacker's 55% |
+| BB5-BB10 | Accepted | Ranges, warnings and verdicts added |
+
 ## What the attack did not settle
 - San Francisco pilot pay, Quadrature pay and the 13.7% share of late Congress reports each rest on one source.
 - No independent source was found for the exact $207bn of capex in the third quarter.
