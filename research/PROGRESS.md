@@ -13,8 +13,8 @@ To resume: read `METHOD.md`, then continue at the first batch below that is not 
 | 6a. Own tests T1-T12 | `signal-tests/RESULTS.md` | done |
 | 6b. Tests that need the blocked sites (yield curve, 13F, insiders, factor decay) | `signal-tests/` | waiting for access |
 | 7. Niche firms that pay very well | `batches/07-niche-pay.md` | done (attack pending) |
-| 8. Public proof of skill | `batches/08-proof-of-skill.md` | running |
-| 9. Attack on the findings, and answers | `attack/` | waiting |
+| 8. Public proof of skill | `batches/08-proof-of-skill.md` | done (attack pending) |
+| 9. Attack on the findings, and answers | `attack/` | running |
 | 10. Predictions and report | `predictions.csv`, `REPORT.md` | waiting |
 
 ## Access limits
