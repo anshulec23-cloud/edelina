@@ -1,0 +1,59 @@
+end dates {'AU': '2026-12-04', 'CA': '2026-12-04', 'DE': '2026-12-04', 'FR': '2026-12-04', 'GB': '2026-12-04', 'US': '2026-12-04'}
+12-month advert growth minus the country's middle sector, median over countries (sectors in 4+ countries)
+                                   median  countries  share_up
+display_name                                                  
+Civil Engineering                    0.31          5      0.80
+Mechanical Engineering               0.19          4      1.00
+Electrical Engineering               0.15          5      1.00
+Industrial Engineering               0.13          6      1.00
+Agriculture & Forestry               0.12          4      0.75
+Architecture                         0.12          5      1.00
+Production & Manufacturing           0.09          6      1.00
+Retail                               0.09          6      0.67
+Scientific Research & Development    0.08          5      0.60
+Loading & Stocking                   0.08          5      0.80
+Logistic Support                     0.08          6      0.83
+Project Management                   0.06          6      0.83
+Real Estate                          0.06          4      0.50
+Construction                         0.06          6      0.67
+Cleaning & Sanitation                0.05          6      0.67
+                           median  countries  share_up
+display_name                                          
+Education & Instruction     -0.10          5      0.00
+Data & Analytics            -0.09          5      0.00
+Hospitality & Tourism       -0.08          5      0.40
+Social Science              -0.07          5      0.20
+Childcare                   -0.07          6      0.33
+Marketing                   -0.07          6      0.00
+Insurance                   -0.07          6      0.00
+Administrative Assistance   -0.05          6      0.00
+Media & Communications      -0.05          6      0.00
+Sales                       -0.05          6      0.17
+IT Systems & Solutions      -0.05          6      0.33
+Accounting                  -0.04          6      0.00
+   country  signal_end  sectors   rho
+0       AU  2025-12-04       47  0.06
+1       AU  2024-12-04       47 -0.11
+2       AU  2023-12-04       47 -0.11
+3       AU  2022-12-04       47  0.29
+4       CA  2025-12-04       47  0.02
+5       CA  2024-12-04       47  0.12
+6       CA  2023-12-04       47 -0.10
+7       CA  2022-12-04       47  0.55
+8       DE  2025-12-04       45  0.06
+9       DE  2024-12-04       45  0.51
+10      DE  2023-12-04       45  0.40
+11      DE  2022-12-04       45  0.14
+12      FR  2025-12-04       34 -0.09
+13      FR  2024-12-04       34  0.58
+14      FR  2023-12-04       34 -0.07
+15      FR  2022-12-04       34  0.19
+16      GB  2025-12-04       49  0.15
+17      GB  2024-12-04       49  0.12
+18      GB  2023-12-04       49 -0.04
+19      GB  2022-12-04       49  0.29
+20      US  2025-12-04       47  0.35
+21      US  2024-12-04       47 -0.03
+22      US  2023-12-04       47  0.03
+23      US  2022-12-04       47  0.74
+R4 mean rho 0.169, share positive 0.71, n 24
