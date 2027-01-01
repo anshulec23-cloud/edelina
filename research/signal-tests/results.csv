@@ -1,0 +1,13 @@
+test,signal,result,n,p,first_half,second_half,verdict
+T1,CAPE -> next 1 year,out-of-sample R2 +1.4%,1188,0.0139,+9.3%,-15.6%,Does not pass
+T2,CAPE -> next 10 years,out-of-sample R2 +17.2%,1080,0.0096,+37.0%,-10.2%,Does not pass
+T3,Earnings yield minus bond yield -> next 1 year,out-of-sample R2 +0.3%,1188,0.0809,+4.7%,-9.3%,Does not pass
+T4,Price above 10-month average,Sharpe 0.57 vs always holding 0.41; return 5.7% vs 6.3% a year above bonds,1200,0.0623,0.56 vs 0.36,0.57 vs 0.50,Does not pass
+T5,Commodity 12-month rise -> next 12 months,mean rank correlation -0.12; top fifth minus bottom fifth -9.7%,65,0.0,-0.08,-0.15,Predicts (strong)
+T6,Commodity 36-month rise -> next 36 months,mean rank correlation -0.27; top fifth minus bottom fifth -25.3%,21,0.0,-0.29,-0.25,Predicts (strong)
+T7,Oil up over 50% in a year -> world growth per person next year,"0.45% after 5 events [1973, 1974, 1979, 2000, 2021] vs 1.98% in other years",5,,,,Too few events to judge
+T8,Rise in private credit share -> growth next 3 years,mean rank correlation +0.02; top fifth minus bottom fifth -0.1%,17,0.4817,+0.03,+0.01,Does not pass
+T9,Rise in investment share -> growth next 3 years,mean rank correlation +0.08; top fifth minus bottom fifth +0.9%,17,0.0037,+0.06,+0.10,Predicts (strong)
+T10,Foreign investment share -> growth next 3 years,mean rank correlation +0.15; top fifth minus bottom fifth +1.7%,17,0.0001,+0.17,+0.12,Predicts (strong)
+T11,Past 5-year growth -> next 5 years,mean rank correlation +0.35; top fifth minus bottom fifth +3.1%,12,0.0,+0.36,+0.34,Predicts (strong)
+T12,Growth in papers over 4 years -> next 4 years,mean rank correlation +0.48; top fifth minus bottom fifth +18.5%,4,0.0008,+0.48,+0.48,Predicts (strong)
