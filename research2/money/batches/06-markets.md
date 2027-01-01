@@ -65,7 +65,7 @@ Twice the average full-time wage. Shown in local money, before tax.
 | EU countries | Eurostat, 2025 (Germany €56,360; France €44,734; Denmark €73,500; Sweden €49,622) | Double | [Eurostat nama_10_fte](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?format=JSON&unit=EUR&sinceTimePeriod=2023), 6 Nov 2026, `full` |
 | United States | $86,977, 2025 | $174,000 | OECD figure on [RemoteLaws](https://remotelaws.com/statistics/average-salary-by-country/), Dec 2026, `search`, second-hand |
 | United Kingdom | £44,650, 2024 | £90,000 | Same; rounded up for one year's growth in part |
-| Japan | ¥4.87m, 2025 | ¥9.7m | [Tax agency via Nippon.com](https://www.nippon.com/en/news/yjj2026092900834/), 29 Sep 2026, `search`. Includes part-timers, so the line is a little low |
+| Japan | ¥5.59m, regular staff, 2025 | **¥11.2m** (was ¥9.7m) | [Tax agency survey](https://www.nta.go.jp/information/release/kokuzeicho/2026/minkan_2026/pdf/01.pdf), Sept 2026, `search`. Corrected after the attack: the first figure, ¥4.87m, included part-timers |
 | South Korea | ₩50.61m, 2025 | ₩101m | [Employers' federation via Asia Economy](https://www.asiae.co.kr/en/article/2026032214513957097), Mar 2026, `search` |
 | Taiwan | NT$760,632, 2025 | NT$1.52m | [Statistics office via Focus Taiwan](https://focustaiwan.tw/business/202602110021), 2026, `search` |
 | Switzerland | about CHF 97,000, 2025 | CHF 190,000 | [The Local](https://thelocal.ch/20261207/its-official-wages-in-switzerland-are-the-highest-in-europe), 7 Dec 2026, `search`. The official median is CHF 87,000 |

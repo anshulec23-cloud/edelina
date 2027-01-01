@@ -1,4 +1,11 @@
 # Batch 7a. Power grid and energy storage: little-known firms that pay very well
+
+> **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box. Full reasons: `../attack/ATTACK-companies.md`; verdict per firm: `../streams/trust.csv`.
+> - Japan's line is now ¥11.2m, so **Digital Grid fails**.
+> - **Dropped:** ThinkLabs AI (0.6% over), InCommodities (employer cost, and no battery job), Tyba, and the California line workers (already in `research/`).
+> - NERC, California ISO and ERCOT are **grid bodies paid by regulated fees**, not hidden companies.
+> - **Rondo** broke ground with Covestro in January 2026, so it meets the "alive" rule. VEIR's $110m round was in October 2026. Peak Energy has nearer 125 staff than 201-500.
+> - "Pass" for a US firm means it advertises **at least one senior job** over the line, not that the firm pays everyone that much.
 Written 2027-01-01. [F] fact, [E] my arithmetic or an estimate, [G] judgement. Data: `streams/companies-07a.csv`.
 
 **Every figure here is `search`.** I saw search summaries, never the full page or filing. Advert dates were mostly hidden, so "advert found" means it was indexed. It does not prove the job is open today.

@@ -1,5 +1,12 @@
 # Batch 7e. Drug manufacturing and data-centre trades: little-known firms and pay
 
+> **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box. Full reasons: `../attack/ATTACK-companies.md`; verdict per firm: `../streams/trust.csv`.
+> - Japan's line is now ¥11.2m, so **Techno Ryowa fails** and so does **Shin Nippon**, even on its newer ¥10.94m. Sanki, Asahi and Daidan still pass.
+> - **Dropped:** the Springfield plant (between owners), FST, and San Jose pipefitters (base $174 short).
+> - Stream, Montera and Fluidstack are **data-centre owners**, not trades. Montera fails the "alive" rule.
+> - Nucleus and Avid pass only on **director-level** jobs.
+> - "Pass" for a US firm means it advertises **at least one senior job** over the line, not that the firm pays everyone that much.
+
 Written 2027-01-01. Every figure is `search`: only search summaries were seen, never the page. Open the link before relying on a number. Midpoints are my sums. Labels: [F] fact, [E] estimate, [G] judgement.
 
 ## Short answer

@@ -1,5 +1,11 @@
 # Batch 7c. Little-known firms that pay very well: photonics, and packaging and chip equipment
 
+> **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box. Full reasons: `../attack/ATTACK-companies.md`; verdict per firm: `../streams/trust.csv`.
+> - For **Lasertec** use ¥16.81m (year to June 2025). The ¥18.81m figure could not be confirmed.
+> - Japan's line is now ¥11.2m. No passing firm here changes, but Advantest no longer clears the pay line.
+> - **Lightmatter** stays off the list: no closed funding found since October 2024.
+> - "Pass" for a US firm means it advertises **at least one senior job** over the line, not that the firm pays everyone that much.
+
 Written 2027-01-01. Labels: **[F]** fact, **[E]** estimate, **[G]** judgement. Table: [`streams/companies-07c.csv`](../streams/companies-07c.csv). Not investment advice.
 
 **Read this first**

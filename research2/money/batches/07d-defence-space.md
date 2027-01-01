@@ -1,5 +1,11 @@
 # 07d. Defence electronics, munitions and drones; space launch and satellites: who pays very well
 
+> **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box. Full reasons: `../attack/ATTACK-companies.md`; verdict per firm: `../streams/trust.csv`.
+> - Japan's line is now ¥11.2m, so **ispace fails**, by 4%.
+> - **Dropped:** Astroscale (31 head-office staff), Muon (2025 advert), NanoAvionics (its own average fails), KAI and LIG Nex1 (over 5,000 staff).
+> - The US firms have **some senior jobs** over the line. Astranis's 45 adverts have a middle of $170,000 and K2's $163,000, both below it.
+> - "Pass" for a US firm means it advertises **at least one senior job** over the line, not that the firm pays everyone that much.
+
 Checked 1 January 2027. Labels: [F] reported, [E] estimate, [G] judgement. **Every figure is `search`**: only search summaries were seen, because job boards and filing sites cannot be opened from here. Ranges are base pay. Private shares are left out. Full rows and links: `../streams/companies-07d.csv`.
 
 Test: twice the country's average wage, against a company average or the **midpoint** of an advertised range. Lines: US $174,000; Japan ¥9.7m; South Korea ₩101m; Germany €113,000; Austria €121,000. Lithuania: €63,077, from a [€2,628 monthly average in Q2 2026](https://www.lrt.lt/en/news-in-english/19/3033152/lithuania-s-average-wage-rises-10-1-year-on-year) times 24 [E].

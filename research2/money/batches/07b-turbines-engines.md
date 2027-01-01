@@ -1,5 +1,11 @@
 # Batch 7b. Little-known firms that pay very well: gas turbines, and aircraft engines and repair
 
+> **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box. Full reasons: `../attack/ATTACK-companies.md`; verdict per firm: `../streams/trust.csv`.
+> - **Boom lost its launch customer.** The text below says one weak source reported it. In fact Boom's chief executive announced it on 25 September 2026 and Crusoe confirmed it ([TechCrunch](https://techcrunch.com/2026/09/25/crusoe-abandons-1-25b-plan-to-use-boom-turbines-at-ai-data-centers/)). Boom is now low trust.
+> - **Intersect is dropped.** Alphabet owns it.
+> - SMBC, BOC and Aviation Capital are **aircraft leasing** firms. They do not show that engine repair pays well; the repair firms checked here do not.
+> - "Pass" for a US firm means it advertises **at least one senior job** over the line, not that the firm pays everyone that much.
+
 Written 2027-01-01. Labels: **[F]** fact, **[E]** estimate, **[G]** judgement. Table: [`streams/companies-07b.csv`](../streams/companies-07b.csv). Not investment advice.
 
 **Read this first**
