@@ -6,7 +6,7 @@ To resume: read `METHOD.md`, then continue at the first batch below that is not 
 |---|---|---|
 | 0. Rules | `METHOD.md` | done |
 | 1. Macro, central banks, policy | `batches/01-macro.md` | done (attack pending) |
-| 2. Goods sectors | `batches/02-goods-sectors.md` | running |
+| 2. Goods sectors | `batches/02-goods-sectors.md` | done (attack pending) |
 | 3. Service sectors and microeconomics | `batches/03-services-micro.md` | done (attack pending) |
 | 4. Capital flows, VC, capex, company results | `batches/04-capital-companies.md` | done (attack pending) |
 | 5. 13F, insider and Congress disclosures | `batches/05-disclosures.md` | done (attack pending) |

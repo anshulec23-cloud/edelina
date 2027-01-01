@@ -9,7 +9,7 @@ D = Path(sys.argv[1]); D.mkdir(parents=True, exist_ok=True)
 WB = "https://api.worldbank.org/v2/country/{}?format=json&per_page=20000"
 URLS = {
     "shiller.csv": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
-    "pink.xlsx": "https://thedocs.worldbank.org/en/doc/18675f1d1639c7a34d463f59263ba0a2-0050012025/related/CMO-Historical-Data-Monthly.xlsx",
+    "pink.xlsx": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
     "wb_countries.json": "https://api.worldbank.org/v2/country?format=json&per_page=400",
     "wb_gdp.json": WB.format("all/indicator/NY.GDP.PCAP.KD.ZG"),
     "wb_inv.json": WB.format("all/indicator/NE.GDI.FTOT.ZS"),
