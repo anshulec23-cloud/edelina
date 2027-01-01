@@ -13,6 +13,7 @@ Empty headers only. Once a stage is approved, the owner copies each file to the 
 | `h2_assignments.csv` | `human-model/raw/` | Owner, before study starts |
 | `h2_results.csv` | `human-model/raw/` | Owner, two rows per pair (one per topic) |
 | `directions.csv`, `sources.csv` | `world/` | Researcher |
+| `sealed-entry.md` | `world/sealed/entry-NN.md` | Map makers and the challenger (PLAN.md section 12) |
 | `wiki-claim.md` | `human-model/wiki/<claim>.md` | AI or owner |
 
 Predictions go straight into `human-model/ledger.md`.

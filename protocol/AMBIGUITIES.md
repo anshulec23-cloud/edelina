@@ -1,10 +1,29 @@
 # Ambiguities and assumptions
 
-For PLAN.md version 1.1, written 2026-12-31 by Claude Opus 5.6. Nothing here changes
+For PLAN.md version 1.3, written 2026-12-31 by Claude Opus 5.6. Nothing here changes
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
 Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner approved fixes for all three.
+
+## Update for version 1.3: niches and rankings
+
+- "Best 30" is read as the 30 highest scores under the committed rules with equal weights. It is not a judgement that they are good.
+- The owner chose the measures; the bands, the meaning of "little discussed" and the treatment of gaps are Claude's (`world-research/RULES.md`). The bands are
+  round numbers, not taken from research.
+- **Seeing the ranking can steer the choice of direction** in weeks 7-8. The plan says it neither chooses nor rules one out. Nothing enforces that.
+- The 12-month and 24-month predictions fall due at the end of 2027 and 2028. The plan has no step for checking them. *Suggested:* the owner sets reminders.
+
+## Update for version 1.2: the sealed world map
+
+- "Until the profile report is done" is read as: until the owner has checked it, the same gate as for market research.
+- The seal is wider than the owner asked. It also covers the H1 predictor and the chats that write or grade tests, because
+  economics/finance is a tested skill and textiles is a probe topic.
+- **The seal is not a lock.** The files are plain text in the owner's repository. The text could also appear in the working steps of the
+  session that made the map, so do not open those, and do not let a coach or profile chat search past sessions.
+- H1 make-up tests run until the end of week 8, so the owner may read the map before a late economics/finance test. *Suggested:* take that
+  skill's make-up tests before opening the map.
+- "Neutral" is judged by a separate agent. Agents built on the same kind of model can share blind spots, so their agreement is not evidence.
 
 ## Update for version 1.1: the user profile
 
@@ -18,6 +37,10 @@ Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner ap
 - A free-choice hour could touch a later H2 topic. *Current choice:* choose H2 topics that are new to the subject.
 - The plan does not say who may comment on the report before the owner checks it. *Current choice:* nobody else.
 
+- The 5 probe topics are named in the ledger. The owner gave the topics; Claude filled in their order (as listed) and the
+  morning, afternoon, evening rotation. Contract law may lean on argument analysis, a tested skill, and linguistics on logic.
+  Both were kept: overlap is the owner's judgement, and it can be avoided by what the separate chat puts in the tests.
+
 ## Update for version 1.0
 
 Where this section and an older item below disagree, this section wins.
@@ -30,7 +53,7 @@ repeated topics in 39.
 - The maximum loss is 4,000 rupees. It is read as Indian rupees and one total shared by all directions;
   the owner was told this before approving the freeze.
   The scorer does not apply it; the owner tracks what is left.
-- The 8 skills are not named. Name them before the first test, and do not swap them later. `h1` does not check the names, the number
+- *Settled:* the 8 skills are named in the ledger. Do not swap them later. `h1` does not check the names, the number
   of skills or the weekly rhythm.
 - Nobody is named to write the H1 tests. The coach may not see them, so a separate chat is needed, as in H2.
 - "Similar difficulty" and "share no content" (item 8) are the owner's judgement. The scorer catches only repeated topic names.
