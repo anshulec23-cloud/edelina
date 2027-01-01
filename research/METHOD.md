@@ -9,6 +9,7 @@ Started 2027-01-01. Only files in `research/` were written. `world/sealed/` was 
 
 ## How each source was read
 - `full`: the page or data file was opened.
+- `abstract`: the official abstract was read through OpenAlex, not the paper.
 - `search`: only a search summary was seen. Treat as weaker. A number seen this way is not called checked.
 
 ## Verdicts on signals
