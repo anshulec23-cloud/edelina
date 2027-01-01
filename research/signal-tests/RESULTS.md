@@ -6,7 +6,7 @@ Everything here is an **[E] estimate** calculated from opened data (`full`).
 | # | Signal | Result | First half / second half | Verdict after the harder checks |
 |---|---|---|---|---|
 | T1 | US valuation (CAPE) -> next year's real return | 1.4% better than the past average | +9.3% / **-15.6%** | **Fails.** Worse than the plain average in the recent half |
-| T2 | CAPE -> next 10 years | 17% better overall; typical error 4.1 points a year against 4.5 | +37% / **-10.2%** | **Weak.** Helped before about 1971, hurt after |
+| T2 | CAPE -> next 10 years | 17% better overall; typical error 4.1 points a year against 4.5 | +37% / **-10.2%** | **Weak.** Helped for forecasts made before about 1972, hurt after |
 | T3 | Earnings yield minus bond yield -> next year | 0.3% better | +4.7% / -9.3% | **Fails** |
 | T4 | Hold shares only above their 10-month average | Risk-adjusted return 0.57 against 0.41, but raw return lower: 5.7% against 6.3% a year | 0.56 v 0.36 / 0.57 v 0.50 | **Weak.** p = 0.06, no costs counted. Smoother ride, not more money |
 | T5 | Commodity up over 12 months -> next 12 | Reverses: rank correlation -0.12 | -0.08 / -0.16 | **Weak but consistent.** Survives a one-month gap (-0.15) |
