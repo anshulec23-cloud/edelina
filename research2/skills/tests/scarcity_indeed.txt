@@ -1,0 +1,65 @@
+US. Adverts to 2026-12-04; pay to 2026-11; general pay growth 2.68%
+                             ads12  ads24  level  pay  gap     V1     V2     V3     V4
+sector                                                                                
+Management                     8.2   -0.6  106.6  3.6  0.9   True   True   True  False
+Production & Manufacturing    20.5   21.1  134.5  3.3  0.6   True   True   True   True
+Customer Service               4.1    2.9   91.6  3.3  0.6   True   True  False   True
+Installation & Maintenance     7.5    4.3  123.2  3.0  0.4   True   True  False   True
+Administrative Assistance     -1.1  -13.8   94.1  3.0  0.3  False  False  False  False
+Food Preparation & Service     0.8   -7.4   99.7  2.8  0.2   True   True  False  False
+Cleaning & Sanitation         12.3    3.4  109.7  2.8  0.1   True   True  False   True
+Construction                   8.1    8.8  137.3  2.8  0.1   True   True  False   True
+Loading & Stocking             9.8    8.7  110.5  2.7  0.0   True   True  False   True
+Personal Care & Home Health   13.1    9.9  169.2  2.6 -0.1   True  False  False  False
+Retail                         4.1  -11.3   90.4  2.5 -0.2   True  False  False  False
+Security & Public Safety       6.0   -2.7  121.1  2.5 -0.2   True  False  False  False
+Dental                        -2.8   -9.9  128.9  2.4 -0.2  False  False  False  False
+Childcare                     -2.4  -16.9   96.2  2.0 -0.7  False  False  False  False
+Community & Social Service    -1.2  -12.7  109.9  2.0 -0.7  False  False  False  False
+Education & Instruction       -4.7  -15.3  111.6  1.8 -0.9  False  False  False  False
+Nursing                        1.8   -5.5  112.7  1.7 -1.0   True  False  False  False
+Medical Technician             0.7   -6.1  127.8  1.6 -1.0   True  False  False  False
+Therapy                        7.4    9.1  198.2  0.4 -2.3   True  False  False  False
+V1 14 of 19 ['Cleaning & Sanitation', 'Construction', 'Customer Service', 'Food Preparation & Service', 'Installation & Maintenance', 'Loading & Stocking', 'Management', 'Medical Technician', 'Nursing', 'Personal Care & Home Health', 'Production & Manufacturing', 'Retail', 'Security & Public Safety', 'Therapy']
+V2 8 of 19 ['Cleaning & Sanitation', 'Construction', 'Customer Service', 'Food Preparation & Service', 'Installation & Maintenance', 'Loading & Stocking', 'Management', 'Production & Manufacturing']
+V3 2 of 19 ['Management', 'Production & Manufacturing']
+V4 6 of 19 ['Cleaning & Sanitation', 'Construction', 'Customer Service', 'Installation & Maintenance', 'Loading & Stocking', 'Production & Manufacturing']
+
+V5: adverts up more than 0% in at least 4 of 6 countries: 13 of 53
+                              US    GB    DE    FR    CA    AU
+display_name                                                  
+Architecture                 9.0   9.0  -5.0   NaN  20.0  17.0
+Arts & Entertainment        12.0   0.0 -12.0 -22.0   4.0   1.0
+Civil Engineering            6.0  38.0  -5.0   NaN  48.0  35.0
+Construction                 8.0 -11.0   3.0 -17.0  19.0  18.0
+Electrical Engineering      37.0   6.0  -1.0   NaN  32.0  19.0
+Industrial Engineering      44.0   9.0   1.0  -2.0  26.0  14.0
+Installation & Maintenance   8.0  -9.0   1.0 -12.0  10.0   3.0
+Logistic Support             9.0   1.0  -0.0 -16.0  21.0  32.0
+Mechanical Engineering      46.0   4.0   3.0   NaN  33.0   NaN
+Production & Manufacturing  20.0   1.0   1.0 -10.0  25.0  10.0
+Retail                       4.0  12.0 -22.0 -14.0  27.0  30.0
+Security & Public Safety     6.0  21.0 -16.0 -15.0   8.0  25.0
+Therapy                      7.0   1.0   6.0   NaN  -2.0   1.0
+
+V6: adverts up more than 5% in at least 4 of 6 countries: 5 of 53
+                            US    GB    DE    FR    CA    AU
+display_name                                                
+Architecture               9.0   9.0  -5.0   NaN  20.0  17.0
+Civil Engineering          6.0  38.0  -5.0   NaN  48.0  35.0
+Electrical Engineering    37.0   6.0  -1.0   NaN  32.0  19.0
+Industrial Engineering    44.0   9.0   1.0  -2.0  26.0  14.0
+Security & Public Safety   6.0  21.0 -16.0 -15.0   8.0  25.0
+
+All US sectors, 12-month advert change, top and bottom 8
+{'Mechanical Engineering': 46.0, 'Industrial Engineering': 44.0, 'Electrical Engineering': 37.0, 'Software Development': 24.0, 'Scientific Research & Development': 23.0, 'Production & Manufacturing': 20.0, 'Project Management': 19.0, 'Human Resources': 17.0}
+{'Community & Social Service': -1.0, 'Hospitality & Tourism': -1.0, 'Social Science': -2.0, 'Accounting': -2.0, 'Childcare': -2.0, 'Dental': -3.0, 'Medical Information': -4.0, 'Education & Instruction': -5.0}
+National pay growth, latest: {'US': 2.7, 'GB': 3.6, 'DE': 2.9, 'FR': 1.8, 'CA': 2.4}
+
+Back-test, 2021-02 to 2026-11; outcome = pay gap 12 months later, points
+  V2 pass                        n= 242  gap then  1.61  gap 12m later  0.72  still above general 77%
+  pay gap > 0, adverts not up    n= 393  gap then  0.64  gap 12m later  0.16  still above general 62%
+  adverts up, pay gap <= 0       n= 194  gap then -1.30  gap 12m later  0.08  still above general 55%
+  pay gap <= 0, all              n= 467  gap then -0.86  gap 12m later -0.08  still above general 48%
+  by calendar year of the signal (V2 pass minus pay-only): {2021: nan, 2022: 0.13, 2023: 0.36, 2024: nan, 2025: 0.37}
+  B3 runs of V2: 45, still running 8, median 4 months, 75th pct 10, longest 23
