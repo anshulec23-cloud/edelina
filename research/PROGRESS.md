@@ -1,0 +1,21 @@
+# Progress
+
+To resume: read `METHOD.md`, then continue at the first batch below that is not done.
+
+| Batch | File | State |
+|---|---|---|
+| 0. Rules | `METHOD.md` | done |
+| 1. Macro, central banks, policy | `batches/01-macro.md` | running |
+| 2. Goods sectors | `batches/02-goods-sectors.md` | running |
+| 3. Service sectors and microeconomics | `batches/03-services-micro.md` | running |
+| 4. Capital flows, VC, capex, company results | `batches/04-capital-companies.md` | running |
+| 5. 13F, insider and Congress disclosures | `batches/05-disclosures.md` | running |
+| 6. Own tests of signals | `signal-tests/` | running |
+| 7. Niche firms that pay very well | `batches/07-niche-pay.md` | waiting |
+| 8. Public proof of skill | `batches/08-proof-of-skill.md` | waiting |
+| 9. Attack on the findings, and answers | `attack/` | waiting |
+| 10. Predictions and report | `predictions.csv`, `REPORT.md` | waiting |
+
+## Access limits
+Blocked by this session's network settings on 2027-01-01: www.sec.gov, data.sec.gov, fred.stlouisfed.org, mba.tuck.dartmouth.edu (Ken French data), stats.bis.org.
+Work that does not need them goes first.
