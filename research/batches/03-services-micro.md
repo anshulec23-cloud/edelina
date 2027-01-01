@@ -72,7 +72,7 @@ I calculated these from Indeed's public files ([data](https://github.com/hiring-
 
 Three readings:
 - Europe's fall is broad. It hits nursing and teaching as well as software. That points to a weak economy more than to AI [G].
-- The US software rebound starts from a low base. The index is 82 (February 2020 = 100), against 211 in December 2021.
+- The US software rebound starts from a low base. The index is 82 (February 2020 = 100), against a peak of 234 in February 2022.
 - Secondary sites say most of the rebound is senior roles. I could not find the original data, so I give no number.
 
 ## B. Microeconomics
@@ -123,8 +123,8 @@ Across 44 countries, licensed workers earn 6% to 19% more than similar unlicense
 
 | Signal | Claim and horizon | Track record | Rival to beat | Verdict |
 |---|---|---|---|---|
-| Layoff notices (WARN) | US unemployment and private jobs, months ahead | Improved simulated real-time forecasts ([JAE](https://doi.org/10.1002/jae.3032), 2024, `abstract`). Effect size not seen | Model without notices | **Works**, though from one research team |
-| Likely-employer applications | US jobs over 12 months | Improved a job forecast, mainly after 2009 and 2020 turning points ([NBER 33224](https://doi.org/10.3386/w33224), 2024-12, `abstract`) | Standard monthly indicators | **Weak to Works**: one team, strongest near turning points |
+| Layoff notices (WARN) | US unemployment and private jobs, months ahead | Improved simulated real-time forecasts ([JAE](https://doi.org/10.1002/jae.3032), 2024, `abstract`). Effect size not seen | Model without notices | **Weak, promising**: one research team |
+| Likely-employer applications | US jobs over 12 months | Improved a job forecast, mainly after 2009 and 2020 turning points ([NBER 33224](https://doi.org/10.3386/w33224), 2024-12, `abstract`) | Standard monthly indicators | **Weak, promising**: one team, strongest near turning points |
 | All business applications | New firms | About 5% become employers within a year | Likely-employer series | **Fails** as a count of real firms |
 | Layoff announcements (Challenger) | Layoffs, a quarter ahead | Statistically leads official layoffs, but does not reliably precede recessions ([Econbrowser](https://econbrowser.com/archives/2026/02/layoff-announcements-do-they-lead-layoffs), Feb 2026, `search`) | Jobless claims | **Weak** |
 | Firm job adverts | Future sales and profit | Advert changes go with later performance ([Management Science](https://doi.org/10.1287/mnsc.2019.3450), 2020, `abstract`) | Last year's sales growth | **Weak**: effect after costs not found |
@@ -133,7 +133,7 @@ Across 44 countries, licensed workers earn 6% to 19% more than similar unlicense
 | Google searches for jobs | US jobs, 1 to 12 months | Explained 29% to 62% out of sample, 2004–2019 ([JBES](https://doi.org/10.1080/07350015.2020.1791133), 2020, `abstract`). No post-2020 test found | Macro models | **Weak** until repeated |
 | Earnings-call tone | Returns over months | 2.03% a month, S&P 500, 2015–2025 ([arXiv 2604.13260](https://export.arxiv.org/abs/2604.13260), 2026, `abstract`). One unreviewed paper, one time split | Earnings surprise, costs | **Weak** |
 | Changes in annual-report wording | Returns over the next year | Up to 1.88% a month, 1995–2014 ([NBER 25084](https://doi.org/10.3386/w25084), 2018, `abstract`) | The usual decay: returns fall 58% after publication across 97 signals ([JF](https://doi.org/10.1111/jofi.12365), 2016, `abstract`) | **Weak** |
-| App downloads, phone and web data | This quarter's sales | Phone-based sales measure earned 3.4% at results ([NBER 22366](https://nber.org/papers/w22366), 2016, `search`). [App-download studies](https://www.aeaweb.org/conference/2025/program/paper/tsKtGb3z) agree in direction (`search`) | Analyst forecast | **Works** for estimating sales; **Weak** for trading, as decay is untested |
+| App downloads, phone and web data | This quarter's sales | Phone-based sales measure earned 3.4% at results ([NBER 22366](https://nber.org/papers/w22366), 2016, `search`). [App-download studies](https://www.aeaweb.org/conference/2025/program/paper/tsKtGb3z) agree in direction (`search`) | Analyst forecast | **Weak to promising** for estimating sales; **Weak** for trading, as decay is untested |
 | Price-rise plans (NFIB) | Inflation, next months | NFIB's own in-sample fit of 0.57 ([note](https://www.nfib.com/?p=50495), old, `search`) | Last quarter's inflation | **Weak** |
 | Patents | Firm growth | Patents valued by stock reaction track firm growth, 1926–2010 ([QJE](https://doi.org/10.1093/qje/qjw040), 2017, `abstract`) | Simple patent counts | **Weak**: explains more than it forecasts. AI patents and papers: **Untested** |
 | Industry forecasters | This year's growth | See below | Last year's growth | **Weak** |
@@ -178,11 +178,11 @@ Chances are my judgement, based on the stated base rate.
 | S1 | Indeed's US software advert index is above 82.0 on 2027-12-03 | 60% | Yearly change was positive on only 26% of days since mid-2023, but it is now +23% and rising | Indeed GitHub file, first version after 2027-12-10 | Index is 82.0 or lower |
 | S2 | Germany's software index is below 46.5 on 2027-12-03 | 65% | Yearly change was negative on every day since June 2023. A small rebound from a record low would break it | Same | Index is 46.5 or higher |
 | S3 | Preliminary autumn 2027 data show US four-year undergraduate computer science enrolment down at least 5% | 80% | Falls of 8.1% and 12.4%. Smaller intakes work through for years | National Student Clearinghouse, about Oct–Nov 2027 | Fall under 5%, or a rise |
-| S4 | Stanford's latest reading published by 2027-12-31 puts the gap for exposed workers aged 22–25 at 19% or more | 62% | Widened from 15% to 19% in about a year, but young graduate unemployment is easing | Stanford Digital Economy Lab page | Gap under 19%. Void if the method changes |
-| S5 | Marsh's global commercial price index falls in Q3 2027 compared with a year earlier | 78% | Nine falls in a row, after seven years of rises. Direction rarely changes | Marsh, about Oct 2027 | Zero or a rise |
-| S6 | US senior housing occupancy (31 main markets) is at least 91.0% in Q3 2027 | 80% | 21 quarterly gains in a row; demand outgrowing supply by about 2 points a year | NIC MAP, about Oct 2027 | Under 91.0% |
+| S4 | Stanford's latest reading published by 2027-12-31 puts the gap for exposed workers aged 22–25 at 19% or more | 56% (was 62%) | Widened from 15% to 19% in about a year, but young graduate unemployment is easing | Stanford Digital Economy Lab page | Gap under 19%. Void if the method changes |
+| S5 | Marsh's global commercial price index falls in Q3 2027 compared with a year earlier | 84% (was 78%) | Nine falls in a row, after seven years of rises. Direction rarely changes | Marsh, about Oct 2027 | Zero or a rise |
+| S6 | US senior housing occupancy (31 main markets) is at least 91.0% in Q3 2027 | 91% (was 80%) | 21 quarterly gains in a row; 88.7% a year earlier, so it needs +0.6 points after a year of +1.7 | NIC MAP, about Oct 2027 | Under 91.0% |
 
-S1 and S2 both depend on the wider economy, so they are not independent bets.
+S1 and S2 both depend on the wider economy, so they are not independent bets. Indeed revises its history, so compare both dates inside one file version.
 
 ## F. Gaps
 

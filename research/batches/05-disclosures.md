@@ -144,7 +144,7 @@ These include real delay and real fees.
 
 | Fund | Copies | Period | Fund | S&P 500 with dividends | Reading |
 |---|---|---|---|---|---|
-| [NANC](https://indexes.ai/nanc-etf-alternative) | Democrats in Congress | 6 Feb 2023 to 30 Sept 2026 | 22.94% a year | 20.22% | Ahead 2.7 points |
+| [NANC](https://indexes.ai/nanc-etf-alternative) | Democrats in Congress | 6 Feb 2023 to 30 Sept 2026 | 22.94% a year | 20.22% | Ahead 2.7 points to 30 September 2026. **The lead fell to roughly 1 point by year-end** [E] ([issuer](https://subversiveetfs.com/nanc/)) |
 | [GOP, formerly KRUZ](https://subversiveetfs.com/gop/) | Republicans | Same | 17.9% | 20.2% | Behind 2.3 points |
 | [GURU](https://www.globalxetfs.com/funds/guru) | Hedge fund 13Fs | June 2012 to 30 Nov 2026 | 11.69% | about 14.6% [E, mine] | Behind about 3 points a year for 14 years |
 | [GVIP](https://www.etfrc.com/GVIP) | Goldman VIP list | 1 Nov 2016 to 30 Sept 2026 | 16.4% | about 15.6% [E, mine] | Slightly ahead. Its basket then fell much faster than the index in Q4, so the lead has probably gone [E] |
@@ -157,7 +157,7 @@ These include real delay and real fees.
 All rows are `search`. My S&P figures use [monthly average prices plus dividends](https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv) (`full`), so allow about half a point of error.
 
 **What the table says**
-1. **Congress nets out to the index.** From launch to September 2026, NANC gained about 112% and GOP about 82%. Half in each gives 97%. The S&P 500 gave 96% [E, from the rates above].
+1. **Congress nets out to the index.** To 30 September 2026, NANC gained about 112% and GOP about 82%. Half in each gives 97%. The S&P 500 gave 96% [E, from the rates above]. By 30 November NANC was down to 93%. Most of its lead went within months, which is what noise looks like.
 2. **NANC's lead looks like a technology tilt.** One comparison shows NANC behind the Nasdaq-100 fund QQQ in 2023 (22.8% against 35.8%) and 2025 (18.5% against 20.8%), and just ahead in 2024 ([PortfoliosLab](https://portfolioslab.com/tools/stock-comparison/NANC/QQQ), `search`). Another source gives NANC 20.8% for 2025, which would be level. If its tracking gap is about 6 points a year [G], a 2.7-point lead over 3.7 years has a t-statistic near 0.9. That is noise.
 3. **The lead is unstable.** In 2026 to September, GOP made 22.2% against 12.8% for the index. The ranking of the parties flipped.
 4. **Against the right rival, GVIP loses.** To 17 December 2026 its ten-year return was 14.06% a year, against 16.66% for a large-growth index ([Morningstar](https://www.morningstar.com/etfs/arcx/gvip/performance), `search`).
@@ -185,7 +185,7 @@ Probabilities are judgement [G], with the reasoning shown.
 | 3 | No law banning members of Congress from buying individual stocks is signed by 31 Dec 2027 | congress.gov | A signed law | 85%. Repeated bills, none enacted. The 2026 House vote lowers this from about 95% |
 | 4 | S&P 500 stocks with two or more insider buyers in November 2026, bought the day after the last filing, have a **median** 12-month return no more than 2 points above the S&P 500 | Form 4 data and prices, Dec 2027 | Median lead above 2 points | 75%. The 2024-26 study had a negative drift, and a typical stock often trails the index |
 | 5 | At least 10% of 2027 House and Senate trade reports include a trade disclosed after 45 days | Signal8 or a recount of official reports, Jan 2028 | Share below 10% | 70%. 2026 to date was 13.7%, a five-year high |
-| 6 | New positions in the 31 Dec 2026 filings of the managers in section 1, bought on 17 Feb 2027 in equal amounts, are within 4 points of the S&P 500 on 17 May 2027 | EDGAR and prices | Average gap above 4 points | 65%. The 13F placebo test found no clear effect. One quarter of noise can be large |
+| 6 | New positions in the 31 Dec 2026 filings of the managers in section 1, bought on 17 Feb 2027 in equal amounts, are within 4 points of the S&P 500 on 17 May 2027 | EDGAR and prices | Average gap above 4 points | 57% (was 65%). One quarter's noise is about 5 points. The 13F placebo test found no clear effect. One quarter of noise can be large |
 
 ## Gaps
 

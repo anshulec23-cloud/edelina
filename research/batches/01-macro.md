@@ -8,7 +8,7 @@ Written 2027-01-01. Labels and verdicts follow `METHOD.md`.
 2. **Forecasts made in late 2025 or early 2026 did badly.** In the nine-item scorecard below, "no change" beat the official or consensus forecast six times.
 3. **The famous US recession alarms all failed in 2022-24**: yield curve, leading index, factory surveys and economists' own recession odds. The Sahm rule also fired in 2024 with no recession dated.
 4. **Economists almost never call recessions a year ahead**: 5 of 153 in the best-known study.
-5. **What holds up best**: debt-service burdens for recession risk, next-meeting rate prices for rate decisions (not perfect), and business surveys for the *current* quarter. None reliably predicts a year ahead.
+5. **What holds up best**: next-meeting rate prices for rate decisions (not perfect). Debt-service burdens and business surveys look useful but rest on one study each. None reliably predicts a year ahead.
 
 ## 1. Where things stand
 
@@ -59,7 +59,7 @@ The Gulf case is a clean lesson. Most Gulf currencies are tied to the dollar, so
 
 ### Trade policy and industrial policy
 - The US Supreme Court struck down the emergency-powers tariffs in February. Other laws replaced much of them. The average US tariff is about 11%, and would reach 13.9% if the November proposal takes effect [E, Yale Budget Lab via [Conard](https://www.edwardconard.com/macro-roundup/the-state-of-u-s-tariffs-november-25-2026/), 2026-11-25, search]. Hearings are due from 25 January 2027.
-- The US-China truce was extended to 10 July 2027 [F, [China-truce note](https://www.als-int.com/insights/posts/us-china-truce-extension-december-2026-january-9-10-measures/), Dec 2026, search]. Chip and rare-earth controls are handled separately. The US House passed an export-control bill 331-0 [F, [The Diplomat](https://thediplomat.com/2026/12/is-the-china-us-trade-war-about-to-restart), Dec 2026, search]. It is not law.
+- The US-China truce was extended to 10 July 2027 [F, [China-truce note](https://www.als-int.com/insights/posts/us-china-truce-extension-december-2026-january-9-10-measures/), Dec 2026, search]. Chip and rare-earth controls are handled separately. The US House passed an export-control bill 331-0 [F, [The Diplomat](https://thediplomat.com/2026/12/is-the-china-us-trade-war-about-to-restart), Dec 2026, search]. See "Still open" in section 6 for its status.
 - Tariffs moved trade more than they shrank it. Direct China-US exports fell 22-25%, but total exports stayed within about 1 point of trend [E, IMF ch. 1, full].
 - Industrial policy is growing. At least 305 measures were tied to the war in its first two months. The IMF finds that subsidies raise investment, but productivity gains "fade quickly" [E, [IMF](https://www.imf.org/en/blogs/articles/2026/05/28/industrial-policy-is-adapting-to-crises-but-remains-hard-to-implement-effectively), 2026-05-28, full].
 
@@ -94,19 +94,19 @@ Sources: [IMF Oct 2025](https://www.imf.org/en/publications/weo/issues/2025/10/1
 | Signal | Claim and horizon | Published record | Rival to beat | Now | Verdict |
 |---|---|---|---|---|---|
 | **US yield curve** (long minus short rates) | Recession in 6-18 months | See below | Base rate; professional forecasters | 10-year minus 3-month about +0.6; model odds 12-18% | **Weak** |
-| **Sahm rule** (unemployment up 0.5 points) | Recession has *started* | Fired by month four in all nine recessions since 1960. Also fired in 1976 and 2024 without one | Any rise in unemployment | -0.03 (Nov) | **Weak**: a fast detector, not a predictor |
+| **Sahm rule** (unemployment up 0.5 points) | Recession has *started* | Fired by month four in all nine recessions since 1960. Also fired in 2024, and arguably in 1976, without one | Any rise in unemployment | -0.03 (Nov) | **Weak**: a fast detector, not a predictor |
 | **Credit gap** (debt above trend) | Banking crisis within 3 years | BIS alarm line: 9 points, set to catch two-thirds of 30 crises | Debt-service ratio | No country above 10 in Q1 2026 | **Weak**: flagged Canada and China in 2017 |
-| **Debt-service ratio** | Recession in 1-2 years | Accuracy score about 0.75 at one year in sample, above 0.6 out of sample | Yield curve | Current data not found | **Works, modestly** |
-| **Business surveys (PMI)** | Growth now and next quarter | Cut GDP forecast error 12% (this quarter) and 31% (next), in a 2004 study | Past GDP | US ISM 55.4; world 52.4 (Nov) | **Works** for now; **Fails** as a recession alarm |
+| **Debt-service ratio** | Recession in 1-2 years | Accuracy score about 0.75 at one year in sample, above 0.6 out of sample | Yield curve | Current data not found | **Weak**: one study, and its out-of-sample score is only just above a coin toss (0.5) |
+| **Business surveys (PMI)** | Growth now and next quarter | Cut GDP forecast error 12% (this quarter) and 31% (next), in a 2004 study | Past GDP | US ISM 55.4; world 52.4 (Nov) | **Weak** for now (one 2004 study); **Fails** as a recession alarm |
 | **Conference Board leading index** | Recession in about 7 months | Recession call in 2022 was wrong | Base rate | -0.5% in Nov | **Fails** recently |
 | **Copper, copper/gold** | World growth | One central-bank blog found metals helped estimate *current*-quarter growth. No strict forward test found | PMI | Not used | **Untested** for the year ahead |
 | **Oil price jump** | US recession | Came before most major US recessions since 1970 | Base rate | Up 48% in 2026, no recession so far | **Weak** |
-| **Oil futures** | Future oil price | No better than "no change", and worse at long horizons | No change | $79 for end-2027 | **Fails**, with one exception |
+| **Oil futures** | Future oil price | No better than "no change", and worse at long horizons | No change | $79 for end-2027 | **Fails** at most horizons, with one exception |
 | **Fed dots** | Policy rate at year-end | See below | No change; market prices | 4.6% for end-2027 | **Weak** |
 | **Market-implied rates** | Policy rates | Good one meeting ahead, poor several meetings ahead | Survey of economists | About 85% for a January hike | **Works** to one meeting; **Weak** beyond |
 | **IMF and consensus forecasts** | Growth 1-5 years ahead | See below | 5-year average | 3.4% for 2027 | **Weak**: beats naive, misses turns |
 | **Consumer sentiment** | Spending next quarter | Effect "typically small"; large falls matter more | Past spending and income | 56.4 (Dec) | **Weak** |
-| **Prediction markets** | Rate decisions, inflation data | Kalshi matched professionals at 150 days | Futures, economist surveys | 27-34% for a 2027 US recession | **Works** short-term; recession calls **Untested** |
+| **Prediction markets** | Rate decisions, inflation data | Kalshi matched professionals at 150 days | Futures, economist surveys | 27-34% for a 2027 US recession | **Weak, promising** short-term, as much of the edge came from one meeting; recession calls **Untested** |
 
 Current readings (all Dec 2026, search): [yield curve](https://centralbank.watch/tools/recession-probability/), [ISM](https://www.financecalendar.com/event/us-ism-manufacturing-pmi-december-2026/), [world PMI](https://www.pmi.spglobal.com/Public/Home/PressRelease/39ffff755c994e4f92ec4dd5319b13c2), [January hike odds](https://babypips.com/analysis/headline-2027-forex-outlook-top-themes-traders-watch-2026-12-31), [sentiment](https://www.advisorperspectives.com/dshort/updates/2026/12/18/consumer-sentiment-university-michigan-december-2026-final-report), [recession odds](https://gazewire.com/economy/goldman-and-prediction-markets-raise-2027-us-recession-odds-as-fed-tightens). "Accuracy score" means AUC: 0.5 is a coin toss and 1.0 is perfect.
 
@@ -164,12 +164,12 @@ Probabilities are judgement [G], built from the base rates shown.
 
 | # | Prediction | Resolves with | Disproved if | Probability and reasoning |
 |---|---|---|---|---|
-| M1 | The top of the Fed's target range is 4.50% or higher on 31 Dec 2027 | Fed statement | It is 4.25% or lower | 68%. The median dot is 4.6%, and in late November markets priced close to 4.5% for end-2027 (BIS, full). Dots got direction right 4 times in 5, but big shocks usually bring cuts |
-| M2 | The real-time Sahm reading stays below 0.50 for every month of 2027 | FRED `SAHMREALTIME`, Jan 2028 | Any month is 0.50 or more | 83%. About 12 US recessions have begun since 1945, roughly 15% of years (own count, from memory). Starts from -0.03. Rate hikes add risk |
+| M1 | The top of the Fed's target range is 4.50% or higher on 31 Dec 2027 | Fed statement | It is 4.25% or lower | **78%** (was 68%). The median dot is 4.6%. By late December futures pointed to about 4.7-4.8%, and one more rise is enough; January's was about 85% priced. Dots got direction right 4 times in 5, but big shocks usually bring cuts |
+| M2 | The real-time Sahm reading stays below 0.50 for every month of 2027 | FRED `SAHMREALTIME`, Jan 2028. Judge on the months published; void if more than two are missing | Any month is 0.50 or more | 83%. About 12 US recessions have begun since 1945, roughly 15% of years (own count, from memory). Starts from -0.03. Rate hikes add risk |
 | M3 | Brent's 2027 average is below $87.67, so closer to the EIA's $85 than to "no change" at $90.33 | EIA annual average, Jan 2028 | It is $87.67 or higher | 58%. Futures and the IEA surplus point down. War risk points up. The EIA missed 2026 by about $41 |
 | M4 | The IMF's April 2028 report puts 2027 world growth below 3.4% | IMF World Economic Outlook | 3.4% or higher | 63%. Past country forecasts ran about 0.5 too high. The world total is less biased, and AI could surprise upward |
-| M5 | At least three first-reported US monthly payroll figures for 2027 are negative, **and** December 2027 unemployment is 4.6% or lower | BLS releases to Jan 2028 | Either part fails | 45%. Assumes an average gain of about 50,000 and a spread near 75,000, so about one month in four is negative |
-| M6 | US core PCE inflation for Q4 2027 is above the Fed's December 2026 median of 2.7% | BEA, early 2028 | 2.7% or lower | 60%. Fed projections have mostly run too low since 2021. Falling oil would help them |
+| M5 | At least three first-reported US monthly payroll figures for 2027 are negative, **and** December 2027 unemployment is 4.6% or lower | BLS releases to Jan 2028. Void if more than two months are missing | Either part fails | 45%. Assumes an average gain of about 50,000 and a spread near 75,000, so about one month in four is negative |
+| M6 | US core PCE inflation for Q4 2027 is above the Fed's December 2026 median of 2.7% | BEA, early 2028. Void if not published by June 2028 | 2.7% or lower | 60%. Fed projections have mostly run too low since 2021. Falling oil would help them |
 
 ## 6. Gaps
 - **Not checked at source:** Fed, ECB, BoJ, BoE, BLS, BEA and EIA pages were blocked. Every rate and US data point above is `search`.
@@ -178,3 +178,4 @@ Probabilities are judgement [G], built from the base rates shown.
 - **No recession "so far":** recessions are dated late. 2026 could in theory be revised, though 4.3% growth in Q3 makes that unlikely.
 - **Source conflicts:** unemployment in late 2025 (4.5% or 4.6%), model recession odds (12% to 18%), China's 2027 growth (4.0% or 4.3%), Brent's last price ($89.89 or $90.33).
 - **Still open:** whether the November US tariff proposal takes effect, and whether the reported Iran strikes happen. Either would move M1, M3 and M6.
+- **Added after the attack (late news):** a 15% US tariff on refined copper starts on 1 January 2027, rising to 30% in 2028 [F, [White House](https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/), Dec 2026, search]. Congress passed the Export Controls Modernization Act, which bars licences for the most advanced AI chips to China. It was due to become law without a signature on about 1-2 January 2027; its start was not confirmed here [F for passage, [Troutman](https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/), Dec 2026, search]. China has threatened a response. Goldman raised its 12-month US recession odds to 20% in mid-December [E, [investingLive](https://investinglive.com/news/goldman-sachs-trims-2027-us-gdp-forecast-to-2-0-from-2-3/), search].

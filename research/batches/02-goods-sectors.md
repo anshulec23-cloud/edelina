@@ -24,7 +24,7 @@ Written 2027-01-01. Labels: **[F]** reported fact, **[E]** estimate or forecast,
 | **Nuclear** | About 80 reactors being built. Uranium near $90/lb spot, November 2026 [F] (S23) | Enrichment | Enrichers and service firms [G] | Long-term enrichment price $181-183 per unit (S23) |
 | **Oil and refining** | Brent averaged $95.3 in November 2026, up 50% on a year [F] (S24) | Hormuz; diesel | Refiners: Valero margin $39.24/bbl in Q3 against $13.14 a year before [F] (S25) | Oil supply down 5.2% in 2026 [E] (S26) |
 | **Gas and LNG** | Europe $28.4/mmbtu in November, up 172% on a year [F] (S24) | Qatar. Two damaged units need about 3 years [F] (S27) | Exporters outside the Gulf [G] | IEA 2026 LNG growth forecast went from +40 bcm to -20 bcm [E] (S28) |
-| **Copper** | $13,109/t in November, up 21%; record $14,508 in October [F] (S24) | Ore concentrate, not smelters | Miners. Smelters now pay about $170-190/t to process ore [F] (S29) | World copper demand fell slightly in H1 2026 despite the price [F] (S30) |
+| **Copper** | $13,109/t in November, up 21%; record $14,508 in October [F] (S24). A 15% US tariff on refined copper starts 1 January 2027, so US and world prices now differ [F] ([White House](https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/), Dec 2026, `search`) | Ore concentrate, not smelters | Miners. Smelters now pay about $170-190/t to process ore [F] (S29) | World copper demand fell slightly in H1 2026 despite the price [F] (S30) |
 | **Minor metals** | Tungsten APT in Europe $2,800-3,000 in early December [F] (S31), against $675 at end-2025 [F] (S32) | Chinese export licences | Holders of stock outside China [G] | Roughly a fourfold rise in a year |
 | **Steel** | Spare capacity could pass 700 Mt by end-2026 [E] (S33) | None | Few | China's export share about 40%, from 19% in 2019 [F] (S33) |
 | **Petrochemicals** | European ethylene plants run at about 75% [E] (S34) | None; too much capacity | Few | Closures in Europe and Korea |
@@ -82,7 +82,7 @@ I fixed each rule in the script before running it. I used World Bank monthly pri
 | 2025 | 37 | 0.155 | 0.169 | 32% |
 | All | 145 | 0.151 | 0.140 | 37% |
 
-The Bank got the direction right 43% of the time. Limits: only four years, two hit by war, and commodities move together. The 2022 edition is missing because I could not find it. On median error, the Bank did win once, in the 2025 edition.
+The Bank got the direction right 43% of the time. Limits: only four years, two hit by war, and commodities move together. The 2022 edition is missing because I could not find it. On median error, the Bank did win once, in the 2025 edition. The attacker found that two cases (chicken 2023, potassium chloride 2021) use a price series that was later redefined; without them the medians are 0.146 and 0.140, and the verdict holds.
 
 **Test B: do commodity booms reverse?**
 - Rule: across 68 price series since 1960, mark the first month a price is up 50% or more on a year. Then wait 24 months before counting that series again. Ask whether the price is lower 12 and 24 months later. Compare with all months.
@@ -109,10 +109,10 @@ At 12 months there is no directional signal. At 24 months there is a modest one:
 | **Price boom** | Later fall | Test B: nothing at 12 months, +13 points at 24 months | All-month rate | **Weak** |
 | **Wright's law** (cost falls as output doubles) | Costs over about 5-20 years | Best of six rules across 62 technologies, with a simple time trend close behind (S73). Such models beat expert panels, but still understated progress (S74) | Steady yearly fall | **Works** for long spans. **Fails** as a one-year call: battery packs rose 5% in 2026 |
 | **Patent links** | Which technologies improve fastest | Correlation of 0.76 with improvement rates; authors claim use beyond 10 years (S75) | Past improvement rate | **Weak**: promising, but I found no independent live test |
-| **Capex announcements** | Finished plants | About 40% of the largest US subsidy-era projects were delayed or paused by August 2024 (S76) | A fixed discount | **Fails** at face value. **Works** once discounted |
+| **Capex announcements** | Finished plants | About 40% of the largest US subsidy-era projects were delayed or paused by August 2024 (S76) | A fixed discount | **Fails** at face value. A discount is a useful base rate, not tested as a forecast |
 | **Government targets** | Output by a date | US shells: 36,000 a month in March 2026, against a target of 100,000 by October 2025 (S77). US chip-plant grantees met all required milestones to April 2026, though some ran behind plan (S78) | Past slippage | **Fails** at face value |
-| **Queue-to-built rates** | Share finished | 13% of all capacity and 17% of gas capacity (S4) | Assume all built | **Works** as a base rate |
-| **Project type** | Cost overruns | 662 energy projects: 40.6% average overrun, nuclear 102.5%. Solar and grid lines did best (S79) | Zero overrun | **Works** as a base rate |
+| **Queue-to-built rates** | Share finished | 13% of all capacity and 17% of gas capacity (S4) | Assume all built | **Useful base rate**, not tested as a forecast. The 17% for gas was not confirmed by a second source |
+| **Project type** | Cost overruns | 662 energy projects: 40.6% average overrun, nuclear 102.5%. Solar and grid lines did best (S79) | Zero overrun | **Useful base rate**, not tested as a forecast |
 | **PMI and machine tool orders** | Factory output | Claims are common. I found only weak, short-run evidence | Last month's output | **Untested** here |
 
 **What the turbine boom of 2001 teaches.** GE sold 65 gas turbines in 1998 and 284 in 2001. Sales were then expected to drop to about 50 by 2004. Developers shelved about 46 GW of US projects within months. (S80) Today's queue has firmer money behind it: buyers often pay 20-25% deposits (S12). But about two-thirds of the world's planned gas capacity has no named turbine maker. (S81) If only 17% of the 378 GW planned in the US were finished, that would be about 64 GW. [E, my sum; old completion rates may not fit projects that do not need the grid]
@@ -132,12 +132,12 @@ At 12 months there is no directional signal. At 24 months there is a modest one:
 
 | # | Prediction | Chance | Resolves with | Disproved if | Base rate or reasoning |
 |---|---|---|---|---|---|
-| 1 | Airbus reports fewer than 870 deliveries for 2026 | 88% | Airbus January 2027 release | 870 or more | Needs 161 in December; the December record is 137 (S38) |
+| 1 | Airbus reports fewer than 870 deliveries for 2026 (**nearly decided**: a tracker had 797 by 25 December) | 97% (was 88%) | Airbus January 2027 release | 870 or more | Needs 161 in December; the December record is 137 (S38) |
 | 2 | For 2027 average prices, September 2026 prices have a lower median error than the World Bank's October 2026 forecasts, using Test A's rule | 62% | World Bank monthly data, January 2028 | Bank's median error is equal or lower | No change won 3 of 4 editions |
-| 3 | TrendForce reports falling average contract prices for conventional DRAM in at least one quarter of 2027 | 55% | TrendForce quarterly releases, by January 2028 | All four quarters flat or up | Spot has turned, but the Q1 forecast is still +3-8%. Range 40-70% |
+| 3 | TrendForce reports falling average contract prices for conventional DRAM in at least one quarter of 2027 | 65% (was 55%) | TrendForce quarterly releases, by January 2028 | All four quarters flat or up | Spot prices are now generally below contract. TrendForce kept +3-8% for all conventional DRAM on 29 December, but cut PC memory to flat or slightly up on [31 December](https://www.trendforce.com/research/download/RP261231CP). Range 50-75% |
 | 4 | BNEF's December 2027 survey puts the average pack price below the 2026 figure, in that survey's own constant dollars | 80% | BNEF release, December 2027 | Equal or higher | Only two yearly rises since 2010. BNEF expects about $112 (S63) |
-| 5 | At least four of six 2026 booms (Brent, urea, aluminium, tin, soybean oil, fish meal) are below their signal-month price 24 months later | 75% | World Bank monthly data, by October 2028 | Three or fewer | 56% in Test B, but all six were already lower by November 2026 |
-| 6 | GE Vernova's reported gas backlog plus reservations is higher at end-2027 than at end-2026 | 72% | Its Q4 2027 results, January 2028 | Equal or lower | Rose from 116 to 122 GW in Q3, but shipments are also climbing. Range 60-85% |
+| 5 | At least four of six 2026 booms (Brent, urea, aluminium, tin, soybean oil, fish meal) are below their signal-month price 24 months later | 65% (was 75%) | World Bank monthly data, by October 2028 | Three or fewer | 56% in Test B, but all six were already lower by November 2026. The attacker's simulation gave 61-68%, and the six mostly share one cause, the war |
+| 6 | GE Vernova's reported gas backlog plus reservations is higher at end-2027 than at end-2026 | 86% (was 72%) | Its Q4 2027 results, January 2028 | Equal or lower | Rose from 116 to 122 GW in Q3. Management itself expects at least 130 GW at end-2026 and 150 GW at end-2027 (`search`), which may be optimistic |
 
 Signal-month prices for prediction 5: Brent $120.4 (April), urea $725.6 (March), aluminium $3,600 (April), tin $49,538 (January), soybean oil $1,781 (May), fish meal $2,916 (September). (S24)
 
