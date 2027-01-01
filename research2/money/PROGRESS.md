@@ -6,7 +6,7 @@ To resume: read `METHOD.md`, then continue at the first batch not done. Agents w
 |---|---|---|
 | 0. Rules | `METHOD.md`, `tests/RULES.md` | done |
 | 1. Venture and growth money | `batches/01-venture.md` | |
-| 2. Company capital spending | `batches/02-capex.md`, `tests/` | |
+| 2. Company capital spending | `batches/02-capex.md`, `tests/RESULTS.md` | tests done, batch file in progress |
 | 3. Government spending | `batches/03-government.md` | |
 | 4. Institutions | `batches/04-institutions.md` | |
 | 5. Politicians, insiders, lobbying | `batches/05-politicians.md` | |
