@@ -26,7 +26,7 @@ eutils.ncbi.nlm.nih.gov, api.crossref.org, export.arxiv.org, api.worldbank.org, 
 | 1c. Blind second scorer, 12 random niches | `niches/scores/second-NN.csv`, then `python code/niches.py compare` | done |
 | 1d. Rank the scan, take the top 30 | `python code/niches.py rank` | done |
 | 2. Study 30 in depth and score again (33 after a correction) | list and agent numbers in `niches/wave2.csv`; `niches/deep/NNN.md`, `scores/deep-NNN.csv`, then `rank --deep` | done |
-| 3a. Attack the top 10, settle, rank again | groups in `niches/wave3.csv`; `niches/attack/NNN.md` | in progress |
+| 3a. Attack the top 10, settle, rank again | groups in `niches/wave3.csv`; `niches/attack/NNN.md` | done, three rounds, 17 niches |
 | 3b. Predictions for the final top 10 | groups in `niches/predict.csv`; `niches/predictions/NNN.csv` | in progress |
 | 4. Turn on the read block, open the pull request | `.claude/settings.json` | not started |
 

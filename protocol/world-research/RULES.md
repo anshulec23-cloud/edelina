@@ -141,4 +141,9 @@ reported. If fewer than 70% are within 1 point, the ranking is labelled unreliab
   industry class may be treated slightly differently.
 - Attacked niches had their scores checked harder than the others, so a niche that has not been attacked can rise past them. That is why newcomers to the top 10 are attacked too.
 - "Little discussed" is probably claimed too often, because many search results show no date and were not counted.
+- The edge of the top 10 is close to arbitrary. After the last attack, 7 niches shared the score of the niche in 10th place, and the tie rule decided which of them
+  were in. In test A, 1 of the final ten is robust, 4 are moderate and 5 are fragile. Niches just below the line were not predicted.
+- Of the 231 scores in the in-depth round, 115 rest on sources read only as search summaries.
+- Some 12-month predictions depend on official figures for 2026, a year that had ended but was not yet published. They test the forecast less than the 24-month ones do.
+  Some measures are wider than the niche, or indirect. The prediction files say where.
 - All agents are the same kind of model, so agreement between them is not independent evidence.

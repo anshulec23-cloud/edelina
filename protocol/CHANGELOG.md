@@ -12,6 +12,10 @@ and 8 are word for word the same as in version 1.1**, and no code that scores H1
   target of 20 industries and the ban on rankings. The seal stays, and so does the ban on advice and on anything about the subject.
 - `protocol/world-research/RULES.md` holds the scoring rules, committed before any niche was searched for. `BRIEF.md` holds the agents' instructions.
 - New `code/niches.py`, with tests, checks the score files and runs the 10,000 random weightings. `world/PROGRESS.md` lists finished work.
+- Added while the work ran, with dates in `RULES.md`: one common method for growth in investment, hiring and patents (before any ranking); a correction of 21 figures
+  distorted by one country in one year (after the first ranking, before any attack), which is why 33 niches were studied and not 30; a strict reading of two
+  measures (during the attacks). Known weaknesses are listed there.
+- `.claude/settings.json` was added last, because the agents needed to read the folder while they worked.
 - The 28 industry entries made under version 1.2 stay as unranked background.
 
 ## 2026-12-31, version 1.2: sealed world map
