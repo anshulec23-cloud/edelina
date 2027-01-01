@@ -1,7 +1,43 @@
 # Change log
 
-**Version 1.1 is frozen** and replaces version 1.0. Copies of each version are in this folder (`PLAN-v1.0.md`, `PLAN-v1.1.md`);
-never edit them.
+**Version 1.3 is frozen** and replaces version 1.2. Copies of each version are in this folder (`PLAN-v1.0.md` to
+`PLAN-v1.3.md`); never edit them.
+
+## 2026-12-31, version 1.3: niches and rankings in the sealed map
+
+Requested by the owner; wording by Claude (model version in the commit message). No data about the subject had been collected. **Sections 1, 2, 3, 4, 6, 7
+and 8 are word for word the same as in version 1.1**, and no code that scores H1, H2 or H3 changed. A test compares the copies.
+
+- Section 12: at least 100 niches are scored on seven measures, 30 are studied in depth and the top 10 are attacked and get predictions. This replaces the
+  target of 20 industries and the ban on rankings. The seal stays, and so does the ban on advice and on anything about the subject.
+- `protocol/world-research/RULES.md` holds the scoring rules, committed before any niche was searched for. `BRIEF.md` holds the agents' instructions.
+- New `code/niches.py`, with tests, checks the score files and runs the 10,000 random weightings. `world/PROGRESS.md` lists finished work.
+- Added while the work ran, with dates in `RULES.md`: one common method for growth in investment, hiring and patents (before any ranking); a correction of 21 figures
+  distorted by one country in one year (after the first ranking, before any attack), which is why 33 niches were studied and not 30; a strict reading of two
+  measures (during the attacks). Known weaknesses are listed there.
+- `.claude/settings.json` was added last, because the agents needed to read the folder while they worked.
+- The 28 industry entries made under version 1.2 stay as unranked background.
+
+## 2026-12-31, version 1.2: sealed world map
+
+Requested by the owner; wording by Claude (model version in the commit message). No data had been collected, so the rule against
+changes after the first real result is not broken. **Sections 1, 2, 3, 4, 6, 7 and 8 are word for word the same as in version 1.1**, and
+no code that scores H1, H2 or H3 changed. A test compares the copies.
+
+- New section 12: AI agents may map at least 20 industries now, in `world/sealed/`. Nobody else opens it until the owner has checked the
+  profile report.
+- Section 5 (weeks 0 and 7-8), section 9 (file list), section 10 (new map-maker role; the Researcher starts from the map) and section 11
+  (one exception sentence) follow from that.
+- The ledger has a line for the opening date. `human-model/CLAUDE.md` bars the coach and the profile chat from the folder.
+- `world/README.md` explains the seal. `.gitattributes` hides the folder's text in pull requests, and `.claude/settings.json`
+  stops Claude Code from reading it.
+- Added `protocol/evidence/measurement-review.md`, a review of ways to measure interest, retention and learning. It changes no rule.
+
+## 2026-12-31, skills and probe topics named
+
+Chosen by the owner, who confirmed version 1.1; recorded by Claude. No plan text or rule changed, and no data existed.
+
+- `human-model/ledger.md`: the 8 tested skills and the 5 probe topics. The order and time of day of the probes are Claude's default.
 
 ## 2026-12-31, version 1.1: user profile
 

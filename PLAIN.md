@@ -2,8 +2,9 @@
 
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
-**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Version 1.1,
-frozen the same day, adds a profile of how you work. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
+**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Two versions
+frozen the same day followed: 1.1 adds a profile of how you work, 1.2 allows a sealed map of the world's
+industries, and 1.3 widens that map to 100 or more niches and lets it rank them. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea
@@ -23,7 +24,8 @@ exists. That fixing is called the **freeze**. Without it, it is easy to move the
 Before each test, the AI writes down the score it expects, such as 0.65 for 65%. Afterwards the guess is compared
 with the real mark. The gap is the **error**. This is done 40 times.
 
-You take one 20-question test a week in each of 8 skills, for 6 weeks. The first test in each skill only sets a starting
+You take one 20-question test a week in each of 8 skills, for 6 weeks. The skills are probability/statistics, logic, charts/data,
+Python, argument analysis, economics/finance, physics/engineering and biology/health. The first test in each skill only sets a starting
 point, so the other 5 weeks give 8 x 5 = 40 predictions. A missed test can be made up until 28 February 2027. Fewer than 40 by then
 means no result, which is not a pass. The study tests in question 2 do not count here.
 
@@ -121,7 +123,8 @@ changes nothing in the three questions above.
 | Memory after 7 days | A third short test one week later |
 | Persistence | How long you stay with a hard problem (10 minutes at most), and how many sessions you skip |
 
-A **probe** is one of these small learning trials. There are five, on five unfamiliar topics. They cannot be any of your 8 tested skills, and
+A **probe** is one of these small learning trials. There are five, on five unfamiliar topics: music theory,
+contract law, art history, linguistics and textiles. They cannot be any of your 8 tested skills, and
 you cannot use them again in question 2.
 
 At the end of week 6 (14 February 2027) an AI chat writes a report. Every claim shows its evidence, how sure it is and what would prove
@@ -130,7 +133,14 @@ it wrong. "High" confidence is not allowed, because six weeks is short.
 **How rough is it?** Five probes with 10-question tests can put your average learning speed about 20 points off either way, from
 question luck alone (an estimate, assuming scores near 65% and independent questions). Treat it as a hint, not a measurement.
 
-Market research starts only after you have checked the report. The report can suggest directions to look at, but it cannot choose one.
+Market research starts only after you have checked the report, with one exception. AI agents may already make a **sealed map** of the
+world's industries and of at least 100 niches (narrow markets). The niches are scored 0-5 on seven measures, by rules fixed before the search
+(`protocol/world-research/RULES.md`). The top 30 are studied and the top 10 attacked by a separate agent. A high score means fast change and tight
+supply. It does not mean "good for you", and the map gives no advice.
+You, the coach and the profile chat do not open it until you have checked the report, because knowing what is in it could change what you
+choose, enjoy or score. The seal is a promise, not a lock.
+
+The report can suggest directions to look at, but it cannot choose one.
 
 ## Choosing a direction
 
@@ -164,7 +174,7 @@ citizenship, money and time can still rule out an option.
 **Your limit is 10 hours a week for everything.** Estimated use, not counting time to set up tests:
 
 - Weeks 1-6: 8 skill tests a week. At 20 minutes each, about 2.7 hours. The profile adds at most 1 hour 50 minutes, so about 4.5 hours in all.
-- Weeks 7-8: market research now has 2 weeks instead of 4, so it must be narrower or use more of your 10 hours.
+- Weeks 7-8: market research has 2 weeks instead of 4. The sealed map gives it a head start, but it must be checked again.
 - Weeks 9-23: 4 topics at 45 minutes and 4 tests at about 30 minutes, so about 5 hours a week, or 75 hours in all.
   That leaves about 5 hours a week for all three directions.
 
@@ -180,7 +190,7 @@ and that is acceptable: you then use the fixed method.
   "10 years" sounds.
 - **Passing all three questions would not prove the whole idea.** It would not show that AI can pick and deliver a good career.
 - **Four pass-rule flaws were found and fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
-- **Some details are undecided**, such as the names of the 8 skills and the 5 probe topics. See `protocol/AMBIGUITIES.md`.
+- **Some details are undecided.** See `protocol/AMBIGUITIES.md`.
 
 ## What is in the folders
 
@@ -190,7 +200,7 @@ and that is acceptable: you then use the fixed method.
 | `protocol/` | Open questions, fixed rule flaws, change log and blank log sheets |
 | `human-model/raw/` | Your test results and daily logs. Only you write here. Empty now |
 | `human-model/ledger.md` | AI predictions, probe topics, study plans, results and failures. Empty now |
-| `world/` | Job-market sources and directions. Empty now |
+| `world/` | Job-market sources and directions. `world/sealed/` holds the map: do not open it yet |
 | `code/` | Programs that apply the pass rules, with tests |
 
 To check the programs on made-up data: `python -m unittest discover -s code/tests`

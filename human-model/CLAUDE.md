@@ -16,5 +16,7 @@ From PLAN.md. If the two differ, PLAN.md wins.
 - The user profile is exploratory. It never sets p_j, B_j, C_j, a pass mark or a gate. If you make H1 predictions, do not read
   `raw/profile_*.csv` or the profile report until H1 is finished.
 - Do not start market research, the backtest or direction choice until the owner has checked the profile report.
+- Never open, search or summarise `world/sealed/` before then, and never read the Git history of that folder. Only the agents that make or
+  challenge the map may open it (PLAN.md section 12).
 - Report failures plainly, and record the date and model version for every output.
 - If average sleep is below 7 hours in a week, reduce workload: direction work first, then H2. The subject can stop at any time.

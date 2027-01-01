@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./world/sealed/**)",
+      "Edit(./world/sealed/**)"
+    ]
+  }
+}
