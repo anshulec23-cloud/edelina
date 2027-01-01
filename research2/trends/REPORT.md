@@ -11,7 +11,7 @@ Written 1 January 2027. Not investment or career advice.
 1. **49 findings went through an attack by a separate agent. Only three hold an A; 40 are B and six are C.** All three A findings are about rules: a "forever chemical" called TFA in Europe, batteries that hold power grids steady, and phones that report a user's age.
 2. **Most of the strongest signals are not AI.** They are rules with dates, customs data and orders. Most fast-rising *paper* topics are AI, or noise.
 3. **Growth tends to last. Speeding up tells you nothing extra.** In my tests, small research topics that jumped 50% in two years kept growing far more often than others (section 5).
-4. **Raw 2026 counts are badly polluted.** A database rebuild and floods of machine-made uploads created false booms. One of them was in my own first finding.
+4. **Raw 2026 counts are badly polluted.** A database rebuild, floods of self-uploaded papers and automated code accounts created false booms. One of them was in my own first finding.
 5. **No prediction here has been scored yet.** Until some are, treat this as a list of things to check, not things to bet on.
 
 ## 2. How sure is this?
