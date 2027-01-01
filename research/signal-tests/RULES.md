@@ -31,4 +31,14 @@ Only file headers, date ranges and column names had been looked at when this was
 | T12 | Growth in papers in a research subfield over 4 years | Growth over the next 4 years | Windows 2004-08-12, 2008-12-16, 2012-16-20, 2016-20-24 |
 
 ## Changes
-None yet.
+**2027-01-01, after T1-T12 were seen.** Six of twelve passed, which looked too easy. These harder checks were written down before they were run. They were chosen after seeing T1-T12, so they can only weaken a result, never add one.
+
+| # | Check | Why |
+|---|---|---|
+| F1 | T5 and T6 with the outcome starting one month after the signal ends | The signal and the outcome share one price, so an error in that price alone would look like a reversal |
+| F2 | T9 and T10 after removing what the past 3 years of growth already explain | The rival is simply "fast growers keep growing" |
+| F3 | T10 without countries where foreign investment is above 15% of GDP | Financial centres have huge flows that are not factories |
+| F4 | T12 with a 4-year gap between signal and outcome | Shared year counts, and how long a hot field stays hot |
+| F5 | T11 split into the past 30 years only | Whether growth still persists |
+
+The regressions in T1-T3 were also rewritten to run faster, with the same formula. The results were checked to be identical.

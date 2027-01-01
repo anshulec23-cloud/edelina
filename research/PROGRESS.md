@@ -10,7 +10,8 @@ To resume: read `METHOD.md`, then continue at the first batch below that is not 
 | 3. Service sectors and microeconomics | `batches/03-services-micro.md` | running |
 | 4. Capital flows, VC, capex, company results | `batches/04-capital-companies.md` | running |
 | 5. 13F, insider and Congress disclosures | `batches/05-disclosures.md` | running |
-| 6. Own tests of signals | `signal-tests/` | running |
+| 6a. Own tests T1-T12 | `signal-tests/RESULTS.md` | done |
+| 6b. Tests that need the blocked sites (yield curve, 13F, insiders, factor decay) | `signal-tests/` | waiting for access |
 | 7. Niche firms that pay very well | `batches/07-niche-pay.md` | waiting |
 | 8. Public proof of skill | `batches/08-proof-of-skill.md` | waiting |
 | 9. Attack on the findings, and answers | `attack/` | waiting |
