@@ -1,0 +1,221 @@
+titles {2023: 39804, 2026: 39726}
+ 11.3  137  415  artificial intelligence
+  6.0    4   77  large language
+  5.8    5   69  language models
+  5.6    9   65  generative ai
+  5.5   23   84  digital transformation
+  5.1    3   54  large language models
+  5.1    0  158  occurrence download
+  4.7   40   97  state nigeria
+  4.6   13   54  learning framework
+  4.1    0   62  glottolog resources
+  4.1    9   41  mechanistic insights
+  4.0    3   32  conceptual framework
+  3.8    2   29  generative artificial intelligence
+  3.8    2   29  generative artificial
+  3.6   55  101  retrospective cohort
+  3.6   12   40  decision support
+  3.6    1   27  language model
+  3.5    2   24  religious education
+  3.5    6   29  future directions
+  3.4   13   39  comparative evaluation
+  3.3    2   22  islamic religious
+  3.3   41   78  university students
+  3.2    2   21  explainable ai
+  3.2    1   20  challenges and future
+  3.2    2   20  islamic religious education
+  3.1    5   24  impact of digital
+  3.1   21   48  secondary schools
+  3.1    1   19  steatotic liver
+  3.1    1   19  large language model
+  3.1    6   25  additively manufactured
+  3.1  108  158  higher education
+  3.0    1   18  receptor agonists
+  3.0    0   21  ai literacy
+  3.0   83  126  older adults
+  3.0    1   17  steatotic liver disease
+  2.9    3   19  therapeutic potential
+  2.9    3   19  physics-informed neural
+  2.9    3   19  local government area
+  2.9    3   19  government area
+  2.9    3   19  explainable machine learning
+  2.9    3   19  explainable machine
+  2.9    5   22  future perspectives
+  2.9   13   34  machine learning-based
+  2.9   11   31  multi-objective optimization
+  2.9    2   17  disease diagnosis
+  2.9    0   18  agentic ai
+  2.9    1   16  current evidence
+  2.8   22   46  financial performance
+  2.8   13   33  human resource
+  2.8    1   15  optimization framework
+  2.7    3   17  digital twins
+  2.7    5   20  digital age
+  2.7    7   23  outcomes following
+  2.7    7   23  deep learning framework
+  2.7    9   26  risk stratification
+  2.7    1   14  machine learning framework
+  2.7    2   15  unified framework
+  2.6    0   14  machine learning-assisted
+  2.6    3   16  senior secondary
+  2.6    5   19  emerging economies
+  2.6    1   13  digital platforms
+  2.6    9   25  design and implementation
+  2.6  285  349  machine learning
+  2.6    0   13  university of colorado
+  2.6    0   13  records from university
+  2.6    0   13  no ucm
+  2.6    0   13  herpetology catalog no
+  2.6    0   13  herpetology catalog
+  2.6    0   13  colorado museum
+  2.6    0   13  catalog no ucm
+  2.6    0   13  catalog no
+  2.6    0   13  age of artificial
+  2.5    2   14  recovery after
+  2.5    2   14  evaluating the effectiveness
+  2.5    2   14  clinical evidence
+  2.5   45   73  reinforcement learning
+  2.5    3   15  glycemic control
+  2.5    0   12  museum herpetology catalog
+  2.5    0   12  museum herpetology
+  2.5    0   12  metabolic dysfunction-associated
+  2.5    0   12  integrated framework
+  2.5    0   12  colorado museum herpetology
+  2.5    0   12  ai framework
+  2.5    1   12  synergistic regulation
+  2.5    1   12  inverse design
+  2.4    2   13  public policy
+  2.4    2   13  power generation
+  2.4    2   13  policy implementation
+  2.4    2   13  health management
+  2.4    2   13  esg performance
+  2.4    4   16  service delivery
+  2.4    4   16  representation learning
+  2.4    6   19  rivers state
+  2.4    6   19  fraud detection
+  2.4    6   19  energy harvesting
+  2.4    6   19  digital technologies
+  2.4    8   22  health monitoring
+  2.4    0   11  retrieval-augmented generation
+  2.4    0   11  glp-1 receptor
+  2.4    0   11  age of ai
+  2.4   15   32  local government
+  2.4   46   72  clinical outcomes
+  2.4    3   14  retrospective cross-sectional
+  2.3    1   11  sustainable tourism
+  2.3    1   11  retrospective case series
+  2.3    1   11  property rights
+  2.3    1   11  performance the mediating
+  2.3    1   11  human ai
+  2.3    1   11  diagnostic challenge
+  2.3    1   11  cardiometabolic risk
+  2.3   11   26  digital marketing
+  2.3    5   17  en la
+  2.3    0   10  storage applications
+  2.3    0   10  preuzimanje opa anja
+  2.3    0   10  preuzimanje opa
+  2.3    0   10  phytochemical profiling
+  2.3    0   10  opa anja
+  2.3    0   10  impact of ai
+  2.3    0   10  emerging markets
+  2.3    0   10  clinical validation
+  2.3    0   10  akwa ibom
+  2.3    0   10  ai tools
+  2.3    2   12  regional development
+  2.3    2   12  legal framework
+  2.3    2   12  knowledge and attitudes
+  2.3    2   12  communication systems
+  2.3   10   24  graph neural
+  2.3    4   15  sustainable food
+  2.3    4   15  academic writing
+  2.3    8   21  public sector
+  2.3    8   21  health literacy
+  2.3    8   21  digital literacy
+  2.3    8   21  digital era
+  2.3    6   18  value chain
+  2.2   79  110  type diabetes
+  2.2   13   28  random forest
+  2.2   11   25  attitudes toward
+  2.2    1   10  self-regulated learning
+  2.2    1   10  operational efficiency
+  2.2    1   10  nutritional quality
+  2.2    1   10  multi-agent reinforcement learning
+  2.2    1   10  multi-agent reinforcement
+  2.2    1   10  future prospects
+  2.2    1   10  framework integrating
+  2.2    1   10  diagnostic challenges
+  2.2    3   13  metabolic reprogramming
+  2.2    3   13  digital payment
+  2.2   14   29  resource management
+  2.2    5   16  clinical profile
+  2.2    0    9  narrative literature
+  2.2    0    9  metabolic dysfunction-associated steatotic
+  2.2    0    9  intelligence adoption
+  2.2    0    9  integrating ai
+  2.2    0    9  ibom state
+  2.2    0    9  glp-1 receptor agonists
+  2.2    0    9  dysfunction-associated steatotic liver
+  2.2    0    9  dysfunction-associated steatotic
+  2.2    0    9  artificial intelligence adoption
+  2.2    0    9  akwa ibom state
+  2.2    0    9  across diverse
+  2.2  176  219  deep learning
+  2.2   12   26  supply chains
+  2.2   18   34  prospective observational
+  2.2    2   11  structural health monitoring
+  2.2    2   11  structural health
+  2.2    2   11  predictive analytics
+  2.2    2   11  children aged months
+  2.1   10   23  body composition
+  2.1    8   20  knee osteoarthritis
+  2.1    4   14  middle-aged and older
+  2.1    4   14  learning approaches
+  2.1   97  129  social media
+  2.1   16   31  research progress
+  2.1    0    8  students in selected
+  2.1    0    8  school environment
+  2.1    0    8  riemann hypothesis
+  2.1    0    8  leadership practices
+  2.1    0    8  fatigue performance
+  2.1    0    8  enugu state
+  2.1    0    8  ensemble machine learning
+  2.1    0    8  ensemble machine
+  2.1    0    8  cross-sectional observational
+  2.1    0    8  computational insights
+  2.1    0    8  computational framework
+  2.1    0    8  ai use
+  2.1    1    9  was not
+  2.1    1    9  therapeutic applications
+  2.1    1    9  recurrence after
+  2.1    1    9  pt xyz
+  2.1    1    9  psychometric validation
+  2.1    1    9  opportunities challenges
+  2.1    1    9  irritable bowel
+  2.1    1    9  implementation challenges
+  2.1    1    9  grade learners
+  2.1    1    9  financial fraud
+  2.1    1    9  fear of missing
+  2.1    1    9  bowel syndrome
+  2.1    1    9  blood-brain barrier
+  2.1   14   28  digital twin
+  2.1   14   28  academic achievement
+  2.1    9   21  children aged
+  2.1    3   12  rational design
+  2.1    3   12  panel data
+  2.1    3   12  graph neural networks
+  2.1    3   12  developing students
+  2.1    3   12  analytical framework
+  2.1    3   12  aged months
+  2.1    7   18  molecular mechanisms
+  2.1    7   18  field theory
+  2.1   28   46  secondary school
+  2.1    5   15  performance optimization
+  2.1    5   15  challenges and prospects
+  2.0   15   29  formulation and evaluation
+  2.0   13   26  purchase intention
+  2.0    2   10  technology acceptance
+  2.0    2   10  structural stability
+  2.0    2   10  smart contracts
+  2.0    2   10  school principals
+  2.0    2   10  evaluation of herbal
+  2.0    2   10  environmental awareness

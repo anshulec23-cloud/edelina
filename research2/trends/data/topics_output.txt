@@ -1,0 +1,97 @@
+topics 4424
+articles per year {2012: 4991728, 2013: 5193308, 2014: 5351802, 2015: 5375342, 2016: 5310351, 2017: 5085211, 2018: 5113966, 2019: 5376259, 2020: 5692334, 2021: 5494455, 2022: 5162788, 2023: 5429105, 2024: 6006819, 2025: 6919375, 2026: 7842882}
+                                                         topic                                field    2023     2024     2025     2026  g23_25  g24_26
+T14414                    Artificial Intelligence in Education                      Social Sciences  3725.0  11641.0  25150.0  42800.0    4.30    1.82
+T12516         Advanced Mathematical Theories and Applications                Physics and Astronomy   317.0    329.0    863.0   5489.0    1.14   11.78
+T10883                         Ethics and Social Impacts of AI                     Computer Science  3159.0   5252.0   9313.0  19451.0    1.31    1.84
+T11960                     Relativity and Gravitational Theory                Physics and Astronomy  1143.0   1214.0   2741.0  10611.0    0.88    5.69
+T10895                 Species Distribution and Climate Change                Environmental Science  1596.0   1988.0   3683.0  16738.0    0.81    5.45
+T11902      Intelligent Tutoring Systems and Adaptive Learning                     Computer Science   587.0    822.0   1572.0   2954.0    1.10    1.75
+T13812                                  AI and HR Technologies  Business, Management and Accounting  1256.0   2384.0   4127.0   6439.0    1.58    1.07
+T12127             Software System Performance and Reliability                     Computer Science   797.0   1167.0   2202.0   3370.0    1.17    1.21
+T14260       Impact of AI and Big Data on Business and Society                    Decision Sciences   629.0   1504.0   2696.0   4011.0    2.36    1.04
+T13585                   Technostress in Professional Settings                           Psychology   398.0    483.0    857.0   1614.0    0.69    1.56
+T13851                      Law, AI, and Intellectual Property                     Computer Science   454.0    891.0   1481.0   2223.0    1.56    0.91
+T12026               Explainable Artificial Intelligence (XAI)                     Computer Science  1158.0   1628.0   2557.0   4431.0    0.73    1.08
+T11714                Multimodal Machine Learning Applications                     Computer Science   996.0   1447.0   2392.0   3801.0    0.88    1.01
+T12128                              AI in Service Interactions  Business, Management and Accounting  1667.0   2772.0   4693.0   6304.0    1.21    0.74
+T11636     Artificial Intelligence in Healthcare and Education                             Medicine  4982.0   8706.0  13891.0  20490.0    1.19    0.80
+T10258                      Philosophy and Theoretical Science                  Arts and Humanities  1545.0   1765.0   3040.0   8419.0    0.54    2.65
+T13308                   Cybernetics and Technology in Society                  Arts and Humanities   689.0    873.0   1373.0   3069.0    0.56    1.69
+T13643                          Artificial Intelligence in Law                      Social Sciences  1006.0   1665.0   2687.0   4124.0    1.10    0.90
+T10028                                          Topic Modeling                     Computer Science  2279.0   3295.0   5178.0   8705.0    0.78    1.02
+T13081                           Digital Education and Society                      Social Sciences   577.0    688.0   1193.0   1866.0    0.62    1.08
+T13287                 Robotic Process Automation Applications  Business, Management and Accounting   762.0   1246.0   2139.0   2762.0    1.20    0.70
+T13904                    Artificial Intelligence Applications                     Computer Science  1885.0   3564.0   5213.0   7929.0    1.17    0.70
+T11689              Adversarial Robustness in Machine Learning                     Computer Science  1311.0   1813.0   2673.0   4657.0    0.60    0.97
+T12376                     Corporate Management and Leadership  Business, Management and Accounting   760.0   1083.0   1751.0   2418.0    0.81    0.71
+T12238                             Green IT and Sustainability                          Engineering   425.0    563.0    880.0   1268.0    0.62    0.72
+T14473                Social and Economic Development in India                      Social Sciences   621.0    779.0   1224.0   2017.0    0.55    0.98
+T10927                                Access Control and Trust                     Computer Science   398.0    426.0    715.0   1947.0    0.41    2.50
+T12357                        Digital Media Forensic Detection                     Computer Science   723.0   1100.0   1465.0   2367.0    0.59    0.65
+T13894                  Indian Economic and Social Development  Economics, Econometrics and Finance   368.0    463.0    668.0   1252.0    0.42    1.07
+T10325                             Astro and Planetary Science         Earth and Planetary Sciences  1872.0   2045.0   3332.0   7512.0    0.40    1.81
+T14060                     Education and Communication Studies                      Social Sciences   739.0   1174.0   1724.0   2312.0    0.83    0.51
+T10400                Network Security and Intrusion Detection                     Computer Science  4235.0   5975.0   8858.0  11817.0    0.64    0.51
+T13155                      Digital Communication and Language                      Social Sciences  1020.0   1249.0   1947.0   2746.0    0.50    0.68
+T13364                     Digitalization, Law, and Regulation                      Social Sciences  4928.0   6779.0   9706.0  14053.0    0.55    0.59
+T10772                 Distributed systems and fault tolerance                     Computer Science   369.0    427.0    667.0   1037.0    0.42    0.86
+T12501                 Digital Economy and Work Transformation                      Social Sciences  1298.0   1589.0   2427.0   3515.0    0.47    0.69
+T12539                      Pharmacology and Obesity Treatment                             Medicine   614.0    851.0   1159.0   1847.0    0.48    0.66
+T13059                           Religion, Ecology, and Ethics                  Arts and Humanities  1195.0   1626.0   2468.0   3184.0    0.62    0.50
+T12042                         Satellite Communication Systems                          Engineering   724.0   1070.0   1543.0   2035.0    0.67    0.46
+T11644                             Spam and Phishing Detection                     Computer Science  1075.0   1422.0   1987.0   3022.0    0.45    0.63
+T12479                Web Application Security Vulnerabilities                     Computer Science   601.0    821.0   1105.0   1754.0    0.44    0.64
+T10260                           Software Engineering Research                     Computer Science  1393.0   1728.0   2431.0   4603.0    0.37    1.04
+T13867                         Economic Growth and Development  Economics, Econometrics and Finance   372.0    514.0    675.0   1029.0    0.42    0.53
+T10764                 Privacy-Preserving Technologies in Data                     Computer Science  2823.0   4068.0   5631.0   7548.0    0.57    0.42
+T12384                         Customer churn and segmentation  Business, Management and Accounting   689.0    927.0   1333.0   1749.0    0.52    0.45
+T13702                          Machine Learning in Healthcare                     Computer Science   927.0   1146.0   1650.0   2451.0    0.40    0.64
+T13106          Neuroscience, Education and Cognitive Function                         Neuroscience   610.0    786.0   1208.0   1459.0    0.55    0.42
+T13346            Digital Transformation in Financial Services  Economics, Econometrics and Finance  2617.0   3555.0   5299.0   6504.0    0.59    0.40
+T13283                           Mental Health Research Topics                           Psychology   353.0    481.0    624.0    977.0    0.39    0.56
+T14141               Colonial History and Postcolonial Studies                      Social Sciences   617.0    745.0   1088.0   1510.0    0.38    0.55
+T10953                        E-Government and Public Services                      Social Sciences  5256.0   6406.0   9570.0  12195.0    0.43    0.46
+T11206                     Model Reduction and Neural Networks                Physics and Astronomy  2230.0   2912.0   3894.0   6235.0    0.37    0.64
+T12662  Digitalization and Economic Development in Agriculture  Business, Management and Accounting   735.0   1067.0   1680.0   1874.0    0.79    0.35
+T13029                       South Asian Studies and Conflicts                      Social Sciences   480.0    552.0    853.0   1087.0    0.39    0.51
+T13277                  Media, Religion, Digital Communication                  Arts and Humanities  1527.0   1870.0   2864.0   3383.0    0.47    0.39
+T12204                          African Education and Politics                      Social Sciences  1165.0   1412.0   1976.0   3094.0    0.33    0.68
+T11519                     Digital Mental Health Interventions                           Psychology  1342.0   1630.0   2412.0   3037.0    0.41    0.43
+T11652               Imbalanced Data Classification Techniques                     Computer Science  1084.0   1554.0   2153.0   2731.0    0.56    0.35
+T12927                       Memory, History, Trauma, Identity                      Social Sciences  1198.0   1320.0   2060.0   2615.0    0.35    0.52
+T12205                    Time Series Analysis and Forecasting                     Computer Science   688.0    881.0   1278.0   1585.0    0.46    0.38
+T11869            Per- and polyfluoroalkyl substances research                Environmental Science  1507.0   1968.0   2654.0   3672.0    0.38    0.43
+T13448                 Indigenous Cultures and Socio-Education                      Social Sciences   371.0    488.0    630.0    975.0    0.33    0.53
+T12949                        South Asian Studies and Diaspora                  Arts and Humanities  1560.0   1668.0   2515.0   4632.0    0.26    1.13
+T14281           Islamic Communication Ethics and Social Media                      Social Sciences   495.0    582.0    866.0   1097.0    0.37    0.44
+T10987                    Microfinance and Financial Inclusion  Economics, Econometrics and Finance  2767.0   3650.0   4850.0   6798.0    0.38    0.43
+T12263                Peacebuilding and International Security                      Social Sciences   749.0    918.0   1314.0   1706.0    0.38    0.42
+T13146                     Sustainable Finance and Green Bonds  Economics, Econometrics and Finance  2541.0   3636.0   5133.0   6257.0    0.58    0.32
+T12656                   Climate Change, Adaptation, Migration                      Social Sciences   392.0    529.0    707.0    953.0    0.42    0.38
+T12647                    Traditional Chinese Medicine Studies                             Medicine  4582.0   5591.0   7817.0  10894.0    0.34    0.49
+T14443            COVID-19, Geopolitics, Technology, Migration                      Social Sciences   673.0    752.0   1202.0   1354.0    0.40    0.38
+
+R1/R3: signal t-2->t, outcome t+1->t+3
+2014 n 4049 R1 0.378 R3 -0.050 top 5% -> top fifth 0.62 (luck 0.20)
+2015 n 4062 R1 0.340 R3 0.009 top 5% -> top fifth 0.65 (luck 0.20)
+2016 n 4076 R1 0.316 R3 0.002 top 5% -> top fifth 0.67 (luck 0.20)
+2017 n 4087 R1 0.322 R3 0.039 top 5% -> top fifth 0.69 (luck 0.20)
+2018 n 4066 R1 0.370 R3 0.029 top 5% -> top fifth 0.69 (luck 0.20)
+2019 n 4036 R1 0.422 R3 -0.035 top 5% -> top fifth 0.72 (luck 0.20)
+2020 n 4042 R1 0.401 R3 -0.094 top 5% -> top fifth 0.71 (luck 0.20)
+2021 n 4042 R1 0.179 R3 -0.076 top 5% -> top fifth 0.59 (luck 0.20)
+2022 n 4057 R1 0.125 R3 0.036 top 5% -> top fifth 0.55 (luck 0.20)
+mean R1 0.317  R3 -0.015
+
+R2: breakout among topics of 100-1,000 articles in t-2
+2014 breakouts 77, grew another 25%: 48 (62%); all small 17%; breakout share later lower than at t: 21%
+2015 breakouts 70, grew another 25%: 43 (61%); all small 16%; breakout share later lower than at t: 31%
+2016 breakouts 78, grew another 25%: 61 (78%); all small 14%; breakout share later lower than at t: 9%
+2017 breakouts 87, grew another 25%: 63 (72%); all small 12%; breakout share later lower than at t: 16%
+2018 breakouts 74, grew another 25%: 63 (85%); all small 11%; breakout share later lower than at t: 11%
+2019 breakouts 76, grew another 25%: 59 (78%); all small 12%; breakout share later lower than at t: 16%
+2020 breakouts 91, grew another 25%: 59 (65%); all small 11%; breakout share later lower than at t: 21%
+2021 breakouts 66, grew another 25%: 35 (53%); all small 10%; breakout share later lower than at t: 41%
+2022 breakouts 59, grew another 25%: 37 (63%); all small 12%; breakout share later lower than at t: 27%
+pooled: breakouts 468/678 = 69%; all small 2666/20927 = 13%

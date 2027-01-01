@@ -20,3 +20,7 @@ Seen beforehand: that the services answer, the column names, the first three top
 
 Windows: R1-R3 use signal years from 2014 to the last year whose outcome ends in 2025. 2026 is never an outcome, because it is incomplete.
 All variants run will be reported. Windows overlap, so there are fewer independent tests than rows.
+
+## Change after the first results were seen (2027-01-01)
+**What was seen.** R1 and R2 passed, R3 failed, R4 missed its rule narrowly. But S1 was polluted: several "booms" came from one upload site or one database. Example: 7,045 of 10,611 "relativity" articles in 2026 are self-uploads on Zenodo, and 13,992 of 16,738 "species distribution" articles are records from the Atlas of Living Australia.
+**Check added before it was run.** Repeat S1 and R1-R3 using only journals on OpenAlex's "core" list. The same pass rules apply. It was chosen after seeing the first results, so it can weaken a result but not add one.
