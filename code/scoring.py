@@ -14,15 +14,29 @@ from pathlib import Path
 
 import backtest
 
-START = datetime(2027, 1, 4, tzinfo=timezone(timedelta(hours=3)))     # a Monday, Kuwait time
+KUWAIT = timezone(timedelta(hours=3))
+START_FILE = Path("protocol") / "START_DATE"
+PLANNED, FALLBACK = date(2027, 1, 4), date(2027, 1, 11)     # PLAN.md section 5: the second if phone logging is late
+
+
+def start_date(root):
+    """Monday of week 1. The phone program moves it to PLANNED once the practice run has worked in time."""
+    day = date.fromisoformat((Path(root) / START_FILE).read_text(encoding="utf-8").strip())
+    if day not in (PLANNED, FALLBACK):
+        raise ValueError(f"{START_FILE} must be {PLANNED} or {FALLBACK}")
+    return datetime(day.year, day.month, day.day, tzinfo=KUWAIT)
+
+
+START = start_date(Path(__file__).resolve().parents[1])
 H1_DEADLINE, H2_DEADLINE = (START + timedelta(weeks=w, seconds=-1) for w in (8, 24))   # last second of the week
 DECAY = 0.9                                  # per week of age
-H1_N, H1_MAX_RATIO, H1_ALPHA = 40, 0.9, 0.05  # AI error at least 10% lower than both baselines
-H1_ITEMS = 20
+H1_SKILLS, H1_TESTS, H1_ITEMS = 16, 6, 10     # tests per skill, questions per test
+H1_N, H1_MAX_RATIO, H1_ALPHA = 80, 0.95, 0.20 # AI error at least 5% lower than every one of the ten rivals
 H2_PAIRS, H2_ITEMS, H2_DELAY_DAYS, H2_MINUTES = 30, 30, 7, 45
 H2_MIN_GAIN, H2_ALPHA = 5, 0.025             # percentage points; one-sided p
-H2_UNFINISHED = -10                          # points for a pair not finished by the deadline
-H3_PERCENTILE, H3_MIN_YEARS = 0.95, 10
+H2_UNFINISHED, H2_MAX_UNFINISHED = -10, 3    # points for an unfinished pair; no pass with more of them than this
+H2_MIN_ITEMS, H2_FIXED_DAYS = 20, 4          # after leaving out practised questions; coin flip to last fixed session
+H3_PERCENTILE, H3_MIN_YEARS = 0.99, 8
 DRAWS, MIN_SLEEP, SIGN_FLIPS = 10_000, 7, 100_000
 STAY = "carry on as now"                     # the option of changing nothing; it scores zero
 
@@ -70,13 +84,13 @@ def read_csv(path):
         return rows
 
 
-def read_predictions(path):
-    """Read the table under '## Predictions' in ledger.md."""
+def table(path, heading):
+    """Rows of the first table under '## heading' in a markdown file."""
     inside, header, rows = False, None, []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line.startswith("## "):
-            inside = line == "## Predictions"
+            inside = line == f"## {heading}"
         elif inside and line.startswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|")]
             if header is None:
@@ -86,8 +100,17 @@ def read_predictions(path):
                     raise ValueError(f"wrong number of columns: {line}")
                 rows.append(dict(zip(header, cells)))
     if header is None:
-        raise ValueError(f"no Predictions table in {path}")
+        raise ValueError(f"no {heading} table in {path}")
     return rows
+
+
+def read_predictions(path):
+    """Read the table under '## Predictions' in ledger.md."""
+    return table(path, "Predictions")
+
+
+def read_skills(path):
+    return [r["skill"] for r in table(path, "Tested skills")]
 
 
 # ---------- section 4: skill ----------
@@ -120,65 +143,97 @@ def sign_flip_p(diffs, draws=SIGN_FLIPS, seed=0):
     return (hits + 1) / (draws + 1)
 
 
-def h1(tests, predictions, items=H1_ITEMS, deadline=H1_DEADLINE):
-    """AI mean absolute error against the section 4 Beta estimate and the last score, same skill.
-
-    Uses the first 40 eligible tests in test order. Eligible: 20 questions, taken by the end of
-    week 8, predicted before the test, and the skill already had a result when the prediction was
-    recorded. The AI must beat both by 10%; the sign-flip test is against the Beta estimate only.
-    """
+def scheduled(tests, names, start=START, deadline=H1_DEADLINE, items=H1_ITEMS):
+    """(tests that belong to H1 in time order, number refused). Refused tests change nothing, not even the rivals."""
+    kept, count = [], defaultdict(int)
     tests = sorted(current(tests), key=lambda r: when(r["tested_at"]))
-    ids = [r["test_id"] for r in tests]
+    for r in tests:
+        score(r)
+        if r["skill"] in names and start <= when(r["tested_at"]) <= deadline and int(r["total"]) == items \
+                and count[r["skill"]] < H1_TESTS:
+            count[r["skill"]] += 1
+            kept.append(r)
+    ids = [r["test_id"] for r in kept]
     if len(set(ids)) != len(ids):
         raise ValueError("a test_id has more than one current result")
-    history = [r | {"corrects": ""} for r in tests]      # corrections are already applied
-    first, repeats = {}, 0
-    for p in sorted(predictions, key=lambda p: when(p["recorded_at"])):
+    return kept, len(tests) - len(kept)
+
+
+def rivals(known, skill, made, tested):
+    """The ten formulas of PLAN.md section 3 for one test. `known` is {skill: [(time, share correct, correct, total)]}."""
+    weeks = lambda a, b: (b - a) / timedelta(weeks=1)
+    clip = lambda x: min(max(x, 0.0), 1.0)
+    own = {k: st.fmean(m[1] for m in v) for k, v in known.items()}
+    everyone = st.fmean(own.values())
+
+    def trend(marks):
+        x = [weeks(marks[0][0], m[0]) for m in marks]
+        spread = sum((v - st.fmean(x)) ** 2 for v in x)
+        return sum((v - st.fmean(x)) * (m[1] - st.fmean(n[1] for n in marks)) for v, m in zip(x, marks)) / spread if spread else 0.0
+
+    mine, halfway = known[skill], (own[skill] + everyone) / 2
+    age = st.fmean(weeks(m[0], tested) for m in mine)
+    a = 1 + sum(DECAY ** weeks(m[0], made) * m[2] for m in mine)
+    b = 1 + sum(DECAY ** weeks(m[0], made) * (m[3] - m[2]) for m in mine)
+    out = {"beta": a / (a + b), "last_score": mine[-1][1]}
+    out |= {f"halfway_plus_{g}": halfway + g / 100 * age for g in (0, 2, 4, 6, 8)}
+    out |= {f"overall_plus_{g}": everyone + g / 100 * age for g in (0, 4)}
+    out["measured_growth"] = halfway + (trend(mine) + st.fmean(trend(v) for v in known.values())) / 2 * age
+    return {k: clip(v) for k, v in out.items()}
+
+
+def h1(tests, predictions, names, start=START, deadline=H1_DEADLINE, items=H1_ITEMS, needed=H1_N, draws=SIGN_FLIPS):
+    """AI mean absolute error against ten fixed formulas (PLAN.md section 3).
+
+    `names` are the tested skills in the ledger. Tests outside the schedule are refused. A guess counts only if it was
+    recorded after the latest earlier mark in its skill and before the test. The first guess in the file stands.
+    """
+    tests, refused = scheduled(tests, names, start, deadline, items)
+    first, repeats, clock = {}, 0, None
+    for p in predictions:                               # file order, not typed time: a row added later cannot go first
+        made = when(p["recorded_at"])
+        if clock and made < clock:
+            raise ValueError(f"prediction for {p['test_id']} has an earlier time than the row above it")
+        clock = made
         if p["test_id"] in first:
             repeats += 1
         else:
             first[p["test_id"]] = p
-    pairs = []
-    skipped = {"after_week_8": 0, "wrong_length": 0, "no_prediction": 0, "late_prediction": 0, "no_earlier_score": 0}
+    used, known, outside = [], defaultdict(list), {"no_prediction": 0, "late_prediction": 0, "early_prediction": 0, "first_test_in_skill": 0}
     for r in tests:
-        actual, p = float(score(r)), first.get(r["test_id"])
-        if when(r["tested_at"]) > deadline:
-            skipped["after_week_8"] += 1
-            continue
-        if int(r["total"]) != items:
-            skipped["wrong_length"] += 1
-            continue
-        if p is None:
-            skipped["no_prediction"] += 1
-            continue
-        guess = float(p["predicted"])
-        if not 0 <= guess <= 1:
-            raise ValueError(f"prediction for {r['test_id']} is not between 0 and 1")
-        if p["skill"] != r["skill"]:
-            raise ValueError(f"prediction and result for {r['test_id']} name different skills")
-        made = when(p["recorded_at"])
-        if made >= when(r["tested_at"]):
-            skipped["late_prediction"] += 1
-            continue
-        known = skills(history, made).get(r["skill"])    # ignores results after `made`
-        if known is None:
-            skipped["no_earlier_score"] += 1
+        tested, p = when(r["tested_at"]), first.get(r["test_id"])
+        earlier = known[r["skill"]]
+        if not earlier:
+            outside["first_test_in_skill"] += 1
+        elif p is None:
+            outside["no_prediction"] += 1
         else:
-            last = [t for t in tests if t["skill"] == r["skill"] and when(t["tested_at"]) <= made][-1]
-            pairs.append((abs(guess - actual), abs(known["mean"] - actual),
-                          abs(float(score(last)) - actual)))
-    used = pairs[:H1_N]
-    out = {"n": len(used), "needed": H1_N, "eligible": len(pairs), **skipped,
-           "repeat_predictions_ignored": repeats,
-           "predictions_without_result": len(set(first) - set(ids))}
+            guess, made = float(p["predicted"]), when(p["recorded_at"])
+            if not 0 <= guess <= 1:
+                raise ValueError(f"prediction for {r['test_id']} is not between 0 and 1")
+            if p["skill"] != r["skill"]:
+                raise ValueError(f"prediction and result for {r['test_id']} name different skills")
+            if made >= tested:
+                outside["late_prediction"] += 1
+            elif made <= earlier[-1][0]:
+                outside["early_prediction"] += 1
+            else:
+                seen = {k: [m for m in v if m[0] <= made] for k, v in known.items()}
+                actual = float(score(r))
+                used.append((abs(guess - actual), {k: abs(v - actual) for k, v in
+                                                   rivals({k: v for k, v in seen.items() if v}, r["skill"], made, tested).items()}))
+        earlier.append((tested, float(score(r)), int(r["correct"]), int(r["total"])))
+    out = {"n": len(used), "needed": needed, **outside, "tests_refused": refused, "repeat_predictions_ignored": repeats}
     if used:
-        ai, beta, last = (st.fmean(col) for col in zip(*used))
-        out |= {"ai_mae": ai, "beta_mae": beta, "last_score_mae": last}
-    if len(used) < H1_N:
+        ai = st.fmean(e for e, _ in used)
+        errors = {k: st.fmean(o[k] for _, o in used) for k in used[0][1]}
+        out |= {"ai_mae": ai, "rival_mae": {k: round(v, 4) for k, v in errors.items()}}
+    if len(names) != H1_SKILLS or len(used) < needed:
         return out | {"verdict": "incomplete"}
-    p_value = sign_flip_p([b - a for a, b, _ in used])
-    passed = ai <= H1_MAX_RATIO * min(beta, last) + 1e-12 and p_value < H1_ALPHA
-    return out | {"p": p_value, "verdict": "pass" if passed else "fail"}
+    if any(ai > H1_MAX_RATIO * e + 1e-12 for e in errors.values()):
+        return out | {"verdict": "fail"}
+    p = {k: sign_flip_p([o[k] - e for e, o in used], draws) for k in errors}
+    return out | {"p": p, "verdict": "pass" if max(p.values()) < H1_ALPHA else "fail"}
 
 
 # ---------- H2 ----------
@@ -186,7 +241,7 @@ def h1(tests, predictions, items=H1_ITEMS, deadline=H1_DEADLINE):
 def pair_difference(assignment, results):
     """(AI-method score minus fixed-method score in points, reason the pair is broken or None).
 
-    Returns None if the pair is not finished.
+    Returns None if the pair is not finished, or if more than 10 questions were left out of a test.
     """
     topics = (assignment["topic_1"], assignment["topic_2"])
     if assignment["coin"] not in ("heads", "tails") or topics[0] == topics[1]:
@@ -196,7 +251,7 @@ def pair_difference(assignment, results):
         if r["topic"] not in topics or r["topic"] in by_topic:
             raise ValueError(f"pair {assignment['pair_id']}: unexpected result for {r['topic']!r}")
         by_topic[r["topic"]] = r
-    if len(by_topic) < 2:
+    if len(by_topic) < 2 or any(int(r["total"]) < H2_MIN_ITEMS for r in results):
         return None
     ai, fixed = (by_topic[t] for t in (topics if assignment["coin"] == "heads" else topics[::-1]))
     for r in (ai, fixed):
@@ -211,12 +266,14 @@ def pair_difference(assignment, results):
         ended, tested = when(r["study_ended_at"]), when(r["tested_at"])
         # study_minutes is a total, so the start time catches only certain violations
         start = ended - timedelta(minutes=float(r["study_minutes"]))
-        if int(r["total"]) != H2_ITEMS:
-            broken = f"test did not have {H2_ITEMS} items"
+        if int(r["total"]) > H2_ITEMS:
+            broken = f"test had more than {H2_ITEMS} items"
         elif (tested.date() - ended.date()).days != H2_DELAY_DAYS:
             broken = f"not tested {H2_DELAY_DAYS} days after study"
         elif start < max(when(assignment["assigned_at"]), when(assignment["tests_written_at"])):
             broken = "study began before the coin flip or the tests"
+    if (when(fixed["study_ended_at"]).date() - when(assignment["assigned_at"]).date()).days < H2_FIXED_DAYS:
+        broken = f"fixed method ended less than {H2_FIXED_DAYS} days after the coin flip"
     return 100 * (score(ai) - score(fixed)), broken
 
 
@@ -225,12 +282,17 @@ def h2(assignments, results, now, deadline=H2_DEADLINE):
 
     A broken pair, including one that reuses a topic from an earlier pair, counts as its difference
     or zero, whichever is lower. Once the deadline (the end of week 24) has passed, every unfinished
-    pair counts as -10 points. The average of finished pairs is printed but never affects the verdict.
+    pair counts as -10 points, and more than 3 of them rule out a pass. The average of finished pairs is printed but never affects the verdict.
     """
-    assignments = sorted(current(assignments), key=lambda r: when(r["assigned_at"]))
+    if any(a.get("corrects") for a in assignments):
+        raise ValueError("a coin flip, topic or pair number cannot be corrected; leave the pair unfinished")
+    current(assignments)                                 # still checks the entry_ids
     ids = [a["pair_id"] for a in assignments]
-    if len(set(ids)) != len(ids):
-        raise ValueError("a pair_id is assigned more than once")
+    if ids != [str(i + 1) for i in range(len(ids))]:
+        raise ValueError("pairs must be numbered 1, 2, 3 ... in order, with no gaps")
+    times = [when(a["assigned_at"]) for a in assignments]
+    if times != sorted(times):
+        raise ValueError("a pair has an earlier coin flip than the one above it")
     by_pair, late = defaultdict(list), 0
     for r in current(results):
         if r["pair_id"] not in ids:
@@ -256,14 +318,14 @@ def h2(assignments, results, now, deadline=H2_DEADLINE):
     unfinished = H2_PAIRS - len(diffs)
     out = {"differences": {k: round(float(v), 2) for k, v in diffs.items()}, "broken": broken,
            "ties": sum(v == 0 and k not in broken for k, v in diffs.items()),
-           "unfinished": unfinished, "only_one_topic_tested": half,
+           "unfinished": unfinished, "started_but_not_finished": half,
            "results_after_deadline_ignored": late,
            "extra_pairs_ignored": max(0, len(ids) - H2_PAIRS)}
     if unfinished and now <= deadline:
         return out | {"verdict": "incomplete"}
     values = list(diffs.values()) + [Fraction(H2_UNFINISHED)] * unfinished
     mean, p_value = sum(values) / H2_PAIRS, sign_flip_p([float(v) for v in values])
-    passed = mean >= H2_MIN_GAIN and p_value < H2_ALPHA
+    passed = mean >= H2_MIN_GAIN and p_value < H2_ALPHA and unfinished <= H2_MAX_UNFINISHED
     return out | {"mean_gain": float(mean), "p": p_value, "verdict": "pass" if passed else "fail",
                   "finished_pairs_only_mean_NOT_used_for_verdict":
                       float(sum(diffs.values()) / len(diffs)) if diffs else None}
@@ -300,7 +362,7 @@ def h3(data, unchanged, draws=DRAWS):
     """H3 passes only if the signal wins twice: with all jobs, and with only the `unchanged` ones.
 
     Takes the output of backtest.load() and backtest.unchanged_jobs(). Gives no scores until every
-    year from 2010 to 2025 is there and 10 test years are usable both times.
+    year from 2010 to 2025 is there and 8 test years are usable both times.
     """
     data, missing = backtest.select(data)
     if missing:
@@ -325,7 +387,7 @@ def h3_once(data, draws):
         panels.append(([kept[i] for i in order[:backtest.TOP_N]], dict(zip(kept, outcome))))
     ours, theirs = (st.fmean(r[1] for r in results[k]) for k in ("shortage", "momentum"))
     bar = sorted(random_rankings(panels, draws))[math.ceil(H3_PERCENTILE * draws) - 1]
-    return {"shortage": ours, "momentum": theirs, "random_95th_percentile": bar,
+    return {"shortage": ours, "momentum": theirs, "random_99th_percentile": bar,
             "test_years": len(panels), "occupations_dropped": lost,
             "verdict": "pass" if ours > theirs and ours > bar + 1e-12 else "fail"}
 
@@ -400,7 +462,8 @@ def main(argv=None):
         if a.what == "skill":
             out = skills(read_csv(raw / "tests.csv"), datetime.now(timezone.utc))
         elif a.what == "h1":
-            out = h1(read_csv(raw / "tests.csv"), read_predictions(a.root / "human-model" / "ledger.md"))
+            ledger = a.root / "human-model" / "ledger.md"
+            out = h1(read_csv(raw / "tests.csv"), read_predictions(ledger), read_skills(ledger))
         elif a.what == "h2":
             out = h2(read_csv(raw / "h2_assignments.csv"), read_csv(raw / "h2_results.csv"),
                      datetime.now(timezone.utc))

@@ -8,8 +8,8 @@ import csv, math, re, statistics as st, sys
 from collections import defaultdict
 from pathlib import Path
 
-LOOKBACK, HORIZON, TOP_N, MIN_EMP = 3, 3, 20, 10_000
-DATA_YEARS = range(2010, 2026)      # gives the 10 test years 2013 to 2022
+LOOKBACK, GAP, HORIZON, TOP_N, MIN_EMP = 3, 2, 3, 20, 10_000     # GAP: each file pools three years of surveys
+DATA_YEARS = range(2010, 2026)      # gives the 8 test years 2013 to 2020
 CROSSWALK = "soc_2010_to_2018_crosswalk.csv"
 
 def num(s):
@@ -89,18 +89,18 @@ def ranks(xs):
 def years(data):
     """Yield (year, occupations kept, rule scores, outcomes, number dropped) per test year."""
     for t in sorted(data):
-        past, future = t - LOOKBACK, t + HORIZON
-        if past not in data or future not in data:
+        past, base, future = t - LOOKBACK, t + GAP, t + GAP + HORIZON
+        if any(y not in data for y in (past, base, future)):
             continue
-        # An occupation needs the same code and usable figures at t - 3, t and t + 3. Without the
-        # first it has no score, without the last no outcome. Either way it is dropped and counted.
+        # An occupation needs the same code and usable figures at t - 3, t, t + 2 and t + 5. Without
+        # the first it has no score, without the last two no outcome. Either way it is dropped and counted.
         codes = [c for c, (e, _) in data[t].items() if e >= MIN_EMP]
-        kept = [c for c in codes if c in data[past] and c in data[future]]
+        kept = [c for c in codes if all(c in data[y] for y in (past, base, future))]
         if len(kept) <= TOP_N:
             continue
         emp_g = [math.log(data[t][c][0] / data[past][c][0]) for c in kept]
         wage_g = [math.log(data[t][c][1] / data[past][c][1]) for c in kept]
-        outcome = [math.log(math.prod(data[future][c]) / math.prod(data[t][c])) for c in kept]
+        outcome = [math.log(math.prod(data[future][c]) / math.prod(data[base][c])) for c in kept]
         rules = {   # fixed in advance: nothing is fitted
             "shortage": [a + b for a, b in zip(z(emp_g), z(wage_g))],
             "momentum": emp_g,

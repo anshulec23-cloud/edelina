@@ -1,5 +1,7 @@
 # Flaws in the pass rules: decided
 
+*A record of the rules up to version 1.4. Version 1.5 replaced several of them: see `DRAFT-FIXES.md`.*
+
 Flaws 1 to 3 were found in the audit of 2026-12-31. **The owner approved option B for all three the same day, and all are applied**
 in PLAN.md and `code/scoring.py`. "Before" below means the old rule. The figures come from
 `python code/rule_checks.py`: 5,000 runs of made-up data each, under the assumptions written in that file.

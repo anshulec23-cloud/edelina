@@ -1,4 +1,7 @@
-"""How often do the PLAN.md pass rules, old and current, give the wrong answer? Made-up data only.
+"""How often did the pass rules of PLAN.md versions 0.1 to 1.4 give the wrong answer? Made-up data only.
+
+Kept as a record: the H1 and H2 parts use the old numbers written below. Version 1.5 is in protocol/DRAFT-FIXES.md. The h3 part
+runs the scorer as it is now, so it no longer repeats the old H3 figures.
 
 Needs numpy (the scorer itself does not). Run: python code/rule_checks.py
 For H3, which takes about half a minute: python code/rule_checks.py h3
@@ -12,8 +15,9 @@ import numpy as np
 import scoring as s
 
 RUNS = 5000
+H1_N, H1_MAX_RATIO, H1_ALPHA = 40, 0.9, 0.05      # versions 0.1 to 1.4
 rng = np.random.default_rng(0)
-FLIPS = rng.choice([-1.0, 1.0], size=(4000, s.H1_N))
+FLIPS = rng.choice([-1.0, 1.0], size=(4000, H1_N))
 
 
 def p_values(d):
@@ -61,15 +65,15 @@ def h1(learning, test_spread=0.0, drift=0.02, skills=8, weeks=6, items=20):
                    "knows true level": true[w], "knows only test difficulty": np.clip(beta + ease[w], 0, 1)}
         for name, g in guesses.items():
             errors.setdefault(name, []).append(abs(g - mark[w]))
-    errors = {k: np.concatenate(v, 1)[:, :s.H1_N] for k, v in errors.items()}
+    errors = {k: np.concatenate(v, 1)[:, :H1_N] for k, v in errors.items()}
 
     def beats(a, b):
-        return (a.mean(1) <= s.H1_MAX_RATIO * b.mean(1) + 1e-12) & (p_values(b - a) < s.H1_ALPHA)
+        return (a.mean(1) <= H1_MAX_RATIO * b.mean(1) + 1e-12) & (p_values(b - a) < H1_ALPHA)
 
     out = {}
     for name in list(errors)[1:]:
         old = beats(errors[name], errors["beta"])
-        current = old & (errors[name].mean(1) <= s.H1_MAX_RATIO * errors["last score"].mean(1) + 1e-12)
+        current = old & (errors[name].mean(1) <= H1_MAX_RATIO * errors["last score"].mean(1) + 1e-12)
         out[name] = (old.mean(), current.mean())
     return out
 
