@@ -10,7 +10,7 @@ To resume: read `METHOD.md`, then continue at the first batch not done. Agents w
 | 3. Government spending | `batches/03-government.md` | done |
 | 4. Institutions | `batches/04-institutions.md` | done |
 | 5. Politicians, insiders, lobbying | `batches/05-politicians.md` | done |
-| 6. Markets ranked | `batches/06-markets.md` | done, ten markets |
-| 7. Companies, pay and skills | `batches/07a` to `07e` | in progress |
-| 8. Attack and answers | `attack/` | |
-| 9. Report and predictions | `REPORT.md`, `predictions.csv` | |
+| 6. Markets ranked | `batches/06-markets.md` | done, rewritten after the attack: eight markets, two more on one chain of money |
+| 7. Companies, pay and skills | `batches/07a` to `07f` | done, corrected |
+| 8. Attack and answers | `attack/` | done |
+| 9. Report and predictions | `REPORT.md`, `predictions.csv` | done |

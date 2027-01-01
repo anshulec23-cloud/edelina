@@ -48,3 +48,7 @@ Rules are in `tests/RULES.md`, committed before the results.
 
 ## Departures from these rules
 - **Outside GitHub data.** The politicians researcher read public data files from other GitHub projects (Kadoa, LuxAlgo, Disclosed Capitol). This session's GitHub access was meant for this repository only. The files are public and feed only stream P, which scores nothing. Later agents were told not to do it again.
+- **The "different payers" rule was first applied unevenly.** It was used against defence orders but not against grid, drug manufacturing or data-centre trades. The attacker caught it. It now binds every market. Grid and data-centre trades are shown apart as "one chain of money", and drug manufacturing is a near miss. Their company files were already done and stay.
+- **US data against world data.** One rule, added after the attack: US filings can raise a grade only where no measured world figure disagrees. This keeps mining at 1.
+- **Japan's pay line** was raised from ¥9.7m to ¥11.2m, because the first average included part-timers.
+- **"Pays very well" has two meanings**, now kept apart: the company average is over the line, or the firm advertises at least one senior job over it.

@@ -15,12 +15,16 @@ Run 2027-01-01 on raw SEC data (`full`). Rules in `RULES.md` were committed firs
 
 **What this means.** A jump in an industry's capital spending says money is arriving now. It did not tell you which industries would grow faster over the next two years.
 
-**What it does not mean.** It does not prove there is no link. With six windows a set, the 95% range for K1 runs from -0.12 to +0.18 (even) and -0.18 to +0.31 (odd), so a modest link could hide. The pandemic falls inside four of the twelve windows. Firms that died or stopped filing are left out. Sales are in current dollars, so price swings in oil and metals count as growth. It covers US-listed firms only.
+**What it does not mean.** It does not prove there is no link. With six windows a set, the 95% range for K1 runs from -0.12 to +0.18 (even) and -0.18 to +0.31 (odd), so a modest link could hide. The pandemic falls inside six of the twelve windows (first written as four, which was wrong). Firms that died or stopped filing are left out. Sales are in current dollars, so price swings in oil and metals count as growth. It covers US-listed firms only.
+
+**The test was weak.** The attacker simulated it: a true link of 0.10 would have passed only about 7% of the time, 0.15 about 26%, and 0.20 about 55%. The attacker also tried over 50 other set-ups, and none passed. Without oil, metals, utilities and pandemic years, a weak link shows up (+0.16, or +0.22 for the middle firm). Most of it fades once past sales growth is counted (+0.05 and +0.10). Fair reading [G]: fast growers tend to stay fast, and capital spending adds little to that.
+
+**How long does a spending jump last?** Added after the attack, description only (`after_attack.py`). Over 1,563 industry-years, an industry whose capex rose 15% or more did so again the next year **35%** of the time. For any year the figure is 29%. Spending rose at all 67% of the time.
 
 **Check with five more capex tags** (`capex_test_output_extra_tags.txt`): every verdict is the same. K1 is +0.04 and +0.07, K2 is +0.09 (p 0.07) and +0.01. The base run in `capex_test_output.txt` used 5,070 firms. A rerun now uses 5,121, because the fix added company records, and figures move by 0.01 or less in the averages.
 
 ## D1. Where US capex rose in the first nine months of 2026
-Same firms, latest year-to-date period in both years. 1,384 firms outside finance. **Corrected on 2027-01-01:** the first version missed firms that file capex under other tags, such as Eli Lilly and many oil producers. The capex researcher caught it.
+Same firms, latest year-to-date period in both years. 1,384 firms outside finance. About 150 firms with $174bn of 2025 capex, including Exxon and Duke, have no usable 2026 figure, and a few firms file twice (attacker's count). **Corrected on 2027-01-01:** the first version missed firms that file capex under other tags, such as Eli Lilly and many oil producers. The capex researcher caught it.
 
 | Group | 2025 | 2026 | Change |
 |---|---|---|---|
@@ -33,7 +37,7 @@ Microsoft and Oracle have odd year-ends, so their year-to-date covers one quarte
 | Rising, and not just one firm | Total | Without the largest firm | Middle firm |
 |---|---|---|---|
 | Circuit boards and contract electronics | +106% | +50% | +48% |
-| Metal mining (5 firms) | +77% | +97% | +98% |
+| Metal mining (5 firms: three are lithium or rare-earth developers, and Freeport is missing) | +77% | +97% | +98% |
 | Aircraft (5 firms, several start-ups) | +63% | +202% | +227% |
 | Guidance and navigation systems | +23% | +55% | +33% |
 | Medical laboratories | +23% | +28% | +22% |
@@ -58,4 +62,4 @@ Microsoft and Oracle have odd year-ends, so their year-to-date covers one quarte
 Industries with under five usable firms are not shown, which hides electrical contractors. Single firms there rose fast: Comfort Systems from $89m to $499m, Quanta from $416m to $719m, IES from $47m to $123m. See `capex_2026_firms.csv`. Firms at the top of any such list are partly there by chance or from a tiny base.
 
 ## D2. Whose sales are growing now (added later, description only)
-Third quarter of 2026 against 2025, middle firm: oil refining +57%, missiles and space +54% (6 firms), storage devices +53%, chip-making and special machinery +37%, electronic components +34%, pipeline and power-line builders +30%, shipbuilding +30%, aircraft parts +29%, chips +27%, medical laboratories +19%. Refining and pipelines mostly reflect oil and gas prices [G]. Full table: `sales_2026q3.csv`.
+Third quarter of 2026 against 2025, middle firm: oil refining +59%, missiles and space +54% (6 firms), storage devices +53%, chip-making and special machinery +37%, electronic components +34%, pipeline and power-line builders +30%, shipbuilding +30%, aircraft parts +29%, chips +27%, medical laboratories +19%. Refining and pipelines mostly reflect oil and gas prices [G]. Full table: `sales_2026q3.csv`, rerun after the attack because the first copy predated the company-list fix.

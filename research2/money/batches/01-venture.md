@@ -1,5 +1,10 @@
 # Stream V: where venture and growth money is moving
 
+> **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box.
+> - **Blue Origin's $10bn round** closed on 7 December 2026, after the nine-month window. Without it, defence venture money grew about 19%, not 37%. The grade stays 2.
+> - **Energy storage** grew 93%, but about 10% without its three largest deals, not 37%.
+> - **Drug development** money is no longer counted towards drug manufacturing.
+
 Written 2027-01-01. Builds on `research/batches/04-capital-companies.md` section 3. Grades are in `../streams/V.csv`.
 
 **Read this first.** Every number here is `search`: only search summaries were seen, because tracker sites (Crunchbase, PitchBook, NVCA, Space Capital) could not be opened from here. Growth rates were recomputed. Full-year 2026 sector tables are mostly not out yet, so many rows compare nine months of 2026 with nine months of 2025. Where a row compares part of 2026 with all of 2025, it says so. Nothing here is investment advice.

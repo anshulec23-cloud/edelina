@@ -1,5 +1,12 @@
 # Batch 2. What companies are spending on and ordering (streams C and O)
 
+> **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box.
+> - **SKAN's** +28% covers six months. Against a year earlier its order book is up 14.5%, so sterile filling drops to grade 1.
+> - Rival **Stevanato's** engineering sales fell 12% in Q3.
+> - **Turbines:** SoftBank gave up reservations in November 2026. GE Vernova's Power orders rose 178% in Q3, which is better proof than its whole-firm order book.
+> - **Ciena's** $4.1bn is the accounting measure. Its own backlog figure is $10.9bn.
+> - **Circuit boards** qualify and were missed here. See `07f-circuit-boards.md`.
+
 Written 2027-01-01. **[F]** reported fact, **[E]** estimate, forecast or my own sum, **[G]** judgement. `full` = data opened. `search` = only a search summary seen, so weaker. Anything without a mark is [F] and `search`. Scored rows are in `streams/CO.csv`. US spending by industry is in `tests/capex_2026.csv`, done separately.
 
 ## 1. Short version

@@ -1,0 +1,15 @@
+id,shared_cause,chance_percent,prediction,resolves_by,source,disproved_if,basis
+P1,AI building,85,SEMI reports Q1 2027 chip-equipment billings up 15% or more on Q1 2026,2027-07-31,SEMI quarterly billings report,Under 15%,Q3 2026 was +45%; attacker said 88%
+P2,AI building,75,"Capex of Amazon, Alphabet, Microsoft, Meta and Oracle together is up 15% or more in the first nine months of 2027, measured with tests/capex_2026.py moved on one year",2027-12-15,data.sec.gov,Under 15%,About doubled in 2026 and guidance points up; the forecast for smaller cloud firms was cut
+P3,AI building,80,TTM Technologies reports Q4 2026 sales of $1.42bn or more,2027-03-15,Company release,Under $1.42bn,The low end of its own guidance
+P4,AI building,85,GE Vernova reports 130 GW or more of gas turbines under contract at end-2026,2027-02-28,Company Q4 release,Under 130 GW,Its own target; 122 GW in September
+P5,Power demand,85,Quanta's contracted work at 31 March 2027 is above $41.8bn,2027-05-31,data.sec.gov remaining performance obligations,$41.8bn or less,The attacker reports rises in eight straight quarters
+P6,Power demand,30,US electric utilities (the same 29 firms) raise capex 15% or more in the first nine months of 2027,2027-12-15,data.sec.gov with tests/after_attack.py moved on one year,Under 15%,35% repeat rate after a jump year
+P7,Whole list,35,US firms without the big five raise capex 10% or more in the first nine months of 2027,2027-12-15,data.sec.gov with tests/capex_2026.py moved on one year,Under 10%,+16% in 2026; jumps usually fade
+P8,Whole list,60,"Of the six markets with C = 2 (chip equipment, photonics, turbines, aircraft engines, circuit boards, grid), at most three would earn C = 2 again on nine-month 2027 data",2027-12-31,Same sources as streams/CO.csv,Four or more,35% repeat rate raised for AI demand
+P9,Government budgets,30,A full-year US defence spending act is law by 19 March 2027,2027-03-20,Congress.gov,No such act by that date,Attacker's base rate of about 3 in 9 years is from memory
+P10,Separate,55,SKAN's order book on 30 June 2027 is above CHF 442.3m,2027-08-31,Company half-year release,CHF 442.3m or less,Only one yearly comparison seen
+P11,Separate,35,Rocket Lab's Neutron lifts off by 31 December 2027,2027-12-31,Company release,No lift-off,New rockets usually slip
+P12,Pay,65,Hon. Precision's non-manager average for 2026 is above NT$3.28m,2027-07-31,Taiwan stock exchange pay table,NT$3.28m or less,Profit-linked pay; 2026 results looked strong but were not checked in full
+P13,Pay,65,Daidan's parent average pay for the year to March 2027 is ¥11.2m or more,2027-07-31,Annual securities report,Under ¥11.2m,¥11.77m last year with a record order book; bonus heavy
+P14,Pay,70,"At least two of these seven US start-ups (Amperesand, Heron Power, Peak Energy, nEye, True Anomaly, Northwood, Beehive) announce layoffs, a sale or closure by the end of 2028",2028-12-31,Company or trade press,One or none,Guess: no base rate found for well-funded hardware start-ups; they burn cash
