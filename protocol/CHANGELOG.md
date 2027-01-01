@@ -1,7 +1,23 @@
 # Change log
 
-**Version 1.3 is frozen** and replaces version 1.2. Copies of each version are in this folder (`PLAN-v1.0.md` to
-`PLAN-v1.3.md`); never edit them.
+**Version 1.4 is frozen** and replaces version 1.3. Copies of each version are in this folder (`PLAN-v1.0.md` to
+`PLAN-v1.4.md`); never edit them.
+
+## 2027-01-01, version 1.4: how the probes are run
+
+Approved by the owner; wording by Claude (model version in the commit message). No data about the subject had been collected. **Sections 1, 2, 3, 4, 6, 7 and 8
+are word for word the same as in version 1.1**, and no code that scores H1, H2 or H3 changed. A test compares the copies. Only section 11 changed.
+
+The owner accepted four of the five changes suggested in `evidence/measurement-review.md` (table C):
+
+1. W4, yes: the 30 questions for a topic are one pool, split at random into the three tests.
+2. W6, yes: focus is rated before the hard problem.
+3. W13, yes: one question type per topic, recorded in the ledger.
+4. W20, yes: one study method for all five probes. The owner chose it: 20 minutes reading one short text, recalling it from memory and checking, with no AI help.
+   A chat that has not seen the questions writes the text.
+5. W14, no: a second chat does not mark one probe again in week 6.
+
+Claude filled in three details: the questions are written from the finished text, the five texts are about the same length, and the subject does not see a text early.
 
 ## 2026-12-31, version 1.3: niches and rankings in the sealed map
 

@@ -28,8 +28,12 @@ report is checked (weeks 7-8).
 
 - `kind` is `skill_test`, `probe`, `probe_retest`, `free_hour` or `report`. Log a missed session with `actual_minutes` 0.
 - `focus` and `enjoyment` are 1 to 5: 1 is very low, 3 is average, 5 is very high. Rate straight after the session, before seeing any mark.
+  In a probe, rate focus after the second test and before the hard problem.
 - `stretch_minutes` and `stretch_solved` (`yes` or `no`) are for probes only. `wanted_to_continue` is `yes` or `no`.
 - Use the same `session_id` for a free hour in both files. Log skill test marks in `tests.csv` as before.
+- Before each probe, one chat writes the study text. A different chat then gets the finished text, writes 30 questions of one type, replaces any that answer each other,
+  numbers them 1-30 and splits them by running `python -c "import random; n = random.sample(range(1, 31), 30); print(n[:10], n[10:20], n[20:])"`: before, after, day 7.
+  Do not read the text or the questions early. Write the question type in the ledger.
 - Enter probe marks only after the day 7 retest. Then have all three tests graded together.
 - `python code/user_profile.py` summarises the logs, flags weeks that reach 2 hours and names reused topics. It gives no verdict.
 
