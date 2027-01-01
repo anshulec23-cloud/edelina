@@ -135,9 +135,9 @@ class Files(unittest.TestCase):
         for n in (2, 3, 4, 6, 7, 8):
             self.assertEqual(section(old, n), section(new, n), f"section {n}")
 
-    def test_sealed_map_amendments_leave_rules_and_hypotheses_alone(self):
+    def test_later_amendments_leave_rules_and_hypotheses_alone(self):
         section = lambda text, n: text.split(f"\n## {n}. ")[1].split("\n## ")[0]
-        old, new = ((ROOT / "protocol" / f"PLAN-v{v}.md").read_text() for v in ("1.1", "1.3"))
+        old, new = ((ROOT / "protocol" / f"PLAN-v{v}.md").read_text() for v in ("1.1", "1.4"))
         for n in (1, 2, 3, 4, 6, 7, 8):
             self.assertEqual(section(old, n), section(new, n), f"section {n}")
         self.assertEqual((ROOT / "PLAN.md").read_text(), new)

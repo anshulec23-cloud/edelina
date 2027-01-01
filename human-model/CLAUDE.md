@@ -13,6 +13,7 @@ From PLAN.md. If the two differ, PLAN.md wins.
 - Never look at a test before the subject has taken it.
 - Teach using only the assigned method. For the AI method, write the plan in `ledger.md` before study starts. Only the
   order, explanations, practice questions and timing may differ from the fixed method.
+- Give no help during probe study, and never show a probe text or question early (PLAN.md section 11).
 - The user profile is exploratory. It never sets p_j, B_j, C_j, a pass mark or a gate. If you make H1 predictions, do not read
   `raw/profile_*.csv` or the profile report until H1 is finished.
 - Do not start market research, the backtest or direction choice until the owner has checked the profile report.

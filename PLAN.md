@@ -1,6 +1,6 @@
 # PLAN.md: Project Blank Canvas
 
-Version 1.3, frozen on 2026-12-31 at the owner's instruction. It replaces version 1.2, widens the sealed world map to 100 or more niches and allows them to be scored and ranked (section 12); H1, H2, H3 and their pass rules are unchanged. No data had been collected.
+Version 1.4, frozen on 2027-01-01 at the owner's instruction. It replaces version 1.3 and fixes how the profile probes are studied, tested and rated (section 11); H1, H2, H3 and their pass rules are unchanged. No data had been collected.
 
 ## 1. Question
 Can AI learn how one person works, study the economy, choose a direction and help that person get there, with evidence for each step?
@@ -104,12 +104,16 @@ It describes how the subject works. It has no pass rule and changes nothing in H
 | What | How it is measured |
 |---|---|
 | Interest | One free-choice hour a week: any activity, useful or not. Log the choice, the other options, enjoyment (1-5) and whether the subject wanted to continue |
-| Focus, peak hours | Rate focus 1-5 straight after each skill test, probe and free hour, with its start time. Peak hours use tests and probes only |
+| Focus, peak hours | Rate focus 1-5 straight after each skill test and free hour, with its start time. In a probe, rate it after the second test and before the hard problem. Peak hours use tests and probes only |
 | Learning speed | Points gained between a test before and a test after 20 minutes of study on a probe topic |
 | 7-day retention | Change in points on a new test exactly 7 days later |
 | Persistence | Minutes spent on a hard problem before stopping (at most 10), and planned sessions missed |
 
-**Probes.** One in each of weeks 1-5, with retests in weeks 2-6. Each takes 40 minutes: test (5), study (20), test (5), hard problem (10). The retest takes 5. The owner lists five unfamiliar, unlike topics in the ledger before the first probe. A probe topic cannot be repeated, reused in H2, or overlap the 8 tested skills. A separate chat writes three different 10-question tests and the hard problem for each topic. No answers or marks are shown until after the retest. Probes rotate between morning, afternoon and evening.
+**Probes.** One in each of weeks 1-5, with retests in weeks 2-6. Each takes 40 minutes: test (5), study (20), test (5), hard problem (10). The retest takes 5. The owner lists five unfamiliar, unlike topics in the ledger before the first probe. A probe topic cannot be repeated, reused in H2, or overlap the 8 tested skills. A separate chat writes the tests and the hard problem for each topic. No answers or marks are shown until after the retest. Probes rotate between morning, afternoon and evening.
+
+**Probe study.** The same for all five topics: 20 minutes reading one short written text, then recalling it from memory and checking against the text. The five texts are about the same length. A chat that has not seen the questions writes the text, and the subject first sees it when study starts. No other material and no AI help during study.
+
+**Probe tests.** The test-writing chat gets the finished text and writes 30 questions on it as one pool, all of one question type, which is recorded in the ledger before the probe. It replaces questions that answer each other, then splits the pool into three 10-question tests by a random draw, not by choice.
 
 **Time.** Added time stays under 2 hours a week, inside the 10-hour limit: free hour 60 minutes, probe 40, retest 5, logging 5, so 110 at most. In week 6 there is no probe, and checking the report takes at most 30. H1 tests are not moved or changed for the profile. When time is short in weeks 1-6, cut the profile before the H1 tests.
 
