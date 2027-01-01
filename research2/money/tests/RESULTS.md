@@ -1,6 +1,6 @@
 # Test results
 
-Run 2027-01-01 on raw SEC data (`full`). Rules in `RULES.md` were committed first. Scripts: `fetch_frames.py`, `fetch_companies.py`, then `capex_test.py`, `capex_2026.py`, `sales_2026.py`, `firms_2026.py`.
+Run 2027-01-01 on raw SEC data (`full`). Rules in `RULES.md` were committed first. Scripts: `fetch_frames.py`, `fetch_companies.py`, `fetch_extra_tags.py`, then `capex_test.py`, `capex_2026.py`, `sales_2026.py`, `firms_2026.py`.
 
 ## Does company spending point to industries whose sales later grow?
 **Not shown.** About 90-110 US industries a year, signal years 2012 to 2023. The number is a rank correlation: 0 is no link, 1 is perfect.
@@ -17,13 +17,15 @@ Run 2027-01-01 on raw SEC data (`full`). Rules in `RULES.md` were committed firs
 
 **What it does not mean.** It does not prove there is no link. With six windows a set, the 95% range for K1 runs from -0.12 to +0.18 (even) and -0.18 to +0.31 (odd), so a modest link could hide. The pandemic falls inside four of the twelve windows. Firms that died or stopped filing are left out. Sales are in current dollars, so price swings in oil and metals count as growth. It covers US-listed firms only.
 
+**Check with five more capex tags** (`capex_test_output_extra_tags.txt`): every verdict is the same. K1 is +0.04 and +0.07, K2 is +0.09 (p 0.07) and +0.01. The base run in `capex_test_output.txt` used 5,070 firms. A rerun now uses 5,121, because the fix added company records, and figures move by 0.01 or less in the averages.
+
 ## D1. Where US capex rose in the first nine months of 2026
-Same firms, latest year-to-date period in both years. 1,313 firms outside finance.
+Same firms, latest year-to-date period in both years. 1,384 firms outside finance. **Corrected on 2027-01-01:** the first version missed firms that file capex under other tags, such as Eli Lilly and many oil producers. The capex researcher caught it.
 
 | Group | 2025 | 2026 | Change |
 |---|---|---|---|
-| All | $804bn | $1,135bn | **+41%** |
-| Without Amazon, Alphabet, Microsoft, Meta, Oracle | $559bn | $645bn | **+15%** |
+| All | $829bn | $1,167bn | **+41%** |
+| Without Amazon, Alphabet, Microsoft, Meta, Oracle | $585bn | $678bn | **+16%** |
 | The middle firm | | | **+7%** |
 
 Microsoft and Oracle have odd year-ends, so their year-to-date covers one quarter. The change is like for like; the dollar total is not a full nine months for them.
@@ -34,23 +36,24 @@ Microsoft and Oracle have odd year-ends, so their year-to-date covers one quarte
 | Metal mining (5 firms) | +77% | +97% | +98% |
 | Aircraft (5 firms, several start-ups) | +63% | +202% | +227% |
 | Guidance and navigation systems | +23% | +55% | +33% |
-| Medical laboratories | +25% | +34% | +30% |
+| Medical laboratories | +23% | +28% | +22% |
 | Heavy civil construction | +32% | +30% | +28% |
 | Electric and gas utilities | +22% | +22% | +25% |
-| Gas pipelines | +20% | +18% | +28% |
+| Gas pipelines | +22% | +19% | +31% |
 | Electric utilities | +15% | +15% | +21% |
 | Chips | +38% | +17% | +23% |
 
 | Falling | Total | Middle firm |
 |---|---|---|
-| Long-distance trucking | -35% | -34% |
-| Steel | -25% | +4% |
+| Long-distance trucking | -29% | -34% |
+| Steel | -25% | -17% |
 | Organic chemicals | -23% | -9% |
 | Plastics | -22% | -7% |
 | Cosmetics | -14% | -23% |
 | Clothing makers | -15% | -13% |
-| Hotels | -5% | -15% |
-| Drug makers | +3% | -2% |
+| Hotels | -9% | -15% |
+
+**Drug makers:** +17% in total, but only +3% without the largest firm (Eli Lilly), and the middle firm is down 1%. That is one company's building wave.
 
 Industries with under five usable firms are not shown, which hides electrical contractors. Single firms there rose fast: Comfort Systems from $89m to $499m, Quanta from $416m to $719m, IES from $47m to $123m. See `capex_2026_firms.csv`. Firms at the top of any such list are partly there by chance or from a tiny base.
 

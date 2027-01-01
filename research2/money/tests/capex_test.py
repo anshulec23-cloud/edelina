@@ -4,6 +4,7 @@ import json,sys,os,statistics as st,math
 from collections import defaultdict
 D=sys.argv[1]
 CT=["PaymentsToAcquirePropertyPlantAndEquipment","PaymentsToAcquireProductiveAssets"]
+if "--extra" in sys.argv: CT+=["PaymentsToAcquireOtherPropertyPlantAndEquipment","PaymentsForCapitalImprovements","PaymentsToAcquireMachineryAndEquipment","PaymentsToAcquireOilAndGasPropertyAndEquipment","PaymentsToExploreAndDevelopOilAndGasProperties"]
 RT=["RevenueFromContractWithCustomerExcludingAssessedTax","Revenues","SalesRevenueNet"]
 fr=lambda t,y:{r['cik']:r['val'] for r in json.load(open(f'{D}/sec/{t}_CY{y}.json'))['data']}
 def merge(ts,y):
