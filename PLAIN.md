@@ -5,7 +5,7 @@ This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 **Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Later versions:
 1.1 adds a profile of how you work, 1.2 allows a sealed map of the world's industries, 1.3 widens that map to
 100 or more niches and lets it rank them, 1.4 (1 January 2027) fixes how the small learning trials are run, and 1.5 (same day) makes the
-three tests harder to fool and adds phone logging. Week 1 starts on Monday 4 January 2027 if phone logging works by 21:00 on 3 January, otherwise on 11 January
+three tests harder to fool and adds phone logging, and 1.6 (same day) splits the study time in the small learning trials. Week 1 starts on Monday 4 January 2027 if phone logging works by 21:00 on 3 January, otherwise on 11 January
 with every later date a week later. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
@@ -128,7 +128,7 @@ A **probe** is one of these small learning trials. There are five, on five unfam
 contract law, art history, linguistics and textiles. They cannot be any of your 16 tested skills, and
 you cannot use them again in question 2.
 
-You study all five the same way: 20 minutes reading one short text, then recalling it from memory and checking, with no AI help. One chat writes
+You study all five the same way: 8 minutes reading one short text, then 12 minutes recalling it from memory and checking, with no AI help. One chat writes
 the text without seeing any questions. Another then writes 30 questions of one type from it and splits them at random into the three tests.
 
 At the end of week 6 (14 February 2027) an AI chat writes a report. Every claim shows its evidence, how sure it is and what would prove
