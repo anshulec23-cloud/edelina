@@ -1,0 +1,65 @@
+company,country,market,batch,trust,reason
+Lasertec,Japan,chip equipment,07c,High,"¥16.81m (year to Jun 2025) confirmed from a second copy of the filing. Could not confirm ¥18.81m, so quote 16.81"
+Hon. Precision,Taiwan,chip equipment,07c,High,"Exchange figure for non-managers, found again in other reports. Share pay not ruled out; no advert seen"
+Global Unichip,Taiwan,chip equipment,07c,High,"Same exchange source, found again. Staff count still not found; TSMC is a part owner"
+eMemory,Taiwan,chip equipment,07c,High,"Same exchange source, found again. Its entry job pays about a third of the line"
+HD Hyundai Electric,South Korea,grid,07a,High,Average above ₩130m confirmed in a second report. Bonus heavy; part of a famous group
+NERC,US,grid,07a,High,"Filed budget; sum is right. Regulator-like non-profit, executives included, so not a typical ""company"""
+SMBC Aviation Capital,Ireland,aircraft leasing,07b,High,"Filed accounts; fits the Irish leasing average of about €249,000. Wrong market label; the graduate pay is not published"
+Sanki Engineering,Japan,data-centre trades,07e,High,¥12.28m found in two copies; also passes the stricter Japan line
+Daidan,Japan,data-centre trades,07e,High,¥11.77m found in two copies; also passes the stricter Japan line by 5%. Bonus heavy
+Ayar Labs,US,photonics,07c,High,"6 of 7 adverts pass, three with even the low end over the line; $650m raised in 2026 confirmed. Senior jobs only"
+HPSP,South Korea,chip equipment,07c,Medium,"Same aggregator only. 127 staff, so a few payouts move the average; main fund owner is selling shares"
+Leeno Industrial,South Korea,chip equipment,07c,Medium,"₩115.6m, press says ₩117m. Strike in 2026; no advert in a year"
+Asahi Kogyosha,Japan,data-centre trades,07e,Medium,"Passes even the stricter line, but I could not confirm the figure from a second source"
+BOC Aviation,Singapore,aircraft leasing,07b,Medium,"Staff cost, not pay, and the line is twice the median. Gap is big enough to survive. Wrong market label"
+California ISO,US,grid,07a,Medium,Principal policy job clear; the economist job is 4% over. About 775 staff confirmed. Non-profit; adverts not confirmed open
+ERCOT,US,grid,07a,Medium,"One principal advert, 10+ years, possibly closed. Non-profit"
+Amperesand,US/Singapore,grid,07a,Medium,"Two adverts on its own board, one with the low end over the line"
+Heron Power,US,grid,07a,Medium,"Two adverts pass and another site shows a third at $180,000; test engineers fail"
+Peak Energy,US,storage,07a,Medium,Two adverts on own board pass. Staff is nearer 125-200 than 201-500
+Form Energy,US,storage,07a,Medium,"One advert, 12+ years. Firm is well funded; public listing talk for 2027"
+Gridmatic,US,storage,07a,Medium,"Low end over the line and only 4+ years asked, the best US case for a mid-career hire. Advert copies disagree; funding unclear"
+Rondo Energy,US,storage,07a,Medium,"Two adverts pass. Now passes ""alive"": broke ground with Covestro in January 2026"
+Beehive Industries,US,aircraft engines,07b,Medium,"Four principal adverts pass, 11+ years. Air Force contract confirmed; bought two workshops in July 2026"
+nEye,US,photonics,07c,Medium,"One copied advert, but its low end is far over the line; $80m round in 2026"
+Saronic,US,defence,07d,Medium,"One lawyer advert, year guessed. Says nothing of engineers or shipyard staff. Firm is well funded"
+True Anomaly,US,space,07d,Medium,"Four adverts on own board, undated. Cut about a quarter of its staff in April 2024"
+Astranis,US,space,07d,Medium,"Six adverts pass, but the median of 45 adverts is $170,000, under the line"
+Northwood Space,US,space,07d,Medium,"Independent adverts agree. Jobs are priced by level: level 3 is $122,400-153,000 and fails"
+Stream Data Centers,US,data-centre owner,07e,Medium,$200-240k is on its own board; another copy says $175-215k and also passes. Apollo-owned
+Fluidstack,UK/US,data-centre owner,07e,Medium,"Adverts pass, but the firm's own release puts permanent data-centre jobs at about $144,000 on average"
+Sprig Electric (union scale),US,data-centre trades,07e,Medium,"Good as a San Jose union rate, which I could not re-check. Not proof of this firm's pay; full year of work assumed"
+Techno Ryowa,Japan,data-centre trades,07e,Low,"Sum is right, but it fails a regular-staff line, and its adverts are ¥4.5-7.5m"
+Shin Nippon Air Technologies,Japan,data-centre trades,07e,Low,"Use ¥10.94m (year to Mar 2026), not ¥9.85m. Fails a regular-staff line by 2%"
+ispace,Japan,space,07d,Low,"¥10.76m confirmed, but it fails a regular-staff line by 4%; large losses"
+Hanwha Systems,South Korea,defence,07d,Low,"6.5% over, about 3% once overtime is matched; 4,855 staff and a giant group; I found no second source"
+VEIR,US,grid,07a,Low,"One copied advert, not confirmed open. Firm itself is fine: $110m raised in October 2026"
+E3,US,grid,07a,Low,"Range includes bonus, staff size and contracts not found"
+Aviation Capital Group,US,aircraft leasing,07b,Low,Department-head jobs only. ITOCHU deal closed in November 2026. Wrong market label
+Boom Supersonic,US,gas turbines,07b,Low,"4% over the line, and its $1.25bn launch customer left in September 2026. Well known"
+FTAI Aviation,US,aircraft engines,07b,Low,"Range may be the site's own estimate; the median employee earns $77,422"
+xLight,US,chip equipment,07c,Low,Only 3-5% over; prototype firm; the other advert fails
+Lightmatter,US,photonics,07c,Low,Pay is strong. No closed money since October 2024 found by me either
+Echodyne,US,defence,07d,Low,"Two principal jobs pass, a senior radar engineer fails. Being bought by Shield AI, due early 2027"
+CHAOS Industries,US,defence,07d,Low,"Undated or old adverts; one pay range was not seen again, one is $1,000 over; other adverts seen now are $110-170k"
+K2 Space,US,space,07d,Low,"Median of its adverts is $163,000; one of two passes is by $1,000"
+Nucleus RadioPharma,US,drug manufacturing,07e,Low,"Director jobs only, about 57 staff; principal engineer fails at $150,000"
+Avid Bioservices,US,drug manufacturing,07e,Low,"Director jobs only, undated. Fund-owned. No 2026 layoffs found"
+Montera Infrastructure,US,data-centre owner,07e,Low,"Pay passes, but no money, tenant or building found since its April 2025 launch. Fails the ""alive"" rule"
+ThinkLabs AI,US,grid,07a,Drop,0.6% over the line
+Digital Grid,Japan,storage,07a,Drop,1.3% over; old figure with unclear year; fails a regular-staff line by 12%
+InCommodities,Denmark,storage,07a,Drop,"Employer cost, not pay, from a year when profit was 25 times higher; no battery job"
+Tyba,US,storage,07a,Drop,Base fails; aliveness not shown
+Intersect,US,gas turbines,07b,Drop,Owned by Alphabet since March 2026. Celestial AI was ruled out for the same reason
+Muon Space,US,space,07d,Drop,Only advert is from July-August 2025
+Astroscale Holdings,Japan,space,07d,Drop,"Average of 31 head-office staff, not the working company"
+Kongsberg NanoAvionics,Lithuania,space,07d,Drop,Its own average fails; one department-head job passes
+KAI,South Korea,defence,07d,Drop,"5,241 staff, over the limit, yet the CSV says ""yes"""
+LIG Nex1,South Korea,defence,07d,Drop,"5,382 staff, over the limit, yet the CSV says ""yes"""
+PharmaLogic / Agilera (Springfield plant),US,drug manufacturing,07e,Drop,"A plant between owners, sale not closed; pay was set by the seller"
+FST Technical Services,US,data-centre trades,07e,Drop,"$1,000 over on a weak copy; same job elsewhere fails"
+"Line workers, California scale",US,grid,07a,Drop,"Base fails; line work is already in research/ batch 7, so not new"
+San Jose pipefitters (union scale),US,data-centre trades,07e,Drop,Base is $174 short; passes only with assumed overtime; no firm
+Astro Mechanica,US,aircraft engines,07b,Drop,Rightly not counted: no closed round found
+Sargent & Lundy,US,gas turbines,07b,Drop,"Rightly not counted: 2024 advert, network job"
