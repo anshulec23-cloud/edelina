@@ -16,7 +16,7 @@ To resume: read `METHOD.md`, then continue at the first batch below that is not 
 | 8. Public proof of skill | `batches/08-proof-of-skill.md` | done, corrected after attack |
 | 9. Attack on the findings, and answers | `attack/` | done; answers in `attack/ANSWERS.md` |
 | 9b. Gaps found by the attack | `batches/09-gaps.md` | done |
-| 10. Predictions and report | `predictions.csv`, `REPORT.md` | predictions done, report running |
+| 10. Predictions and report | `predictions.csv`, `REPORT.md` | done; update after batch 6b |
 
 ## Access limits
 Blocked by this session's network settings on 2027-01-01: www.sec.gov, data.sec.gov, fred.stlouisfed.org, mba.tuck.dartmouth.edu (Ken French data), stats.bis.org.
