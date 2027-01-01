@@ -105,3 +105,14 @@ Twelve candidates are clearly not about AI (6-16 and 18). Number 17 is mixed and
 
 ## Changes
 - **2027-01-01, before any YouTube data was seen.** Note only; no rule changed. General web research on these topics had already been seen when the rules were written (for example, that free grid protection videos exist). So the guesses above are informed, not blind.
+- **2027-01-01, after an outside attack (`attack/ATTACK.md`, section 8), still before any YouTube data was seen.** These changes replace the matching rules above.
+  1. **Four narrow controls added**, believed to have good supply: N1 `eigenvectors change of basis worked example`, N2 `bayes theorem medical test worked example`, N3 `excel index match two criteria example`, N4 `arduino pid motor encoder example`. One search each. Broad controls alone cannot show whether narrow search words make any topic look empty. Throw the whole test out if two or more of the ten controls score "unmet".
+  2. **Test 2 passes only if** R is under 60% **and** at least one of these holds: O is at least 50%, or N is at most 2. Age is one sign, not two.
+  3. **Fourth verdict, "No supply seen":** S is at least 4 and fewer than 5 videos are on topic. With fewer than 5 on-topic videos, V, O and K are not scored. The narrow controls have no stem, so S is not scored for them; they pass or fail on tests 2 and 3 and on V.
+  4. **A small-channel win** now compares views per year, not views. Leave out Shorts and feed items under 60 days old. At least 5 feed items must remain, or the video is "not known".
+  5. **Read test 3 only against the four narrow controls.** If they pass it as often as the candidates do, test 3 is not used.
+  6. **Stems changed:** `uvm verification` (topic 1), `officer of the watch oral` (12), `510k submission` (15).
+  7. **Topic 18 is reported alone** and not counted among the candidates, because its language and region differ. That leaves 17.
+  8. **Second run** at least 7 days after the first. Until then every verdict is marked "one run only".
+  9. **What this test can find** is topics that are searched for and served by old or off-topic videos. It cannot tell a hidden need from a topic nobody wants.
+  10. **If an automated on-topic check is used**, its word list is fixed and committed before the searches are run.

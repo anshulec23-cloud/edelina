@@ -4,11 +4,11 @@ Written 2027-01-01. Labels: **[F]** fact, **[E]** estimate, **[G]** guess. Marks
 
 ## Short version
 
-1. **Only one of 29 skills reaches "Scarce" under our rule: nuclear plant work, with the minimum 3 points.** Even that rests on sector-wide pay, not one job title. Fourteen more are "Possibly scarce". Fourteen are "Claimed, not shown". [E, my scoring]
-2. **"Not shown" does not mean "not scarce".** Independent data at the level of one skill barely exists. GPU kernel work and GNC may well be scarce. I found mostly recruiters saying so.
-3. **Where evidence exists, employers usually lack experienced people, not beginners.** Medical physics had 277 candidates for 181 training places in 2025 [F]. Air traffic control had 106,500 applicants for about 2,300 successes [F]. Citadel had about 115,900 applicants for 350 internships [F].
+1. **No skill is shown to be scarce on every count.** Counting only signs about the skill itself (pay, open jobs, slow supply): 3 of 29 have two signs, 14 have one, 12 have none. The three are power-system engineering (German data), nuclear work (US data) and data-centre electrical work. All three rest on broad groups, not single jobs. [E, my scoring; corrected after the attack]
+2. **"Not tested" does not mean "not scarce".** Eight skills, among them GPU kernels, GNC and power electronics, **could not be tested**: I found no neutral data, mostly recruiters' claims. They may well be scarce. Only four have evidence pointing against a shortage or pointing both ways: chip verification, penetration testing, regulatory affairs and biologic drug manufacturing.
+3. **Where evidence exists, employers usually lack experienced people, not beginners.** Medical physics had 277 candidates for 181 training places in 2025 [F]. Air traffic control had 106,500 applicants in 2017-2022, of whom about 2,300 were certified or still training [F]. Citadel had about 115,900 applicants for 350 internships [F].
 4. **Official shortage lists have been getting shorter.** Germany went from 183 occupations in 2023 to 157 in 2025, and software development dropped off [F].
-5. **Famous shortage claims often fail on pay or on job counts.** US cybersecurity adverts fell 26% in January-September 2026 [F]. Several "gaps" count ideal staffing, not open jobs.
+5. **Famous shortage claims often fail on pay or on job counts.** US cybersecurity adverts fell 26% in January-September 2026 [F; counted by a cyber recruiting firm; below 2024 as well as the unusually strong 2025; not compared with a second count]. Several "gaps" count ideal staffing, not open jobs.
 6. **Shortages end, and late arrivals pay for it.** US petroleum engineering degrees peaked in 2017, three years after oil prices fell [F].
 7. **AI is changing demand, but the best comparisons disagree.** Writing and translation freelance work fell 20-50% against the expected trend [E]. Norway's records show almost no gap between exposed and other jobs [E].
 
@@ -25,14 +25,24 @@ Written 2027-01-01. Labels: **[F]** fact, **[E]** estimate, **[G]** guess. Marks
 
 One point each: **a** pay rising faster than general pay, or a measured premium. **b** jobs open longer, or many vacancies per jobseeker. **c** small or slow supply, with a number. **d** at least one of a-c rests on a source that does not sell training, recruiting or lobbying for the field.
 
-I applied this strictly. Employer surveys, staffing targets and raw advert counts earn no **b** point. A recruiter's pay figure earns **a** only if it has a comparison. Other scorers could move many rows by one point. "Gate" entries are background knowledge, not checked, unless linked.
+I applied this strictly. Employer surveys, staffing targets and raw advert counts earn no **b** point. A recruiter's pay figure earns **a** only if it has a comparison. Other scorers could move many rows by one point.
+
+**Read this before using the table (added after the attack).** Point **d** describes the *source*, not the skill, and as used here it mostly doubles one point from a neutral source. So **do not use the totals as a league table**; count the signs a, b and c. Point d was also applied unevenly. Treated evenly, power-system engineering reaches 3 and nuclear drops to 2, so one judgement decides which comes first. Where a row says "Claimed", read it as one of these:
+- **Evidence against or mixed (4):** chip verification, penetration testing, regulatory affairs, biologic drug manufacturing.
+- **Not tested, no neutral data found (8):** power electronics, transformer winding, gas-turbine service, chip-plant technicians, GPU kernels and compilers, industrial control security, GNC, explosives.
+- **One weak sign (2):** automation and controls, ship officers.
+
+The points for chip design, trading research and aircraft maintenance are generous; a strict reader would give each 1 or less.
+
+ "Gate" entries are background knowledge, not checked, unless linked.
 
 ### Energy, grid and materials
 
 | Skill | a b c d | Evidence | Who is short | Gate |
 |---|---|---|---|---|
-| **Nuclear plant operation and engineering** | 1 0 1 1 = **3 Scarce** (just) | **a** US nuclear utility pay rose 2.7% after inflation in 2025, against 1.5% nationally [F] ([energy department](https://www.energy.gov/ne/articles/4-workforce-trends-nuclear-energy-2026), 2026, `search`). **b** Only a survey: 65% of employers report some difficulty ([coverage](https://www.mychesco.com/a/news/national/u-s-energy-jobs-fell-1-in-2025-as-grid-hiring-grew/), 2026, `search`). **c** 454 bachelor's, 267 master's and 208 doctoral degrees in 2022 [F] ([ORISE](https://orise.orau.gov/stem/reports/ne-brief-84-2022-data.pdf), 2024, `search`, old) | Not separated in the sources | Operator licence; often citizenship or vetting |
-| **Grid protection and power-system engineering** (relays that cut off faults) | 0 1 1 0 = **2 Possibly** | **b** German energy and electrical engineering: 238 open jobs per 100 unemployed in Q3 2026, down from 271 [E] ([engineers' association](https://idw-online.de/de/news879664), 2026, `search`). **c** Germany expects over twice as many electrical engineers to retire in 2027 as graduate [E] ([VDE](https://www.vde.com/de/presse/pressemitteilungen/erholung-am-arbeitsmarkt-elektroingenieure), Jul 2026, `search`). **d** Both come from engineers' associations. This covers a broad group. No protection-only data found | Likely experienced; adverts ask for 10+ years (one advert) | Degree; licence for some posts |
+| **Nuclear plant operation and engineering** | 1 0 1 1 = **3 by the written rule; 2 if d is applied evenly** | **a** US nuclear utility pay rose 2.7% after inflation in 2025, against 1.5% nationally [F] ([energy department](https://www.energy.gov/ne/articles/4-workforce-trends-nuclear-energy-2026), 2026, `search`). **b** Only a survey: 65% of employers report some difficulty ([coverage](https://www.mychesco.com/a/news/national/u-s-energy-jobs-fell-1-in-2025-as-grid-hiring-grew/), 2026, `search`). **c** 454 bachelor's, 267 master's and 208 doctoral degrees in 2022, the most doctorates since 1966 [F] ([ORISE](https://orise.orau.gov/stem/reports/ne-brief-84-2022-data.pdf), 2024, `search`, old) | Not separated. The pay covers all utility staff; the degrees cover engineers only, not plant operators. The pay source is the government office that promotes nuclear power | Operator licence; often citizenship or vetting |
+| **Grid protection and power-system engineering** (relays that cut off faults) | 0 1 1 0 = **2 Possibly** | **b** German energy and electrical engineering: 238 open jobs per 100 unemployed in Q3 2026, down from 271 [E] ([engineers' association](https://idw-online.de/de/news879664), 2026, `search`). **c** Germany expects over twice as many electrical engineers to retire in 2027 as graduate [E] ([VDE](https://www.vde.com/de/presse/pressemitteilungen/erholung-am-arbeitsmarkt-elektroingenieure), Jul 2026, `search`). **d** Both come from engineers' associations, though the ratio is built from federal job records; counted evenly, d would be 1. This covers a broad group. **Protection work itself is not tested** | Likely experienced; adverts ask for 10+ years (one advert) | Degree; licence for some posts |
+| **Civil engineering** (added after the attack; not one of the 29) | 0 1 - - = at least one sign | **b** Germany: 318 open jobs per 100 unemployed in Q3 2026, the highest of all engineering groups ([engineers' association](https://idw-online.de/de/news879664), 2026, `search`). Adverts up over 5% in the US, Britain, Canada and Australia (own data below). **c** Not searched | Not separated | Degree; licence for some work |
 | **Power line work** | 0 0 1 1 = **2 Possibly** | **a** Mixed: new utility deals of about 4% a year ([PECO](https://whyy.org/articles/peco-strike-ends-tentative-agreement/), 2026), but 2% in a [California contract set in 2022](https://ibew1245.com/2022/05/23/outside-line-agreement-ratified/) (`search`). **c** Training takes 3.5-4 years, and retirements outpace new trainees ([labour department](https://www.apprenticeship.gov/sites/default/files/DOL_IndFactsheet_Energy_20260319.pdf), Mar 2026, `search`) | Experienced | Apprenticeship; no degree |
 | **Data-centre electrical work** | 1 0 1 0 = **2 Possibly** | **a** Data-centre sites pay about 32% more than other building work [E] (a hiring firm's figure, [coverage](https://www.insurancejournal.com/news/national/2026/07/08/876657.htm), Jul 2026, `search`). **c** 4-5 year apprenticeship (`search`). My own data below shows all-construction advertised pay only 0.1 points above general | Experienced. Training classes are small: one New York local planned 25 places ([state notice](https://dol.ny.gov/news/rochester-electrical-jatc-lu-86-1), 2026, `search`) | Apprenticeship, state licence |
 | **Power electronics** (converters, inverters) | 0 0 0 0 = **Claimed** | Trade-show and maker claims. One site says 100-200 US and European doctorates a year, with no second source ([mgrid](https://mgrid.org/2026/02/28/the-solid-state-transformer-industry-faces-a-trained-engineer-shortage-that-will-bottleneck-2026-2028-production-ramp/), Feb 2026, `search`) | Unknown | Usually a degree |
@@ -69,7 +79,7 @@ I applied this strictly. Employer surveys, staffing targets and raw advert count
 
 | Skill | a b c d | Evidence | Who is short | Gate |
 |---|---|---|---|---|
-| **Medical physics** (checking radiation treatment) | 0 0 1 1 = **2 Possibly** | **c** 164 new US certificates in 2024, against an estimated 180-270 retirements [E]. **a** Fails over time: pay for doctorate holders rose 33% in 2010-2024 while prices rose 45% [F]. All from [Chung and Munley](https://doi.org/10.1002/acm2.70938), Dec 2026, `full`. The authors are physicists arguing for higher pay | Certified people. 277 candidates, 171 matched in 2025 | Graduate degree, residency, board exam |
+| **Medical physics** (checking radiation treatment) | 0 0 1 1 = **2 Possibly** | **c** 164 new US certificates in 2024, against an estimated 180-270 retirements [E]. **a** Fails over time: pay for doctorate holders rose 33% in 2010-2024 while prices rose 45% [F]. All from [Chung and Munley](https://doi.org/10.1002/acm2.70938), Dec 2026, `full`. The authors are physicists arguing for higher pay | Certified people. 348 registered, 277 took part, 171 matched in 2025; 10 of 181 places stayed empty | Graduate degree, residency, board exam |
 | **Geriatric medicine** | 0 0 1 1 = **2 Possibly** | **c** About 70% of US training places filled in 2022-23. **a** Fails: about $20,000 *less* pay than general internists ([health journalists](https://healthjournalism.org/blog/2026/07/what-to-know-about-the-geriatric-workforce-shortage/), Jul 2026, `search`) | New doctors avoid it | Medical licence, fellowship |
 | **Anaesthesia doctors** | 0 0 1 1 = **2 Possibly** | **c** US projection: supply falls from 95% of need in 2025 to 86% in 2037. *Nurse* anaesthetists head for a 14.4% surplus ([study](https://doi.org/10.1213/ANE.0000000000008328), Sep 2026, `abstract`) | Specialists | Long medical training |
 | **Regulatory affairs** (getting drugs and devices approved) | 0 0 0 0 = **Claimed** | The "12% more with our certificate" figure comes from the body that sells it ([RAPS](https://www.raps.org/career-and-resources/research-reports/scope-of-practice-report.html), 2024, `search`) | Recruiters say experienced | Usually a science degree |
@@ -81,6 +91,8 @@ I applied this strictly. Employer surveys, staffing targets and raw advert count
 **Method.** I wrote the rule at the top of [`scarcity_indeed.py`](../tests/scarcity_indeed.py) before running it. Earlier research had already shown some of these numbers, so the US result was partly foreseeable. Output is in [`scarcity_indeed.txt`](../tests/scarcity_indeed.txt). Data: Indeed's public files ([adverts](https://github.com/hiring-lab/job_postings_tracker) to 4 Dec 2026, [pay](https://github.com/hiring-lab/indeed-wage-tracker) to Nov 2026), `full`.
 
 **Adverts are not vacancies.** One advert can cover many posts or none. Pay by field exists only for the US, in 19 broad fields, with no engineering or software. So this cannot test most skills above.
+
+**The test finds busy fields, not scarce skills.** Its main rule passes cleaning, loading and food service, and for three of the eight passes the pay gap is 0.1 points or less.
 
 | Variant | Rule | Result |
 |---|---|---|
@@ -127,7 +139,7 @@ Training takes years. So students react to today's pay and arrive after it has c
 
 | Study | Comparison | Finding |
 |---|---|---|
-| [Freelance platform](https://doi.org/10.1016/j.jebo.2024.106845), 2025, `abstract` | Skills AI can replace, against others | Replaceable work down 20-50%. Machine-learning programming up 24%. Demand for *beginners* fell in general |
+| [Freelance platform](https://doi.org/10.1016/j.jebo.2024.106845), 2025, `abstract` | Skills AI can replace, against others | Replaceable work down 20-50%. Machine-learning programming up 24%. Within skills that AI supports, demand for *beginners* fell. Total demand on the platform rose |
 | [595 US firms](https://arxiv.org/abs/2503.09212), 2025, `abstract` | Jobs using generative AI, against others | Demand for social skills fell 3.4%; thinking skills held steady. This goes against the popular "soft skills win" claim |
 | [Norway](https://docs.iza.org/dp18767.pdf), 2026, all private jobs, `abstract` | Most against least exposed jobs, Oct 2022 to Feb 2026 | +0.1% against +0.3%: almost no gap. For young workers, an "imprecise zero" |
 | [Beijing adverts](https://arxiv.org/abs/2605.25505), 2026 preprint, `abstract` | Areas more or less exposed | Advertised pay stalled where exposure was high |
@@ -143,7 +155,7 @@ Evidence on young US workers is in `research/batches/03` and is disputed. New AI
 
 - **Blocked:** full US, UK and Australian official reports, the energy agency's 2026 report, the US labour bureau and German job-level tables. Most table entries are `search`.
 - **Not found:** how long jobs stay open, by skill, from a neutral source; pay premiums for protection engineering, verification, kernels or GNC against a fair comparison; anything good on India, or on China's skill shortages.
-- **Bias:** evidence is mainly US and German. I chose the 29 skills, and other choices would change the counts.
+- **Bias:** evidence is mainly US and German. I chose the 29 skills, and other choices would change the counts. The list missed civil engineering, the engineering group with the highest German ratio. Cost and length of each gate were mostly not collected.
 
 ## Candidate predictions
 
@@ -152,4 +164,4 @@ Evidence on young US workers is in `research/batches/03` and is disputed. New AI
 | A1 | Germany's official analysis for 2026 lists 157 or fewer shortage occupations | 60% | By Dec 2027 | Federal employment agency | 158 or more |
 | A2 | German energy and electrical engineering still has over 200 open jobs per 100 unemployed in Q3 2027 | 75% | By Feb 2028 | VDI/IW engineering monitor | 200 or fewer |
 | A3 | US production and manufacturing advertised pay still grows faster than the US average in November 2027 (base rate 77%) | 72% | Jan 2028 | Indeed wage tracker, 3-month average | Equal or slower |
-| A4 | US cybersecurity adverts for January-September 2027 stay below the 320,210 counted for the same months of 2025 | 80% | By Dec 2027 | CyberSN | 320,210 or more |
+| A4 | US cybersecurity adverts for January-September 2027 stay below the 320,210 counted for the same months of 2025 | 85% (was 80%); easy, because 2025 was unusually high | By Dec 2027 | CyberSN | 320,210 or more |

@@ -6,9 +6,9 @@ This extends Parts A2-A5 and B of `research/batches/08-proof-of-skill.md`. Corre
 
 ## Short version
 
-1. **The best pay evidence on volunteer open source conflicts, and the broad study finds nothing.** German data on about 7,000 IT staff show no wage premium, although about 70% of contributors believe there is one. A premium appears for people who *rose in rank* at Apache. [F]
-2. **Proof works best when the person who checks it is the person who decides.** Nearly every clear case here is someone hired by the project they worked on, or admitted by people who could read the result themselves. I found far less for "a stranger saw my portfolio".
-3. **For PhD entry, the letter matters more than the paper.** In the physics surveys, students rate publications as more important than faculty do. At one biomedical programme, letter-writers' ratings were linked to later output; grades, test scores and amount of earlier research were not. [F]
+1. **Contributing to open source does not by itself go with higher pay.** German data on about 7,000 IT staff show no wage premium, although about 70% of contributors believe there is one. At Apache, people who *rose in rank* earned up to 18% more, but able people may do both. [F]
+2. **Most cases found are people hired by the project they worked on, or admitted by people who could read the result themselves [G].** That may be because such firms publish these stories. Experiments in Batch 8 show that results checked by a third party also help with employers who do not know you.
+3. **For PhD entry, physics staff who were asked rate letters highly, and students overrate publications compared with staff.** No study found here compares letters with papers directly. At one biomedical programme, letter ratings tracked the later output of people *already admitted*; grades, test scores and amount of earlier research did not. [F]
 4. **Entry programmes are now lotteries with good odds of learning and poor odds of entry.** Google Summer of Code 2026 took 1,141 of about 15,245 applicants, 7.5%. [F]
 5. **AI has damaged the cheapest proof most.** Under 1% of pull requests (proposed code changes) that maintainers flagged as AI "slop" were merged. Merge rates for one-time contributors fell 18% against the expected trend. Mentors now look at months of history, not one submission. [F]
 6. **Most projects have not shut the door.** About 78-83% of written AI policies allow AI help, usually with disclosure. Closures are real but a minority. [F]
@@ -19,11 +19,11 @@ This extends Parts A2-A5 and B of `research/batches/08-proof-of-skill.md`. Corre
 | Question | Finding | Limits | Source |
 |---|---|---|---|
 | Does volunteer open source raise pay? | **No premium found**; about 70% of contributors think it helps | Observational; Germany; older data | [Applied Economics 2016](https://doi.org/10.1080/00036846.2016.1218427) `abstract`. The ~7,000 figure is from a 2010 paper, "Returns to Open Source Software Engagement", with the same result (OpenAlex record, no DOI) `abstract` |
-| Does *rank* in a project raise pay? | Apache rank linked to 13-27% higher wages (early version). The 2013 paper calls rank a credible signal | Able people may both rise and earn more. Range not confirmed in the final paper | [Hann et al. 2013](https://pubsonline.informs.org/doi/fpi/10.1287/isre.2013.0474) `search` |
+| Does *rank* in a project raise pay? | Apache rank linked to up to 18% higher wages (an early version said 13-27%) | Able people may both rise and earn more | [Hann et al. 2013](https://doi.org/10.1287/isre.2013.0474) `abstract` |
 | Do developers *act* as if it helps? | Job movers were about 16% more active while searching than people who moved for other reasons (22,900 developers) | Shows belief, not benefit | [Labour Economics 2025](https://doi.org/10.1016/j.labeco.2025.102800), figure via [ifo](https://ifo.de/publikationen/2024/working-paper/career-concerns-public-good-role-signaling-open-source-software-0) `search` |
 | Does a visible activity record move people? | After GitHub let users show private work in 2016, more active users moved to large firms about 5-5.7% more often | Mostly *employer* code, not hobby projects. Working paper | [NBER conference paper](https://conference.nber.org/conf_papers/f210039/f210039.pdf) `search` |
 | Stack Overflow and jobs | After a new job, reputation-earning activity fell 23.7%, other activity 7.4% | Shows motive, not that employers cared | [Management Science](https://doi.org/10.1287/mnsc.2018.3264) `abstract` |
-| Do mentoring programmes create lasting contributors? | Event entrants became core developers more often than matched others: 12.1% against 9.6%. Mentored entrants (739 from Summer of Code, 170 from LFX): 14.0%, but a median stay of 5.9 months | Says nothing about jobs. Only counts people with 3+ commits | [arXiv 2604.22120](https://arxiv.org/abs/2604.22120) `full` |
+| Do mentoring programmes create lasting contributors? | Event entrants became core developers more often than matched others: 12.1% against 9.6%. Mentored entrants (739 from Summer of Code, 170 from LFX) became core more often than other event entrants (14.0% against 10.6%) but left sooner (median 5.9 months against 9.8) | Says nothing about jobs. Only counts people with 3+ commits | [arXiv 2604.22120](https://arxiv.org/abs/2604.22120) `full` |
 | Undergraduate research and graduate entry | Matched students with 10+ hours a week over two or more terms were more likely to enter graduate training. **Just having "done research" was not enough** | Matching cannot remove ambition | [BioScience 2018](https://doi.org/10.1093/biosci/bix163) `abstract` |
 | Patents and pay | Patent grant: about 3% of a year's pay, temporary. Highly cited patent: 30% three years later | Finland, mostly employees; 2012 | [Returns to Inventors](https://doi.org/10.1162/rest_a_00269) `abstract` |
 | Licences and pay | Licensed workers earn 6-19% more than similar unlicensed workers across 44 countries | Partly because entry is limited | [NBER w35424, 2026](https://doi.org/10.3386/w35424) `abstract` |
@@ -67,7 +67,7 @@ I found no large survey showing that hiring managers *stopped* reading portfolio
 - **Backfired.** MIT said in May 2025 that it had no confidence in the data of a much-praised preprint by a doctoral student ([TechCrunch](https://techcrunch.com/2025/05/17/mit-disavows-doctoral-students-paper-on-ai-productivity-benefits)). A mentoring firm for high-schoolers drew criticism after one person was listed on 113 AI papers in a year ([news report](https://aitopics.org/doc/news:56E29FC2)). One count found 10,409 retracted paper-mill articles up to 2024 ([Scientometrics 2026](https://doi.org/10.1007/s11192-026-05751-6)) `abstract`. ProPublica found a market selling publication to school pupils; an Ivy League admissions officer called it a "fast-growing epidemic" ([2023](https://www.propublica.org/article/college-high-school-research-peer-review-publications)) `search`.
 
 ### Hardware built and measured
-- **Noticed (L3, one extreme case).** Sam Zeloof made a working chip in a garage in 2018. Atomic Semi, his company with chip designer Jim Keller, was founded in October 2022 ([Wikipedia](https://en.wikipedia.org/wiki/Sam_Zeloof)) and later raised $500m as Fab2 ([citybiz](https://www.citybiz.co/article/906156/fab2-raises-500m-to-build-compact-chipmaking-facilities/)) `search`.
+- **Noticed (L1: nobody says the chip was the reason).** Sam Zeloof made a working chip in a garage in 2018. Atomic Semi, his company with chip designer Jim Keller, was founded in October 2022 ([Wikipedia](https://en.wikipedia.org/wiki/Sam_Zeloof)) and later raised $500m as Fab2 ([citybiz](https://www.citybiz.co/article/906156/fab2-raises-500m-to-build-compact-chipmaking-facilities/)) `search`.
 - **Ordinary cases: not found.** Two searches for anyone hired because of a Tiny Tapeout chip or a home-built board returned nothing. One recent run had 237 designs ([Tiny Tapeout](https://tinytapeout.com/press/)) `search`. So the chip is a fair *exercise*, and its job value is **unproven**.
 - **Failures.** Efabless, which made Tiny Tapeout's chips, shut down in early 2025 with two runs unfinished ([Tom's Hardware](https://tomshardware.com/tech-industry/semiconductors/efabless-shuts-down-fate-of-tiny-tapeout-chip-production-projects-unclear)). The Hackaday Prize ended in 2023; its replacements offer $150 vouchers ([Hackaday](https://hackaday.com/2023/11/07/hackaday-prize-2023-ending-10-years-on-a-high-note)). `search`.
 
@@ -77,7 +77,7 @@ I found no large survey showing that hiring managers *stopped* reading portfolio
 - **Video.** I could not confirm anyone hired *because of* technical videos. Grant Sanderson worked at Khan Academy in 2015-16, but the sources credit a talent search, not his channel. No study was found for blogs or videos.
 
 ### Stack Overflow, patents, certificates
-- **Stack Overflow is finished as new proof.** About 710 new questions had been asked by 28 November 2026 that month, against 207,000 in March 2014 ([DataHub](https://datahub.io/blog/stack-overflow-collapse)) [F, `search`].
+- **Stack Overflow is finished as new proof.** 757 new questions were asked in November 2026 ([API count](https://fourweekmba.com/ai-stack-overflow-questions-fell-99-3-since-chatgpt-to-757/)), against 207,000 in March 2014 ([DataHub](https://datahub.io/blog/stack-overflow-collapse)) [F, `search`].
 - **Patents are easily faked as a signal.** Eight firms were likely selling UK *design registrations*, which nobody checks for novelty, to Indian academics as if they were patents ([2025 study](https://doi.org/10.1007/s40979-025-00185-8)) `abstract`. A US proxy suggests about 12% of individual inventors' patents were sold to large firms ([MPRA](https://mpra.ub.uni-muenchen.de/58838/1/MPRA_paper_58838.pdf)) [E, `search`].
 - **Licences work where law requires them.** Voluntary certificates are weak: 4% in the CodePath survey, and small gains in Batch 8.
 
@@ -121,7 +121,7 @@ Documented successes only, so this is a **best case**:
 
 | Person | From | To | Time |
 |---|---|---|---|
-| Keller Jordan | Muon, October 2024 | Job, December 2024 | About 2 months, after earlier public work |
+| Keller Jordan | Muon, October 2024 | Job, December 2024 | Under 2 months after Muon, but after an unknown longer period of earlier public work |
 | Hannah Cairo | Preprint, February 2025 | PhD, autumn 2025 | About 6 months, after graduate classes |
 | Bennet Fenner | Found Zed, 2023 | Job, April 2024 | 4-15 months |
 | Anish Kumar Sarangi | Summer of Code 2018 | Job, May 2020 | About 2 years |
@@ -135,15 +135,16 @@ Plan for one to two years of steady work, not one launch [G]. The undergraduate 
 |---|---|---|---|---|---|---|
 | Repeated patches to one project | Unknown; about 10-14% of persistent newcomers become core | $0; 6-18 months [G] | Its maintainers; firms built on it | L3 for jobs; L4 mixed for pay | High for one-off patches, low for a long record | **Best open route.** Choose a project whose owner hires |
 | Own open-source project | Tiny; unknown | $0; years | Users, large tech firms | L3 | Medium; stars are devalued | Long shot; upkeep is unpaid |
-| Summer of Code, LFX, Outreachy | 7.5% at Summer of Code | $0; months before applying | Mentors | L4 for staying, L3 for jobs | High at selection | Good if you already contribute |
-| Long research work with a supervisor who writes a letter | Unknown | 10+ h a week, a year | Admissions committees | L4 (matched) | Low | **Strongest for a PhD** |
+| Summer of Code, LFX, Outreachy | 7.5% at Summer of Code | $0; months before applying | Mentors | L4: more become core, but stays are shorter; L1 for jobs | High at selection | Good if you already contribute. 2027 applications: 15-30 March. Age 18 or over; students or open-source beginners, reportedly with under two years' experience, so check the rules |
+| Long research work with a supervisor who writes a letter | Unknown | 10+ h a week, a year | Admissions committees | L4 (matched; graduate training in general, not PhD entry alone) | Low | **Best-supported route to graduate study**; not compared with other routes |
 | Papers and preprints | 24-27% at top machine-learning venues | 6-18 months [G] | Labs, committees | L3 | High | Useful with a letter; weak alone; never pay to publish |
 | Research residencies | Applicant numbers unpublished | Paid, full time | The host lab | L2 | Unknown | Excellent if admitted |
-| Hardware built and measured | Unknown | About €370 (Batch 8); 7-9 months | Specialists | L3, one extreme case | Low | Unproven but hard to fake |
+| Hardware built and measured | Unknown | About €370 (Batch 8); 7-9 months | Specialists | L1 | Low | Unproven but hard to fake |
 | Technical blog | Unknown | $0; 1-2 years | Experts in a narrow topic | L3 | Medium [G] | Works as a *record of a result* |
 | Technical video | Unknown | 60-150 h each | Viewers | L1 | Medium [G] | Unproven for hiring |
 | Stack Overflow | Near zero now | - | Few | L4 on motive only | Severe | **Drop** |
 | Patent | ~12% sold to large firms [E] | High, varies | Own employer | L4 | Low | Poor for individuals |
+| Paid placement or apprenticeship (added after the attack) | Unknown | Paid | The host employer | L4, one US programme (LaunchCode, Batch 2); the apprenticeship part did most of the work | Unknown | **Worth seeking first**; it gives the experience that employers say is missing |
 | Licence | Set by the exam | Varies | Regulated employers | L4 | Low | Good only where required |
 | Voluntary certificate | High | Low | Few | L4, small gains | Medium | Supplement |
 | Freelance record | Unknown | Time and low early pay | Clients | L4 (Batch 8) | High in writing and translation | Good in growing niches |
@@ -162,6 +163,6 @@ Plan for one to two years of steady work, not one launch [G]. The undergraduate 
 
 | # | Prediction | Chance | Settles, source | Disproved if |
 |---|---|---|---|---|
-| 1 | Google reports fewer than 23,371 proposals for Summer of Code 2027 | 68% [G] | 2027-06-30, Google Open Source Blog | 23,371 or more. Void if not published |
-| 2 | NeurIPS 2027 reports more than 30,709 valid main-track submissions | 72% [G] | 2027-12-31, NeurIPS blog | 30,709 or fewer |
-| 3 | Stack Overflow gets fewer than 1,000 new questions in June 2027 | 90% [G] | 2027-07-31, Stack Exchange public data | 1,000 or more |
+| 1 | Google reports fewer than 23,371 proposals for Summer of Code 2027 | 68% [G]; leans on a cap of two that is not confirmed | 2027-06-30, Google Open Source Blog | 23,371 or more. Void if not published |
+| 2 | NeurIPS 2027 reports more than 30,709 valid main-track submissions | 76% [G] | 2027-12-31, NeurIPS blog | 30,709 or fewer |
+| 3 | Stack Overflow gets fewer than 400 new questions in June 2027 (replaces "fewer than 1,000", which was already true) | 60% [G] | 2027-07-31, Stack Exchange public data | 400 or more |

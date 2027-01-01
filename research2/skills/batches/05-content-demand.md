@@ -4,11 +4,11 @@ Written 2027-01-01. Labels and marks follow `METHOD.md`: [F] reported fact, [E] 
 
 ## Short version
 1. **No topic here is shown to be unmet demand.** Not one passed all three tests. This is desk research: YouTube could not be opened. `tests/YOUTUBE-RULES.md` holds a test fixed in advance.
-2. **The closest case is worked electricity lessons in Spanish.** On one channel, lessons made because viewers asked for them averaged 2.8 times the views of its curiosity videos [F]. Nobody checked how good the rival videos were.
-3. **Advanced topics have real but small audiences.** A beginner power electronics course has about 140,000 sign-ups. An advanced one in the same field has 4,600 [F].
+2. **The closest case is worked electricity lessons in Spanish.** On one channel, lessons averaged 2.8 times the views of curiosity videos [F]. But most lessons came after the channel had 70,000 subscribers and during remote teaching, and the channel's owners wrote the study. So it does not show that lessons are 2.8 times as wanted.
+3. **Advanced topics have real but small audiences.** A beginner power electronics course has about 140,000 sign-ups. An advanced one in the same field has 4,600 [E: one platform, undated pages, courses of different ages].
 4. **"Translate good lectures" is a weaker gap than it sounds.** India's NPTEL reports 49,876 translated hours, and YouTube now dubs videos by itself in 27 languages [F].
 5. **Expect little money.** In one company's data, small channels typically earned $88 in their first full month of adverts and $32 in the sixth [F].
-6. **AI is taking simple question-and-answer traffic first.** Stack Overflow fell from 207,000 questions in its best month to 840 in October 2026 [F]. The drop began before ChatGPT.
+6. **AI is taking simple question-and-answer traffic first.** Stack Overflow fell from 207,000 questions in its best month to 757 in November 2026 [F]. The drop began before ChatGPT.
 7. **Video can help you get noticed, but the evidence is thin.** One good experiment found that a personal video résumé raised callbacks by about 10 points. It did not test YouTube channels.
 
 ## 1. Evidence for the three tests
@@ -80,7 +80,7 @@ Source: [summary of TubeStats](https://collect.readwriterespond.com/%F0%9F%93%91
 - *Group C:* at least eight educational channels or course providers that stopped, paused for over a year, closed, or said the money did not work.
 - At least half must be failures, stalls or endings. Cases stay in even if nothing is found.
 
-**Result:** 18 cases could be traced, and 11 of those are endings or failures. Nine of the ten contest winners could not be traced after winning. No source gave any channel's **upload count before its first big success**. All sources are `search` unless marked.
+**Result:** 18 cases could be traced, and 11 of those are endings or failures. **The rule required at least half, so that share is not a finding.** Nine of the ten contest winners could not be traced after winning. No source gave any channel's **upload count before its first big success**. All sources are `search` unless marked.
 
 | Case | What happened | What it suggests |
 |---|---|---|
@@ -127,9 +127,9 @@ Levels follow `METHOD.md`: L1 someone claims it, L2 an employer or school says i
 
 | Case | Level | Detail |
 |---|---|---|
-| Video résumé experiment, Québec | **L4** | Applications to 2,021 firms. Callbacks rose from 45% to 55.3%, and from 19.9% to 27.4% for applicants who showed a wheelchair ([IZA](https://newsroom.iza.org/en/archive/research/video-resumes-increase-callback-rates), [paper 2023](https://www.iza.org/publications/dp/13656)) [F], `search`. A private link, not a channel. The authors warn that the novelty may fade |
-| Jacek Kubicki, home robots | L3 | Says one YouTube video led to a job at Hugging Face ([LinkedIn](https://lu.linkedin.com/in/jacekkubicki)), `search`. He had shared projects for about ten years |
-| Vsauce2 team | L2-L3 | Hired to run another channel. Proof of video skill, not of science skill |
+| Video résumé experiment, Québec | **L4** | Applications to 2,021 firms. Callbacks rose by more than 10 points (reported as 45% to 55.3%), and from 19.9% to 27.4% for applicants who showed a wheelchair ([IZA](https://newsroom.iza.org/en/archive/research/video-resumes-increase-callback-rates), [paper 2023](https://www.iza.org/publications/dp/13656)) [F], `search`. A private link, not a channel. The authors warn that the novelty may fade |
+| Jacek Kubicki, home robots | L3 | Says one YouTube video led to a job at Hugging Face ([LinkedIn](https://lu.linkedin.com/in/jacekkubicki)), `search`. He had shared projects for about ten years, and says the video had about 350,000 views, which is far from typical |
+| Vsauce2 team | L2 | Hired to run another channel. Proof of video skill, not of science skill |
 | Breakthrough Junior Challenge | L2 | One winner a year, $400,000 in education awards shared with a teacher, over 2,500 applicants ([April 2026](https://breakthroughjuniorchallenge.org/news/51)) [F], `search`. School-age only |
 | MIT maker portfolio | L2 for projects | Accepts project evidence. [No evidence found](https://www.collegetransitions.com/blog/do-i-need-a-maker-portfolio/) that a channel helps admission |
 | Brian Douglas, Sam Zeloof | L1 | Good videos and good posts. No source says one caused the other |
@@ -165,8 +165,9 @@ Career-reality videos, sponsor-free comparisons and low-data lessons were on the
 
 1. **Hours 1-3.** Run `tests/YOUTUBE-RULES.md` on your topic by hand. Watch the top five videos. Write down one question they all fail to answer. If you cannot find one, stop.
 2. **Hours 4-16.** Make four plain videos of 5-12 minutes. Two on the gap, two on a popular neighbouring topic, with the same effort. Each solves one problem. At least one shows a real measurement or a real failure.
-3. **Hours 17-20.** Post one a week. Share each once, in one place where such questions are asked, if its rules allow.
-4. **Judge 30 days after the last one.**
+   These are rough test clips of about 3 hours each. A polished explainer takes 60-150 hours.
+3. **Hours 17-20.** Post one a week, taking gap and popular topics in turn. Share each once, in one place where such questions are asked, if its rules allow.
+4. **Judge each video on its own first 30 days.** Two against two can flip by luck, so treat the result as a hint.
 
 **Carry on only if all three hold:**
 - the two gap videos together get more views from YouTube search than the two popular-topic videos;
@@ -188,6 +189,6 @@ Career-reality videos, sponsor-free comparisons and low-data lessons were on the
 ## 9. Candidate predictions
 | Claim | Chance | Settles | Source | Wrong if |
 |---|---|---|---|---|
-| Stack Overflow gets fewer than 840 new questions in October 2027 | 85% [G] | November 2027 | Stack Exchange public data, same count as DataHub | 840 or more |
-| Chegg's Q1 2027 sales are below $63.3m | 90% [G] | May 2027 | Company results | $63.3m or more. Void if sold or not reported |
-| If the YouTube test is run as written, five or fewer of the 18 candidates score "unmet" | 85% [G] | When run, by 31 December 2027 | `tests/YOUTUBE-RULES.md` | Six or more. Void if the test is thrown out by its own rules |
+| **Withdrawn after the attack** (already true in November 2026): Stack Overflow gets fewer than 840 new questions in October 2027 | - | November 2027 | Stack Exchange public data, same count as DataHub | 840 or more |
+| **Withdrawn after the attack** (in practice already decided by the company's guidance): Chegg's Q1 2027 sales are below $63.3m | - | May 2027 | Company results | $63.3m or more. Void if sold or not reported |
+| If the YouTube test is run as written, five or fewer of the 18 candidates score "unmet" | 75% [G] (was 85%) | When run, by 31 December 2027 | `tests/YOUTUBE-RULES.md` | Six or more. Void if the test is thrown out by its own rules |
