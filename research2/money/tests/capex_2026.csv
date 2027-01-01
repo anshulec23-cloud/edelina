@@ -1,0 +1,85 @@
+sic,industry,firms,capex_2025_musd,capex_2026_musd,growth_pct,growth_without_big5_pct,growth_without_largest_pct,median_firm_growth_pct,share_of_firms_raising,largest_firm,biggest_adders
+3721,Aircraft,5,2135,3489,63.4,63.4,202.1,227.4,1.0,BOEING CO,"BOEING CO; Joby Aviation, Inc.; AeroVironment Inc; BETA Technologies, Inc."
+7372,Services-Prepackaged Software,41,49465,125608,153.9,182.3,129.1,13.3,0.63,ORACLE CORP,"ORACLE CORP; MICROSOFT CORP; CoreWeave, Inc.; CrowdStrike Holdings, Inc."
+1000,Metal Mining,5,1973,3484,76.6,76.6,96.6,97.7,1.0,SOUTHERN COPPER CORP/,"LITHIUM AMERICAS CORP.; SOUTHERN COPPER CORP/; MP Materials Corp. / DE; USA Rare Earth, Inc."
+3576,Computer Communications Equipment,6,468,772,65.1,65.1,86.7,27.0,0.5,"CISCO SYSTEMS, INC.","CISCO SYSTEMS, INC.; Arista Networks, Inc.; F5, INC.; EXTREME NETWORKS INC"
+7370,"Services-Computer Programming, Data Processing, Etc.",18,112894,216129,91.4,13.2,70.7,17.7,0.72,Alphabet Inc.,"Alphabet Inc.; Meta Platforms, Inc.; Trade Desk, Inc.; PINTEREST, INC."
+3812,"Search, Detection, Navigation, Guidance, Aeronautical Sys",6,1394,1713,22.9,22.9,54.8,32.7,0.83,NORTHROP GRUMMAN CORP /DE/,"GARMIN LTD; L3HARRIS TECHNOLOGIES, INC. /DE/; Intuitive Machines, Inc.; TELEDYNE TECHNOLOGIES INC"
+3672,Printed Circuit Boards,8,1093,2249,105.8,105.8,50.2,48.2,0.88,CELESTICA INC,CELESTICA INC; FLEX LTD.; SANMINA CORP; JABIL INC
+7373,Services-Computer Integrated Systems Design,14,671,913,36.0,36.0,37.7,33.8,0.79,"Kyndryl Holdings, Inc.","Kyndryl Holdings, Inc.; Aurora Innovation, Inc.; Leidos Holdings, Inc.; Waystar Holding Corp."
+2911,Petroleum Refining,9,16468,18584,12.8,12.8,36.2,38.5,1.0,CHEVRON CORP,Marathon Petroleum Corp; CHEVRON CORP; PBF Holding Co LLC; PBF Energy Inc.
+5810,Retail-Eating & Drinking Places,5,2213,1366,-38.3,-38.3,31.4,26.2,0.6,STARBUCKS CORP,"Shake Shack Inc.; Dutch Bros Inc.; Black Rock Coffee Bar, Inc.; Wendy's Co"
+5651,Retail-Family Clothing Stores,9,2879,3543,23.1,23.1,31.0,15.6,0.78,TJX COMPANIES INC /DE/,"TJX COMPANIES INC /DE/; URBAN OUTFITTERS INC; GAP INC; ROSS STORES, INC."
+1600,Heavy Construction Other Than Bldg Const - Contractors,8,412,543,31.7,31.7,29.7,27.7,0.88,"Construction Partners, Inc.","STERLING INFRASTRUCTURE, INC.; Construction Partners, Inc.; JACOBS SOLUTIONS INC.; KBR, INC."
+1389,"Oil & Gas Field Services, NEC",14,3642,4472,22.8,22.8,29.2,8.2,0.57,SLB LIMITED/NV,Liberty Energy Inc.; WaterBridge Infrastructure LLC; SLB LIMITED/NV; ProPetro Holding Corp.
+8071,Services-Medical Laboratories,8,997,1224,22.8,22.8,28.4,21.7,0.75,QUEST DIAGNOSTICS INC,"LABCORP HOLDINGS INC.; Natera, Inc.; QUEST DIAGNOSTICS INC; RadNet, Inc."
+4813,Telephone Communications (No Radiotelephone),8,17849,20452,14.6,14.6,27.1,7.1,0.62,AT&T INC.,"AT&T INC.; Uniti Group Inc.; TELEPHONE & DATA SYSTEMS INC /DE/; ATN International, Inc."
+5331,Retail-Variety Stores,9,25693,31467,22.5,22.5,25.2,21.4,0.89,Walmart Inc.,Walmart Inc.; TARGET CORP; COSTCO WHOLESALE CORP /NEW; DOLLAR GENERAL CORP
+3490,Miscellaneous Fabricated Metal Products,5,215,264,22.9,22.9,23.3,32.9,0.8,Parker-Hannifin Corp,"Parker-Hannifin Corp; WATTS WATER TECHNOLOGIES INC; Mueller Water Products, Inc.; HELIOS TECHNOLOGIES, INC."
+3561,Pumps & Pumping Equipment,5,452,517,14.3,14.3,22.0,12.1,1.0,Xylem Inc.,IDEX CORP /DE/; Xylem Inc.; GRACO INC; FLOWSERVE CORP
+4931,Electric & Other Services Combined,17,28366,34704,22.3,22.3,21.8,24.6,0.94,XCEL ENERGY INC,XCEL ENERGY INC; NISOURCE INC.; PUBLIC SERVICE CO OF COLORADO; PG&E Corp
+7389,"Services-Business Services, NEC",37,7889,9389,19.0,19.0,21.1,5.7,0.62,FISERV INC,AKAMAI TECHNOLOGIES INC; MERCADOLIBRE INC; Mastercard Inc; GLOBAL PAYMENTS INC
+8200,Services-Educational Services,9,292,402,37.9,37.9,20.7,15.0,0.67,UNIVERSAL TECHNICAL INSTITUTE INC,"UNIVERSAL TECHNICAL INSTITUTE INC; LAUREATE EDUCATION, INC.; Covista Inc.; Graham Holdings Co"
+5411,Retail-Grocery Stores,9,6043,7241,19.8,19.8,20.4,19.2,0.56,KROGER CO,"PUBLIX SUPER MARKETS INC; KROGER CO; Sprouts Farmers Market, Inc.; Natural Grocers by Vitamin Cottage, Inc."
+4922,Natural Gas Transmission,14,17306,21031,21.5,21.5,19.4,30.7,0.64,Energy Transfer LP,"WILLIAMS COMPANIES, INC.; Energy Transfer LP; Targa Resources Corp.; KINDER MORGAN, INC."
+3826,Laboratory Analytical Instruments,8,873,912,4.5,4.5,18.6,9.7,0.62,"AGILENT TECHNOLOGIES, INC.","WATERS CORP /DE/; ILLUMINA, INC.; Avantor, Inc.; METTLER TOLEDO INTERNATIONAL INC/"
+4923,Natural Gas Transmisison & Distribution,6,5810,6798,17.0,17.0,16.9,13.9,1.0,NextDecade Corp,"NextDecade Corp; ONEOK INC /NEW/; Southwest Gas Holdings, Inc.; CHESAPEAKE UTILITIES CORP"
+3674,Semiconductors & Related Devices,45,36332,50147,38.0,38.0,16.9,23.3,0.62,MICRON TECHNOLOGY INC,"MICRON TECHNOLOGY INC; NVIDIA CORP; ADVANCED MICRO DEVICES INC; AMKOR TECHNOLOGY, INC."
+3829,"Measuring & Controlling Devices, NEC",5,1267,1504,18.7,18.7,16.5,19.2,0.8,THERMO FISHER SCIENTIFIC INC.,"THERMO FISHER SCIENTIFIC INC.; ROCKWELL AUTOMATION, INC; Mirion Technologies, Inc.; TRIMBLE INC."
+1311,Crude Petroleum & Natural Gas,41,28099,31248,11.2,11.2,15.4,15.2,0.73,OCCIDENTAL PETROLEUM CORP /DE/,"DEVON ENERGY CORP/DE; Diamondback Energy, Inc.; Crescent Energy Co; COMSTOCK RESOURCES INC"
+4924,Natural Gas Distribution,13,19108,21548,12.8,12.8,15.3,17.1,0.85,"Venture Global, Inc.","Venture Global, Inc.; ATMOS ENERGY CORP; Cheniere Energy Partners, L.P.; Cheniere Energy, Inc."
+4911,Electric Services,29,28525,32749,14.8,14.8,15.2,21.0,0.76,EDISON INTERNATIONAL,Constellation Energy Corp; EDISON INTERNATIONAL; Vistra Corp.; IDACORP INC
+7374,Services-Computer Processing & Data Preparation,14,1076,3023,181.0,181.0,14.9,10.9,0.64,Applied Digital Corp.,"Applied Digital Corp.; Workday, Inc.; DXC Technology Co; Verisk Analytics, Inc."
+2836,"Biological Products, (No Diagnostic Substances)",11,1981,2690,35.8,35.8,14.9,-2.4,0.45,AMGEN INC,"AMGEN INC; GILEAD SCIENCES, INC.; BIOGEN INC.; Twist Bioscience Corp"
+3714,Motor Vehicle Parts & Accessories,19,2508,2914,16.2,16.2,14.2,10.0,0.53,LEAR CORP,DANA Inc; Dauch Corp; LEAR CORP; BORGWARNER INC
+4512,"Air Transportation, Scheduled",9,9674,11511,19.0,19.0,11.7,-20.1,0.44,"United Airlines Holdings, Inc.","United Airlines Holdings, Inc.; American Airlines Group Inc.; SOUTHWEST AIRLINES CO; SKYWEST INC"
+4833,Television Broadcasting Stations,7,530,597,12.7,12.7,11.0,8.7,0.57,"NEXSTAR MEDIA GROUP, INC.","Liberty Media Corp; NEXSTAR MEDIA GROUP, INC.; Fox Corp; GRAY MEDIA, INC"
+3823,"Industrial Instruments For Measurement, Display, and Control",7,1232,1254,1.8,1.8,10.3,7.8,0.57,DANAHER CORP /DE/,"MKS INC; AMETEK INC/; Fortive Corp; Keysight Technologies, Inc."
+3760,Guided Missiles & Space Vehicles & Parts,5,1481,1591,7.4,7.4,9.5,6.9,0.6,LOCKHEED MARTIN CORP,"LOCKHEED MARTIN CORP; Firefly Aerospace Inc.; Voyager Technologies, Inc./TX; KRATOS DEFENSE & SECURITY SOLUTIONS, INC."
+7200,Services-Personal Services,5,435,461,6.0,6.0,8.0,18.5,0.8,SERVICE CORP INTERNATIONAL,SERVICE CORP INTERNATIONAL; H&R BLOCK INC; YELP INC; CARRIAGE SERVICES INC
+3569,"General Industrial Machinery & Equipment, NEC",5,171,175,2.0,2.0,7.9,-6.4,0.4,REGAL REXNORD CORP,"ESAB Corp; Ouster, Inc.; REGAL REXNORD CORP; NORDSON CORP"
+3842,"Orthopedic, Prosthetic & Surgical Appliances & Supplies",7,1130,1136,0.6,0.6,7.3,-5.6,0.43,INTUITIVE SURGICAL INC,"ALIGN TECHNOLOGY INC; Edwards Lifesciences Corp; ZIMMER BIOMET HOLDINGS, INC.; Enovis CORP"
+5961,Retail-Catalog & Mail-Order Houses,8,93515,176968,89.2,6.6,6.6,18.3,1.0,AMAZON COM INC,"AMAZON COM INC; Wayfair Inc.; Chewy, Inc.; Pattern Group Inc."
+1623,"Water, Sewer, Pipeline, Comm & Power Line Construction",5,569,685,20.4,20.4,5.2,27.2,0.8,MASTEC INC,MASTEC INC; MYR GROUP INC.; PREFORMED LINE PRODUCTS CO; DYCOM INDUSTRIES INC
+3711,Motor Vehicles & Passenger Car Bodies,8,20716,28310,36.7,36.7,4.9,6.1,0.5,"Tesla, Inc.","Tesla, Inc.; FORD MOTOR CO; Lucid Group, Inc.; FEDERAL SIGNAL CORP /DE/"
+4841,Cable & Other Pay Television Services,10,27920,29291,4.9,4.9,4.8,4.6,0.9,"CHARTER COMMUNICATIONS, INC. /MO/","CHARTER COMMUNICATIONS, INC. /MO/; CCO HOLDINGS LLC; COMCAST CORP; Liberty Global Ltd."
+5990,"Retail-Retail Stores, NEC",6,591,599,1.3,1.3,4.8,-7.3,0.33,"Ulta Beauty, Inc.","Sally Beauty Holdings, Inc.; Petco Health & Wellness Company, Inc.; 1 800 FLOWERS COM INC; Leslie's, Inc."
+5812,Retail-Eating  Places,29,5952,6204,4.2,4.2,4.3,4.1,0.59,MCDONALDS CORP,"CHIPOTLE MEXICAN GRILL INC; MCDONALDS CORP; Yum China Holdings, Inc.; YUM BRANDS INC"
+2834,Pharmaceutical Preparations,34,20165,23683,17.4,17.4,2.5,-0.9,0.5,ELI LILLY & Co,"ELI LILLY & Co; JOHNSON & JOHNSON; REGENERON PHARMACEUTICALS, INC.; Vireo Growth Inc."
+3585,Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip,5,842,944,12.1,12.1,2.2,34.1,0.8,CARRIER GLOBAL Corp,"CARRIER GLOBAL Corp; LENNOX INTERNATIONAL INC; MODEXUS SOLUTIONS, INC.; AAON, INC."
+1531,Operative Builders,13,498,515,3.4,3.4,1.0,-6.1,0.38,HORTON D R INC /DE/,"Toll Brothers, Inc.; HORTON D R INC /DE/; Everus Construction Group, Inc.; NVR INC"
+3841,Surgical & Medical Instruments & Apparatus,25,3905,3950,1.2,1.2,0.1,-1.8,0.48,3M CO,STRYKER CORP; INSULET CORP; 3M CO; Medline Inc.
+5122,"Wholesale-Drugs, Proprietaries & Druggists' Sundries",5,829,916,10.6,10.6,-1.2,22.2,0.6,"Cencora, Inc.","Cencora, Inc.; CARDINAL HEALTH INC; NU SKIN ENTERPRISES, INC.; HERBALIFE LTD."
+0100,Agricultural Production-Crops,6,613,595,-2.9,-2.9,-1.2,-7.4,0.33,"Corteva, Inc.","DEL MONTE CORP; Verano Holdings Corp.; Green Thumb Industries Inc.; iANTHUS CAPITAL HOLDINGS, INC."
+2621,Paper Mills,5,1594,2034,27.6,27.6,-2.3,-6.3,0.4,INTERNATIONAL PAPER CO /NEW/,"INTERNATIONAL PAPER CO /NEW/; Sylvamo Corp; Mativ Holdings, Inc.; Magnera Corp"
+3533,Oil & Gas Field Machinery & Equipment,10,2128,3064,44.0,44.0,-3.1,0.3,0.5,"Solaris Energy Infrastructure, Inc.","Solaris Energy Infrastructure, Inc.; Hyperscale Data, Inc.; DNOW Inc.; Baker Hughes Co"
+3620,Electrical Industrial Apparatus,6,285,468,64.4,64.4,-5.6,18.5,0.67,Bloom Energy Corp,"Bloom Energy Corp; Woodward, Inc.; GRAFTECH INTERNATIONAL LTD; Forgent Power Solutions, Inc."
+3690,"Miscellaneous Electrical Machinery, Equipment & Supplies",7,316,385,21.6,21.6,-5.8,-20.6,0.43,"Energy Vault Holdings, Inc.","Energy Vault Holdings, Inc.; Eos Energy Enterprises, Inc.; Spectrum Brands Holdings, Inc.; QuantumScape Corp"
+2080,Beverages,7,4845,4371,-9.8,-9.8,-6.7,-13.6,0.29,PEPSICO INC,"Keurig Dr Pepper Inc.; Primo Brands Corp; BROWN FORMAN CORP; CONSTELLATION BRANDS, INC."
+2860,Industrial Organic Chemicals,11,3010,2309,-23.3,-23.3,-7.3,-8.9,0.45,LyondellBasell Industries N.V.,"SENSIENT TECHNOLOGIES CORP; INTERNATIONAL FLAVORS & FRAGRANCES INC; NEWMARKET CORP; Gevo, Inc."
+2320,"Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",5,361,376,4.0,4.0,-8.2,5.5,0.8,PVH CORP. /DE/,"PVH CORP. /DE/; V F CORP; CINTAS CORP; Kontoor Brands, Inc."
+7011,Hotels & Motels,18,5104,4633,-9.2,-9.2,-9.1,-14.9,0.33,LAS VEGAS SANDS CORP,"Red Rock Resorts, Inc.; WYNN RESORTS LTD; BOYD GAMING CORP; Park Hotels & Resorts Inc."
+5500,Retail-Auto Dealers & Gasoline Stations,11,2488,2421,-2.7,-2.7,-9.2,-9.3,0.27,CASEYS GENERAL STORES INC,"CASEYS GENERAL STORES INC; CARVANA CO.; Murphy USA Inc.; OPENLANE, Inc."
+1381,Drilling Oil & Gas Wells,9,2586,2501,-3.3,-3.3,-9.8,-8.1,0.33,Noble Corp plc,Borr Drilling Ltd; Noble Corp plc; Valaris Ltd; Transocean Ltd.
+8062,"Services-General Medical & Surgical Hospitals, NEC",5,5142,5214,1.4,1.4,-10.7,-5.5,0.2,"HCA Healthcare, Inc.","HCA Healthcare, Inc.; COMMUNITY HEALTH SYSTEMS INC; Surgery Partners, Inc.; UNIVERSAL HEALTH SERVICES INC"
+2000,Food and Kindred Products,8,1310,1326,1.2,1.2,-11.7,-15.7,0.38,"Mondelez International, Inc.","Mondelez International, Inc.; Vital Farms, Inc.; Simply Good Foods Co; HAIN CELESTIAL GROUP INC"
+4400,Water Transportation,6,11709,10832,-7.5,-7.5,-13.0,-5.7,0.5,ROYAL CARIBBEAN CRUISES LTD,ROYAL CARIBBEAN CRUISES LTD; Carnival Corp Ltd.; TIDEWATER INC; KIRBY CORP
+7900,Services-Amusement & Recreation Services,6,1405,1400,-0.3,-0.3,-13.9,-22.8,0.33,"Live Nation Entertainment, Inc.","Venu Holding Corp; Live Nation Entertainment, Inc.; Lucky Strike Entertainment Corp; Accel Entertainment, Inc."
+5150,Wholesale-Farm Product Raw Materials,5,1154,877,-23.9,-23.9,-14.0,15.2,0.6,CHS INC,"Andersons, Inc.; UNIVERSAL CORP /VA/; PYXUS INTERNATIONAL, INC.; SEABOARD CORP /DE/"
+2800,Chemicals & Allied Products,8,794,786,-1.0,-1.0,-15.6,9.7,0.62,Solstice Advanced Materials Inc.,Solstice Advanced Materials Inc.; Ecovyst Inc.; Perimeter Group Inc.; INNOSPEC INC.
+3580,Refrigeration & Service Industry Machinery,5,96,92,-3.8,-3.8,-15.9,-11.6,0.4,"Hayward Holdings, Inc.","Hayward Holdings, Inc.; STANDEX INTERNATIONAL CORP/DE/; TENNANT CO; MIDDLEBY Corp"
+4610,Pipe Lines (No Natural Gas),6,2802,3618,29.1,29.1,-16.7,-17.8,0.33,MPLX LP,"MPLX LP; HF Sinclair Corp; Delek Logistics Partners, LP; GENESIS ENERGY LP"
+3312,"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",7,3863,2886,-25.3,-25.3,-17.5,-16.8,0.43,NUCOR CORP,"COMMERCIAL METALS Co; CARPENTER TECHNOLOGY CORP; SunCoke Energy, Inc.; TITAN INTERNATIONAL INC"
+2300,Apparel & Other Finishd Prods of  Fabrics & Similar Matl,6,841,712,-15.3,-15.3,-17.6,-13.1,0.0,lululemon athletica inc.,G III APPAREL GROUP LTD /DE/; COLUMBIA SPORTSWEAR CO; LEVI STRAUSS & CO; CARTERS INC
+2821,"Plastic Materials, Synth Resins & Nonvulcan Elastomers",9,1410,1099,-22.1,-22.1,-18.0,-6.9,0.44,EASTMAN CHEMICAL CO,"PureCycle Technologies, Inc.; HEXCEL CORP /DE/; DuPont de Nemours, Inc.; AVIENT CORP"
+1400,Mining & Quarrying of  Nonmetallic Minerals (No Fuels),7,1626,1469,-9.6,-9.6,-18.7,11.2,0.71,Vulcan Materials CO,"Vulcan Materials CO; COMPASS MINERALS INTERNATIONAL INC; UNITED STATES LIME & MINERALS INC; Intrepid Potash, Inc."
+4700,Transportation Services,9,2032,1787,-12.0,-12.0,-19.6,-5.5,0.33,"Expedia Group, Inc.","Expedia Group, Inc.; Global Business Travel Group, Inc.; Booking Holdings Inc.; RXO, Inc."
+4941,Water Supply,5,2324,2601,11.9,11.9,-20.9,-2.3,0.4,"American Water Works Company, Inc.","American Water Works Company, Inc.; ARTESIAN RESOURCES CORP; YORK WATER CO; AMERICAN STATES WATER CO"
+4412,Deep Sea Foreign Transportation of  Freight,6,472,429,-9.0,-9.0,-22.7,-41.1,0.33,Navios Maritime Partners L.P.,Star Bulk Carriers Corp.; Navios Maritime Partners L.P.; Euroholdings Ltd.; SEACOR Marine Holdings Inc.
+7363,Services-Help Supply Services,6,195,155,-20.6,-20.6,-24.8,-9.7,0.33,"TTEC Holdings, Inc.","INSPERITY, INC.; TTEC Holdings, Inc.; AMN HEALTHCARE SERVICES INC; Everforth Inc"
+8742,Services-Management Consulting Services,5,207,164,-20.5,-20.5,-24.9,-9.9,0.2,Genpact LTD,"Booz Allen Hamilton Holding Corp; ICF International, Inc.; Genpact LTD; TSS, Inc."
+2844,"Perfumes, Cosmetics & Other Toilet Preparations",7,988,847,-14.3,-14.3,-25.7,-22.5,0.14,COLGATE PALMOLIVE CO,"COLGATE PALMOLIVE CO; COTY INC.; EDGEWELL PERSONAL CARE Co; e.l.f. Beauty, Inc."
+3089,"Plastics Products, NEC",5,680,536,-21.2,-21.2,-30.7,4.6,0.6,"APTARGROUP, INC.","APTARGROUP, INC.; Latham Group, Inc.; ARMSTRONG WORLD INDUSTRIES INC; NEWELL BRANDS INC."
+4213,Trucking (No Local),11,3087,2197,-28.8,-28.8,-35.4,-33.6,0.18,Knight-Swift Transportation Holdings Inc.,"WERNER ENTERPRISES INC; PAMT CORP; HEARTLAND EXPRESS INC; Schneider National, Inc."
+2810,Industrial Inorganic Chemicals,6,9748,7877,-19.2,-19.2,-37.7,4.6,0.5,LINDE PLC,"LINDE PLC; LSB INDUSTRIES, INC.; VALHI INC /DE/; MINERALS TECHNOLOGIES INC"
+4899,"Communications Services, NEC",6,1740,1706,-1.9,-1.9,-48.5,12.8,0.67,"AST SpaceMobile, Inc.","AST SpaceMobile, Inc.; Gogo Inc.; Iridium Communications Inc.; Spire Global, Inc."

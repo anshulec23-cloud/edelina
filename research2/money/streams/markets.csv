@@ -1,0 +1,28 @@
+market,status,V,C,G,O,I,ai_dependence,qualifying_pair,payers,basis
+"Defence electronics, munitions and drones",qualifies,2,1,2,2,2,low,V+G,investors; governments,"V about +19% for nine months without Blue Origin (closed 7 Dec), 2.2x with giant rounds capped; G US equipment orders +31%, Germany +29%; O mostly repeats G, so not a separate payer. US contracts fiscal 2026: missiles and space +44%, radar and navigation +28%, ammunition -8% (full)"
+Advanced packaging and chip equipment,qualifies,2,2,1,2,?,high,V+C,investors; chip makers,"V chips +42% in Q3; C Amkor +162%, equipment sales +45%; O Besi +96% comes from chip makers, so it is the same payer as C"
+Photonics and optical links,qualifies,2,2,?,2,?,high,V+C,investors; makers,V +69%; C Coherent and Lumentum several-fold; O Ciena backlog +95% on the accounting measure
+Space launch and satellites,qualifies,2,?,1,2,?,part,V+O,investors; customers,"V 2.6x with giant rounds capped; O Rocket Lab +226%, Firefly about +30%, Viasat and Planet under +8%"
+Energy storage,qualifies,2,0,?,2,?,part,V+O,investors; battery buyers,"V +93%, about +10% without the top three deals; O Fluence +68%; US utility batteries installed +48.6% in the year to Sept 2026; battery factories falling 27%"
+Gas turbines and large engines,qualifies,?,2,?,2,?,part,C+O,makers; power buyers,"C GE Vernova +136%, whole firm; O its Power orders +178% in Q3, 122 GW under contract of which 64 GW firm. SoftBank cancelled reservations in Nov 2026"
+Aircraft engines and repair,qualifies,?,2,?,2,?,low,C+O,makers; airlines,"C GE Aerospace +19%, MTU +37% in H1; O GE Aerospace +20%"
+Circuit boards and contract electronics,qualifies,?,2,?,2,?,high,C+O,makers; customers,"Added after the attack. C +106%, +50% without the largest firm; O TTM only: book-to-bill 2.13, 90-day backlog doubled"
+Power grid equipment and building,one chain of money,1,2,1,2,2,part,,utilities in both C and O,"C 29 regulated US utilities, duplicates removed: $49.6bn, +16%, power plants included; Duke, Southern, NextEra and others missing; O four builders +78%, mostly from utilities"
+Data-centre power and cooling trades,one chain of money,2,2,1,2,1,high,,data-centre owners in both C and O,"C is the customers' spending (five firms, about doubled); O four trades firms +58%, Comfort Systems +90%"
+Shipbuilding and sea drones,one chain of money,1,?,2,2,?,low,,governments in both G and O,"G US shipbuilding contracts +33% in fiscal 2026 (tests/gov_contracts.csv, full); O from the same governments; venture growth not found"
+Drug manufacturing and sterile filling,near miss,?,1,1,1,0,low,,drug makers in both C and O,"C +17% but +3% without Lilly; O SKAN backlog +14.5% on the year, Stevanato engineering sales -12%; drug-development venture money no longer counted"
+Mining and ore processing,near miss,1,1,1,2,1,low,,,One grade 2 only. US listed miners' capex rose 77% but that is five firms
+Nuclear fission and fuel,near miss,2,?,1,1,1,part,,,One grade 2 only; venture figure disputed; firm orders still thin
+Water works,near miss,?,2,1,1,0,low,,,One grade 2 only
+Robotics,near miss,2,?,?,0,?,high,,,One grade 2; warehouse automation orders falling
+Cybersecurity,near miss,2,?,0,?,0,part,,,One grade 2; US civilian budget cut
+Quantum computing,near miss,2,?,?,?,?,low,,,One grade 2; trackers disagree
+Medical laboratories,near miss,1,2,?,?,?,low,,,One grade 2 from eight US firms; sales up 19% at the middle firm
+LNG plants,near miss,?,0,?,2,?,low,,,Approvals fell by half in the US
+Food processing plant,near miss,0,0,?,2,?,low,,,"Orders up, buyers' spending down"
+Insurance technology,near miss,2,?,?,?,?,high,,,"One grade 2, and Q3 fell sharply"
+Gas pipelines and compression,near miss,?,2,?,?,?,part,,,"Added after the attack. C +22%, middle firm +31%; orders not checked"
+Fusion,near miss,2,?,?,?,?,low [G],,,Added after the attack. One grade 2 in the stream files
+Self-driving,near miss,2,?,?,?,?,high [G],,,Added after the attack. One grade 2 in the stream files
+Construction machines,near miss,2,?,?,?,?,low [G],,,Added after the attack. One grade 2 in the stream files
+Subsea cables,near miss,?,?,?,2,?,low [G],,,Added after the attack. One grade 2 in the stream files
