@@ -13,4 +13,5 @@ To resume: read `METHOD.md`, then continue at the first batch not done. Agents w
 | 6. Markets ranked | `batches/06-markets.md` | done, rewritten after the attack: eight markets, two more on one chain of money |
 | 7. Companies, pay and skills | `batches/07a` to `07f` | done, corrected |
 | 8. Attack and answers | `attack/` | done |
+| 8b. Checks at the source | `batches/08-source-check.md` | done, not attacked |
 | 9. Report and predictions | `REPORT.md`, `predictions.csv` | done |

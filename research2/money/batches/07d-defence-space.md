@@ -2,8 +2,9 @@
 
 > **Corrected after the attack (1 January 2027).** Where this box and the text below differ, trust the box. Full reasons: `../attack/ATTACK-companies.md`; verdict per firm: `../streams/trust.csv`.
 > - Japan's line is now ¥11.2m, so **ispace fails**, by 4%.
-> - **Dropped:** Astroscale (31 head-office staff), Muon (2025 advert), NanoAvionics (its own average fails), KAI and LIG Nex1 (over 5,000 staff).
+> - **Dropped:** Astroscale (31 head-office staff), NanoAvionics (its own average fails), KAI and LIG Nex1 (over 5,000 staff).
 > - The US firms have **some senior jobs** over the line. Astranis's 45 adverts have a middle of $170,000 and K2's $163,000, both below it.
+> - **Later check at the source:** Muon, CHAOS and True Anomaly pay over the line in most of their live jobs, and Neros, Vannevar, Stoke and Hubble were added. See `08-source-check.md`, which overrides this file.
 > - "Pass" for a US firm means it advertises **at least one senior job** over the line, not that the firm pays everyone that much.
 
 Checked 1 January 2027. Labels: [F] reported, [E] estimate, [G] judgement. **Every figure is `search`**: only search summaries were seen, because job boards and filing sites cannot be opened from here. Ranges are base pay. Private shares are left out. Full rows and links: `../streams/companies-07d.csv`.

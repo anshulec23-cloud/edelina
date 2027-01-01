@@ -36,8 +36,9 @@ Written 2027-01-01. Two agents who did none of the work attacked it: one the mar
 | Minor, CSV | Mostly | `passes` is now yes, no or conditional, with a note and a trust column. Grade "A" labels for copied filings in 07d and 07e were left; read them as A- |
 | US line not confirmed | **Partly** | A second listing of OECD data shows the same $86,977. The OECD page itself stayed closed |
 
-**Trust table accepted as given:** 10 high, 21 medium, 17 low, 16 dropped. Only high and medium firms appear in the report's lists.
+**Trust table accepted as given** at this point: 10 high, 21 medium, 17 low, 16 dropped. Later checks at the source moved it to 14, 25, 16 and 15. The `checked` column in `streams/trust.csv` shows which verdicts came after the attack.
 
 ## Found while answering
 - **Circuit boards:** the market qualifies, and none of six employers checked clears the pay line.
-- No firm in gas turbines kept a medium or high rating.
+- No firm in gas turbines kept a medium or high rating. Arbor Energy was added later from live job data.
+- **The attacker's "Drop" for Muon Space was wrong**, and so was my agreement with it. Its live board shows 87% of priced jobs over the line.

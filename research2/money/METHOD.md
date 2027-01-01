@@ -52,3 +52,4 @@ Rules are in `tests/RULES.md`, committed before the results.
 - **US data against world data.** One rule, added after the attack: US filings can raise a grade only where no measured world figure disagrees. This keeps mining at 1.
 - **Japan's pay line** was raised from ¥9.7m to ¥11.2m, because the first average included part-timers.
 - **"Pays very well" has two meanings**, now kept apart: the company average is over the line, or the firm advertises at least one senior job over it.
+- **Late sources.** After the attack, job boards and US contract data became readable. Trust changed for five firms, reasons were updated for five more, and six firms were added (`batches/08-source-check.md`). This step was not attacked.

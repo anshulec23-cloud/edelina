@@ -11,7 +11,7 @@ V = venture money, C = company spending, G = government money, O = customer orde
 ## Eight markets that qualify
 | Market | V | C | G | O | Score | Two payers | Leans on AI? | What would stop it | Weak point |
 |---|---|---|---|---|---|---|---|---|---|
-| Defence electronics, munitions, drones | 2 | 1 | 2 | 2 | **7** | Investors, governments | Low | Budgets fail to pass | Budget is not the same as orders placed |
+| Defence electronics, munitions, drones | 2 | 1 | 2 | 2 | **7** | Investors, governments | Low | Budgets fail to pass | Not one market: US contracts for missiles rose 44% and radar 28%, but ammunition **fell** 8% |
 | Advanced packaging and chip equipment | 2 | 2 | 1 | 2 | **7** | Investors, chip makers | High | Cloud firms cut spending | Few big customers |
 | Photonics and optical links | 2 | 2 | ? | 2 | **6** | Investors, makers | High | Same | 51% of its venture money is AI-linked |
 | Space launch and satellites | 2 | ? | 1 | 2 | **5** | Investors, customers | Part | A few backers or one state buyer pull out | Orders rest mainly on Rocket Lab |
@@ -22,12 +22,13 @@ V = venture money, C = company spending, G = government money, O = customer orde
 
 Scores with "?" are floors. Do not read 4 as clearly worse than 7.
 
-## Two strong markets on one chain of money
+## Three strong markets on one chain of money
 Spending and orders are both high here, but the same customers pay both. That breaks the two-payer rule, so they are kept apart.
 
 | Market | Evidence | Who pays |
 |---|---|---|
 | **Power grid equipment and building** | 29 regulated US utilities raised spending 16%, to $49.6bn in nine months, duplicates removed. Four builders' contracted work +78%, takeovers included | Utilities |
+| **Shipbuilding and sea drones** | US shipbuilding contracts +33% in the year to September 2026; shipyards' orders are up too (`08-source-check.md`) | Governments |
 | **Data-centre power and cooling trades** | Five cloud firms about doubled spending. Four trades firms' contracted work +58% | Data-centre owners |
 
 The utility figure includes power plants. Duke, Southern, NextEra and other large ones are missing, because the official data service has no nine-month figure for them. A forecast reported in the trade press also points to about +17%.
@@ -48,7 +49,6 @@ The utility figure includes power plants. Duke, Southern, NextEra and other larg
 |---|---|---|---|---|---|
 | Drug manufacturing and sterile filling | ? | 1 | 1 | 1 | **Was ranked first, wrongly.** SKAN's order book is up 14.5% on the year; the 28% first used covered six months. Spending is +17%, but +3% without Lilly |
 | Mining and ore processing | 1 | 1 | 1 | 2 | Top 20 miners worldwide: spending +4% |
-| Shipbuilding and sea drones | 1 | ? | 1 | 2 | Venture growth not found |
 | Nuclear fission and fuel | 2 | ? | 1 | 1 | Firm orders |
 | Gas pipelines and compression | ? | 2 | ? | ? | Spending +22%; orders not checked |
 | Water works | ? | 2 | 1 | 1 | US public money is flat and at risk |

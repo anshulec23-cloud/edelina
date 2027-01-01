@@ -5,6 +5,7 @@
 > - **Dropped:** ThinkLabs AI (0.6% over), InCommodities (employer cost, and no battery job), Tyba, and the California line workers (already in `research/`).
 > - NERC, California ISO and ERCOT are **grid bodies paid by regulated fees**, not hidden companies.
 > - **Rondo** broke ground with Covestro in January 2026, so it meets the "alive" rule. VEIR's $110m round was in October 2026. Peak Energy has nearer 125 staff than 201-500.
+> - **Later check at the source:** Rondo's two passing adverts are gone, so it is now low trust. Amperesand's control engineer is $175,000-210,000. Antora was added. See `08-source-check.md`.
 > - "Pass" for a US firm means it advertises **at least one senior job** over the line, not that the firm pays everyone that much.
 Written 2027-01-01. [F] fact, [E] my arithmetic or an estimate, [G] judgement. Data: `streams/companies-07a.csv`.
 

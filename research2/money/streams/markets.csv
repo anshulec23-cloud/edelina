@@ -1,5 +1,5 @@
 market,status,V,C,G,O,I,ai_dependence,qualifying_pair,payers,basis
-"Defence electronics, munitions and drones",qualifies,2,1,2,2,2,low,V+G,investors; governments,"V about +19% for nine months without Blue Origin (closed 7 Dec), 2.2x with giant rounds capped; G US equipment orders +31%, Germany +29%; O mostly repeats G, so not a separate payer"
+"Defence electronics, munitions and drones",qualifies,2,1,2,2,2,low,V+G,investors; governments,"V about +19% for nine months without Blue Origin (closed 7 Dec), 2.2x with giant rounds capped; G US equipment orders +31%, Germany +29%; O mostly repeats G, so not a separate payer. US contracts fiscal 2026: missiles and space +44%, radar and navigation +28%, ammunition -8% (full)"
 Advanced packaging and chip equipment,qualifies,2,2,1,2,?,high,V+C,investors; chip makers,"V chips +42% in Q3; C Amkor +162%, equipment sales +45%; O Besi +96% comes from chip makers, so it is the same payer as C"
 Photonics and optical links,qualifies,2,2,?,2,?,high,V+C,investors; makers,V +69%; C Coherent and Lumentum several-fold; O Ciena backlog +95% on the accounting measure
 Space launch and satellites,qualifies,2,?,1,2,?,part,V+O,investors; customers,"V 2.6x with giant rounds capped; O Rocket Lab +226%, Firefly about +30%, Viasat and Planet under +8%"
@@ -9,9 +9,9 @@ Aircraft engines and repair,qualifies,?,2,?,2,?,low,C+O,makers; airlines,"C GE A
 Circuit boards and contract electronics,qualifies,?,2,?,2,?,high,C+O,makers; customers,"Added after the attack. C +106%, +50% without the largest firm; O TTM only: book-to-bill 2.13, 90-day backlog doubled"
 Power grid equipment and building,one chain of money,1,2,1,2,2,part,,utilities in both C and O,"C 29 regulated US utilities, duplicates removed: $49.6bn, +16%, power plants included; Duke, Southern, NextEra and others missing; O four builders +78%, mostly from utilities"
 Data-centre power and cooling trades,one chain of money,2,2,1,2,1,high,,data-centre owners in both C and O,"C is the customers' spending (five firms, about doubled); O four trades firms +58%, Comfort Systems +90%"
+Shipbuilding and sea drones,one chain of money,1,?,2,2,?,low,,governments in both G and O,"G US shipbuilding contracts +33% in fiscal 2026 (tests/gov_contracts.csv, full); O from the same governments; venture growth not found"
 Drug manufacturing and sterile filling,near miss,?,1,1,1,0,low,,drug makers in both C and O,"C +17% but +3% without Lilly; O SKAN backlog +14.5% on the year, Stevanato engineering sales -12%; drug-development venture money no longer counted"
 Mining and ore processing,near miss,1,1,1,2,1,low,,,One grade 2 only. US listed miners' capex rose 77% but that is five firms
-Shipbuilding and sea drones,near miss,1,?,1,2,?,low,,,One grade 2 only; venture growth not found
 Nuclear fission and fuel,near miss,2,?,1,1,1,part,,,One grade 2 only; venture figure disputed; firm orders still thin
 Water works,near miss,?,2,1,1,0,low,,,One grade 2 only
 Robotics,near miss,2,?,?,0,?,high,,,One grade 2; warehouse automation orders falling
