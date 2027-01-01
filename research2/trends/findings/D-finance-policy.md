@@ -2,7 +2,7 @@
 Written 2027-01-01. Searches run: about 60, plus 16 paper counts, 9 GitHub counts and 1 exchange-rate series.
 
 > **Corrected after the attack** (`../attack/D.md`). Chances marked "now" replace the scout's. Final grades are in `../attack/ANSWERS.md`.
-> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise quoted here kept its direction there, but most were smaller.
+> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise that was recounted kept its direction there, but most were smaller.
 
 **Read this first.** Most official and news sites were blocked, so most rows are `search` (a search summary, not the page). `full` and `data` rows are the strong ones. Paper counts are OpenAlex journal articles, shown per million articles that year. All-article totals: 5.49m (2023), 6.97m (2025), 7.94m (2026 so far). 2026 is incomplete and its mix may shift, so treat 2026 shares as rough.
 

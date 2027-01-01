@@ -1,0 +1,51 @@
+set,field,2014,2019,2024
+all,Electrical machinery and energy,176146,214044,258448
+all,Audio-visual technology,77465,88657,101148
+all,Telecommunications,53259,59829,54544
+all,Digital communication,118343,160039,192964
+all,Basic communication processes,17200,18093,19511
+all,Computer technology,189749,290792,472011
+all,IT methods for management,41278,78455,97828
+all,Semiconductors,81946,83627,90986
+all,Optics,65204,75876,69017
+all,Measurement,115385,184626,225165
+all,Analysis of biological materials,14700,20088,21204
+all,Control,43719,79320,76444
+all,Medical technology,109524,157046,160379
+all,Organic fine chemistry,61418,68426,63456
+all,Biotechnology,50962,71725,90216
+all,Pharmaceuticals,93035,100276,102073
+all,Macromolecular chemistry,41941,54916,50694
+all,Food chemistry,57695,57007,37675
+all,Basic materials chemistry,73419,84116,67582
+all,Materials and metallurgy,60112,78206,81572
+all,Surface technology,41613,50044,55242
+all,Micro-structural and nano-technology,5139,5998,5874
+all,Chemical engineering,55086,93513,108724
+all,Environmental technology,37529,64206,57846
+all,Handling,61301,100177,100491
+all,Machine tools,67393,104240,111414
+all,"Engines, pumps, turbines",63900,65368,51137
+all,Textile and paper machines,37070,47495,37030
+all,Other special machines,77230,129051,113297
+all,Thermal processes,39568,55726,52254
+all,Mechanical elements,64981,78480,66781
+all,Transport,98455,145109,146415
+all,"Furniture, games",59042,80755,62076
+all,Other consumer goods,46564,60491,53586
+all,Civil engineering,82527,121492,113139
+green,Solar,31935,34934,44066
+green,Wind,6668,7561,9087
+green,Hydropower,3704,3411,3138
+green,Geothermal,545,563,696
+green,Bioenergy,28877,32997,34737
+green,Hydrogen and fuel cells,14979,19359,31276
+green,Nuclear,3001,3240,3833
+green,Building envelope and HVAC,13937,20977,21149
+green,Efficient lighting,22654,20011,15551
+green,Efficient electrical machines,11967,16939,17810
+green,Smart energy and grids,27317,48550,93034
+green,Efficient combustion,11652,12864,10277
+green,Batteries,40237,60094,106775
+green,Other energy storage,2059,2909,3677
+green,Thermal energy,3766,4792,5055

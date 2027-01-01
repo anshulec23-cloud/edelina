@@ -1,0 +1,16 @@
+sums {'2014': 2379898, '2019': 3227309, '2024': 3468223} table totals {'2014': 2380375, '2019': 3227798, '2024': 3468359}
+rank correlation, 35 fields: [0.273 0.113]
+top quarter 2014-19 still beating the middle field in 2019-24: | 5 | of 9: | IT methods for management | Control | Environmental technology | Chemical engineering | Other special machines | Handling | Measurement | Machine tools | Computer technology
+  set                           field   2014   2019   2024   g1   g2
+green          Smart energy and grids  27317  48550  93034 78.0 92.0
+green                       Batteries  40237  60094 106775 49.0 78.0
+  all             Computer technology 189749 290792 472011 53.0 62.0
+green         Hydrogen and fuel cells  14979  19359  31276 29.0 62.0
+green                           Solar  31935  34934  44066  9.0 26.0
+green            Other energy storage   2059   2909   3677 41.0 26.0
+  all                   Biotechnology  50962  71725  90216 41.0 26.0
+  all       IT methods for management  41278  78455  97828 90.0 25.0
+green                      Geothermal    545    563    696  3.0 24.0
+  all                     Measurement 115385 184626 225165 60.0 22.0
+  all           Digital communication 118343 160039 192964 35.0 21.0
+  all Electrical machinery and energy 176146 214044 258448 22.0 21.0

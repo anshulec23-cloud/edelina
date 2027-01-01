@@ -2,7 +2,7 @@
 Written 2027-01-01. Searches run: about 65, plus 21 database queries.
 
 > **Corrected after the attack** (`../attack/C.md`). Chances marked "now" replace the scout's. Final grades are in `../attack/ANSWERS.md`.
-> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise quoted here kept its direction there, but most were smaller.
+> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise that was recounted kept its direction there, but most were smaller.
 
 **Read this first.** Ember, India's oil ministry and the news sites were blocked here. Every web source below is therefore `search` (a search summary, not the opened page). Only the paper and code counts are `data`. Paper counts for 2026 are incomplete.
 
