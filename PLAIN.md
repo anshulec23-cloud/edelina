@@ -127,7 +127,7 @@ A **probe** is one of these small learning trials. There are five, on five unfam
 contract law, art history, linguistics and textiles. They cannot be any of your 8 tested skills, and
 you cannot use them again in question 2.
 
-You study all five the same way: 20 minutes reading one short text, then recalling it from memory and checking, with no AI help. One chat writes
+You study all five the same way: 8 minutes reading one short text, then 12 minutes recalling it from memory and checking, with no AI help. One chat writes
 the text without seeing any questions. Another then writes 30 questions of one type from it and splits them at random into the three tests.
 
 At the end of week 6 (14 February 2027) an AI chat writes a report. Every claim shows its evidence, how sure it is and what would prove
