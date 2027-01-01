@@ -1,7 +1,24 @@
 # Change log
 
-**Version 1.4 is frozen** and replaces version 1.3. Copies of each version are in this folder (`PLAN-v1.0.md` to
-`PLAN-v1.4.md`); never edit them.
+**Version 1.5 is frozen** and replaces version 1.4. Copies of each version are in this folder (`PLAN-v1.0.md` to
+`PLAN-v1.5.md`); never edit them.
+
+## 2027-01-01, version 1.5: harder tests to fool, and phone logging
+
+Requested by the owner, who chose 16 skills, p < 0.20 for H1 and the 99th percentile for H3; made by Claude (model version in the commit message). **No data about
+the subject had been collected**, so the rule against changes after the first real result is not broken. Sections 1, 4, 7 and 12 are the same as in version 1.4.
+The reasons and simulations are in `audit/FINDINGS.md` and `DRAFT-FIXES.md`.
+
+- H1: 16 skills with 10 questions, 80 sealed predictions, ten rival formulas. **Two limits are looser:** the margin goes from 10% to 5% and p from 0.05 to 0.20, but
+  each must hold against all ten rivals instead of two. Guesses must come after the latest mark in the skill and are hidden until H1 ends.
+- H2: multiple-choice tests from another lab's model, a coin flipped by a program, no corrections, practised questions left out, no pass with more than 3 unfinished pairs.
+  The plan now says that the false-pass rate may reach 10%.
+- H3: a 2-year gap before the outcome, 8 test years (2013 to 2020), 99th percentile.
+- Section 5: week 1 is 4 January if phone logging works by 21:00 Kuwait time on 3 January, else 11 January. `START_DATE` says 11 January until the program changes it.
+- Section 13, `code/phone.py`, `.github/workflows/phone.yml` and `protocol/phone/`: phone logging. Section 2 lets a fixed program add rows to `raw/`.
+- The 8 new skills and the five limits the owner accepted are in the ledger.
+- `scoring.py` and `backtest.py` follow the new rules. `rule_checks.py` is kept as a record of the old ones.
+- Claude's choices, not the owner's: 21:00 as "evening", and that "working" includes having the 16 tests for week 1.
 
 ## 2027-01-01, version 1.4: how the probes are run
 

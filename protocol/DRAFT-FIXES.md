@@ -1,6 +1,7 @@
 # Draft fixes for H1, H2 and H3
 
-**A proposal. Nothing here is in force.** Based on PLAN.md version 1.3, which has the same H1, H2 and H3 rules and scoring code as
+**Applied in version 1.5 on 1 January 2027**, with 16 skills, p < 0.20 and the 99th percentile. Kept as the record of the reasons and simulations; PLAN.md wins if they differ.
+The text below is as it was proposed. Based on PLAN.md version 1.3, which has the same H1, H2 and H3 rules and scoring code as
 version 1.1. Written 1 January 2027 by Claude. PLAN.md and `code/` are unchanged, and `world/sealed/` was not opened.
 "Finding" means a number in `audit/FINDINGS.md`.
 

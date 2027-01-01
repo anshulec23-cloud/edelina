@@ -59,88 +59,105 @@ class SignFlip(unittest.TestCase):
         self.assertEqual(s.sign_flip_p([0] * 5), 1)
 
 
-def h1(tests, preds, items=10):
-    """The made-up tests have 10 questions, for round numbers. The real rule is 20."""
-    return s.h1(tests, preds, items)
+SKILLS = [f"k{i}" for i in range(16)]
+W1 = datetime(2027, 1, 4, tzinfo=s.KUWAIT)
+END = W1 + timedelta(weeks=8, seconds=-1)
+
+
+def moment(week, skill, hours=0):
+    return (W1 + timedelta(weeks=week, days=skill % 6, hours=10 + skill // 6 + hours)).isoformat()
+
+
+def h1(tests, preds, needed=80, names=SKILLS):
+    return s.h1(tests, preds, names, W1, END, needed=needed, draws=4000)
 
 
 class H1(unittest.TestCase):
-    def data(self, n, ratio, perfect=0):
-        """Each AI error is `ratio` times the formula's error; the first `perfect` are zero."""
-        tests = [result(i, i, 2 if i % 2 else 8) for i in range(n + 1)]
-        preds = []
-        for i in range(1, n + 1):
-            actual = 0.2 if i % 2 else 0.8
-            beta = s.skills(tests, T0 + timedelta(days=i, hours=-1))["x"]["mean"]
-            preds.append(guess(i, i, actual + (0 if i <= perfect else ratio) * (beta - actual)))
-        return tests, preds
+    def data(self, error=0.0, seed=1):
+        """16 skills x 6 weeks. The guess misses by `error`; marks jump about, so no formula does well."""
+        g, tests, preds = random.Random(seed), [], []
+        for w in range(6):
+            for k in range(16):
+                right = g.choice((1, 9))
+                tests.append(dict(entry_id=f"e{w}-{k}", corrects="", test_id=f"t{w}-{k}", tested_at=moment(w, k), skill=f"k{k}", correct=str(right), total="10"))
+                if w:
+                    preds.append(dict(recorded_at=moment(w, k, -2), test_id=f"t{w}-{k}", skill=f"k{k}", predicted=str(abs(right / 10 - error))))
+        return tests, sorted(preds, key=lambda p: p["recorded_at"])
 
-    def test_needs_10_percent(self):
-        out = h1(*self.data(40, 0.9))
-        self.assertEqual((out["verdict"], out["n"]), ("pass", 40))
-        self.assertAlmostEqual(out["ai_mae"], 0.9 * out["beta_mae"])
-        out = h1(*self.data(40, 0.91))                         # significant but too small
-        self.assertLess(out["p"], 0.05)
-        self.assertEqual(out["verdict"], "fail")
+    def test_good_guesses_pass_and_bad_ones_fail(self):
+        out = h1(*self.data())
+        self.assertEqual((out["n"], out["verdict"], len(out["p"])), (80, "pass", 10))
+        self.assertEqual(h1(*self.data(error=.9))["verdict"], "fail")
 
-    def test_needs_significance(self):
-        # Perfect on 4 tests and level on 36: over 10% lower, but the exact p is 1/16
-        out = h1(*self.data(40, 1.0, perfect=4))
-        self.assertLess(out["ai_mae"], 0.9 * out["beta_mae"])
-        self.assertAlmostEqual(out["p"], 1 / 16, delta=0.004)
-        self.assertEqual(out["verdict"], "fail")
+    def test_every_rival_fails_as_a_guess(self):
+        tests, preds = self.data()
+        for name in h1(tests, preds)["rival_mae"]:
+            known, copies = {}, []
+            when = {p["test_id"]: p["recorded_at"] for p in preds}
+            for t in sorted(tests, key=lambda r: s.when(r["tested_at"])):
+                if t["test_id"] in when:
+                    made = s.when(when[t["test_id"]])
+                    seen = {k: [m for m in v if m[0] <= made] for k, v in known.items()}
+                    value = s.rivals({k: v for k, v in seen.items() if v}, t["skill"], made, s.when(t["tested_at"]))[name]
+                    copies.append(dict(recorded_at=made.isoformat(), test_id=t["test_id"], skill=t["skill"], predicted=str(value)))
+                known.setdefault(t["skill"], []).append((s.when(t["tested_at"]), int(t["correct"]) / 10, int(t["correct"]), 10))
+            out = h1(tests, sorted(copies, key=lambda p: s.when(p["recorded_at"])))
+            self.assertAlmostEqual(out["ai_mae"], out["rival_mae"][name], places=3)
+            self.assertEqual(out["verdict"], "fail", name)
 
-    def test_39_is_incomplete_and_41st_is_ignored(self):
-        self.assertEqual(h1(*self.data(39, 0))["verdict"], "incomplete")
-        tests, preds = self.data(41, 0.9)
-        preds[-1]["predicted"] = "1"
-        self.assertEqual(h1(tests, preds)["verdict"], "pass")
+    def test_rivals_by_hand(self):
+        t = lambda week: W1 + timedelta(weeks=week)
+        known = {"a": [(t(0), .4, 4, 10), (t(1), .6, 6, 10)], "b": [(t(0), .8, 8, 10)]}
+        out = s.rivals(known, "a", t(2), t(2))                   # own 0.5, overall 0.65, halfway 0.575, age 1.5 weeks
+        hand = {"beta": (1 + .81 * 4 + .9 * 6) / (2 + 8.1 + 9), "last_score": .6, "halfway_plus_0": .575, "halfway_plus_2": .605, "halfway_plus_8": .695,
+                "overall_plus_0": .65, "overall_plus_4": .71, "measured_growth": .575 + (.2 + .1) / 2 * 1.5}
+        for k, v in hand.items():
+            self.assertAlmostEqual(out[k], v, msg=k)
+        self.assertEqual(s.rivals({"a": [(t(0), 1.0, 10, 10)]}, "a", t(1), t(1))["halfway_plus_8"], 1)      # never above 100%
 
-    def test_formula_copy_fails(self):
-        self.assertEqual(h1(*self.data(40, 1.0))["verdict"], "fail")
+    def test_guess_rows_added_later_with_an_earlier_time_are_refused(self):
+        tests, bad = self.data(error=.9)
+        good = [p | {"recorded_at": (s.when(p["recorded_at"]) - timedelta(minutes=1)).isoformat()} for p in self.data()[1]]
+        with self.assertRaises(ValueError):
+            h1(tests, bad + good)
+        again = [bad[-1] | {"predicted": "0.1"}]
+        self.assertEqual(h1(tests, bad + again)["repeat_predictions_ignored"], 1)
 
-    def test_formula_uses_only_results_before_the_prediction(self):
-        tests = [result(0, 0, 8), result(1, 5, 0), result(2, 7, 5)]
-        early = guess(2, 7, .5) | {"recorded_at": at(4)}         # before test 1 was taken
-        w = 0.9 ** (4 / 7)
-        out = h1(tests, [early])
-        self.assertAlmostEqual(out["beta_mae"], (1 + 8 * w) / (2 + 10 * w) - 0.5)
+    def test_early_and_late_guesses_do_not_count(self):
+        tests, preds = self.data()
+        early = [p | {"recorded_at": (W1 + timedelta(days=6, hours=12)).isoformat()} for p in preds]      # all after week 1
+        out = h1(tests, early)
+        self.assertEqual((out["n"], out["early_prediction"], out["verdict"]), (16, 64, "incomplete"))
+        late = [p | {"recorded_at": END.isoformat()} for p in preds]
+        self.assertEqual(h1(tests, late)["late_prediction"], 80)
 
-    def test_must_also_beat_last_score(self):
-        # Marks rise 2 points a day, so the last score is always 2 points out and the formula lags
-        tests = [result(i, i, 2 * i, 100) for i in range(41)]
-        for share, verdict in ((1, "fail"), (.91, "fail"), (.9, "pass")):
-            out = h1(tests, [guess(i, i, (2 * i - 2 * share) / 100) for i in range(1, 41)], 100)
-            self.assertAlmostEqual(out["last_score_mae"], 0.02)
-            self.assertLess(out["ai_mae"], 0.9 * out["beta_mae"])
-            self.assertLess(out["p"], 0.05)
-            self.assertEqual(out["verdict"], verdict)
+    def test_tests_outside_the_schedule_change_nothing(self):
+        tests, preds = self.data()
+        extra = [dict(entry_id=f"x{i}", corrects="", test_id=f"x{i}", skill="k0", correct="0", total="10", tested_at=at) | more for i, (at, more) in enumerate([
+            (moment(1, 0, -1), {"total": "20"}), (moment(1, 0, -1), {"skill": "other"}), ((W1 - timedelta(days=1)).isoformat(), {}),
+            ((END + timedelta(seconds=1)).isoformat(), {}), (moment(6, 0), {})])]                       # the last is a 7th test
+        plain, out = h1(tests, preds), h1(tests + extra, preds)
+        self.assertEqual(out.pop("tests_refused"), 5)
+        plain.pop("tests_refused")
+        self.assertEqual(out, plain)
 
-    def test_last_score_is_the_latest_before_the_prediction(self):
-        tests = [result(0, 0, 2), result(1, 5, 9), result(9, 6, 0, skill="y"), result(2, 7, 5)]
-        out = h1(tests, [guess(2, 7, .5)])
-        self.assertAlmostEqual(out["last_score_mae"], 0.4)       # 9/10, not the older 2/10
+    def test_79_predictions_or_15_skills_are_incomplete(self):
+        tests, preds = self.data()
+        self.assertEqual(h1(tests, preds[1:])["verdict"], "incomplete")
+        self.assertEqual(h1(tests, preds, names=SKILLS[:15])["verdict"], "incomplete")
 
-    def test_exclusions_are_counted(self):
-        tests = [result(0, 0, 5), result(1, 1, 5), result(2, 2, 5), result(3, 3, 5)]
-        late = guess(2, 2, 0.5) | {"recorded_at": at(2)}         # same moment as the test
-        out = h1(tests, [guess(0, 0, .5), late, guess(3, 3, .5), guess(3, 3.01, .9), guess(7, 7, .5)])
-        self.assertEqual([out[k] for k in ("no_earlier_score", "no_prediction", "late_prediction", "n",
-                          "repeat_predictions_ignored", "predictions_without_result", "ai_mae")],
-                         [1, 1, 1, 1, 1, 1, 0])
-
-    def test_percentages_and_skill_mismatch_rejected(self):
-        tests = [result(0, 0, 5), result(1, 1, 5)]
-        for p in (guess(1, 1, 50), guess(1, 1, .5, skill="y")):
+    def test_bad_predictions_rejected(self):
+        tests, preds = self.data()
+        for change in ({"predicted": "50"}, {"predicted": "nan"}, {"skill": "k9"}):
             with self.assertRaises(ValueError):
-                h1(tests, [p])
+                h1(tests, [preds[0] | change] + preds[1:])
 
-    def test_only_20_question_tests_by_the_end_of_week_8_count(self):
-        self.assertEqual(s.H1_DEADLINE.isoformat(), "2027-02-28T23:59:59+03:00")
-        tests = [result(0, 0, 10, 20), result(1, 1, 10, 20), result(2, 2, 10, 21), result(3, 54, 10, 20),
-                 result(4, 56, 10, 20)]                          # day 54 is in week 8, day 56 in week 9
-        out = s.h1(tests, [guess(i, day, .5) for i, day in ((1, 1), (2, 2), (3, 54), (4, 56))])
-        self.assertEqual([out[k] for k in ("n", "wrong_length", "after_week_8")], [2, 1, 1])
+    def test_numbers_in_the_plan(self):
+        self.assertEqual((s.H1_SKILLS, s.H1_TESTS, s.H1_ITEMS, s.H1_N, s.H1_MAX_RATIO, s.H1_ALPHA), (16, 6, 10, 80, .95, .2))
+        self.assertEqual(len(s.read_skills(ROOT / "human-model/ledger.md")), 16)
+        self.assertEqual(s.H1_DEADLINE - s.START, timedelta(weeks=8, seconds=-1))
+        self.assertEqual(s.H2_DEADLINE - s.START, timedelta(weeks=24, seconds=-1))
+        self.assertIn(s.START.date(), (s.PLANNED, s.FALLBACK))
 
 
 DEADLINE = T0 + timedelta(days=100)
@@ -149,10 +166,10 @@ DEADLINE = T0 + timedelta(days=100)
 def pair(i, ai, fixed, coin="heads", **change):
     """Marks out of 30. `change` alters the AI-method result."""
     one, two = f"A{i}", f"B{i}"
-    a = dict(entry_id=f"a{i}", corrects="", pair_id=f"p{i}", assigned_at=at(i), topic_1=one, topic_2=two,
+    a = dict(entry_id=f"a{i}", corrects="", pair_id=str(i + 1), assigned_at=at(i), topic_1=one, topic_2=two,
              coin=coin, tests_written_at=at(i))
-    r = [dict(entry_id=f"r{i}{t}", corrects="", pair_id=f"p{i}", topic=t, study_minutes="45",
-              study_ended_at=at(i, 2), tested_at=at(i + 7), correct=str(c), total="30")
+    r = [dict(entry_id=f"r{i}{t}", corrects="", pair_id=str(i + 1), topic=t, study_minutes="45",
+              study_ended_at=at(i + 4, 2), tested_at=at(i + 11), correct=str(c), total="30")
          for t, c in zip((one, two) if coin == "heads" else (two, one), (ai, fixed))]
     r[0] |= change
     return a, r
@@ -182,18 +199,42 @@ class H2(unittest.TestCase):
         out = h2(pairs, now=DEADLINE + timedelta(days=1))
         self.assertAlmostEqual(out["mean_gain"], 280 / 30)
         self.assertEqual((out["unfinished"], out["verdict"]), (1, "pass"))
-        self.assertEqual(out["only_one_topic_tested"], ["p29"])
+        self.assertEqual(out["started_but_not_finished"], ["30"])
+        four = h2(pairs[:26], now=DEADLINE + timedelta(days=1))
+        self.assertGreaterEqual(four["mean_gain"], 5)
+        self.assertLess(four["p"], 0.025)
+        self.assertEqual((four["unfinished"], four["verdict"]), (4, "fail"))          # more than 3 unfinished
+        self.assertEqual(h2(pairs[:27], now=DEADLINE + timedelta(days=1))["verdict"], "pass")
         out = h2(pairs[:10], now=DEADLINE + timedelta(days=1))
         self.assertEqual(out["unfinished"], 20)                     # 20 were never assigned
         self.assertAlmostEqual(out["mean_gain"], (100 - 200) / 30)
 
-    def test_abandoning_pairs_can_turn_a_pass_into_a_fail(self):
-        after = DEADLINE + timedelta(days=1)
-        self.assertEqual(h2([pair(i, 18, 15) for i in range(23)], now=after)["verdict"], "pass")   # 160 / 30
-        self.assertEqual(h2([pair(i, 18, 15) for i in range(22)], now=after)["verdict"], "fail")   # 140 / 30
+    def test_left_out_questions(self):
+        a, r = pair(0, 18, 15)
+        r[0] |= {"correct": "12", "total": "20"}                 # 10 practised questions left out
+        self.assertEqual(h2([(a, r)])["differences"], {"1": 10})
+        r[0] |= {"total": "19"}                                  # 11 left out: unfinished
+        out = h2([(a, r)])
+        self.assertEqual((out["differences"], out["started_but_not_finished"]), ({}, ["1"]))
+
+    def test_coin_topics_and_numbers_cannot_be_changed(self):
+        a, r = pair(0, 10, 20)
+        fix = a | {"entry_id": "fix", "corrects": "a0", "coin": "tails"}
+        for rows in ([a, fix], [a | {"pair_id": "2"}], [a, a | {"entry_id": "b", "pair_id": "3"}],
+                     [a, a | {"entry_id": "b", "pair_id": "2", "assigned_at": at(-1)}]):
+            with self.assertRaises(ValueError):
+                s.h2(rows, [], T0, DEADLINE)
+
+    def test_fixed_method_must_end_4_days_after_the_coin(self):
+        a, r = pair(0, 30, 0)
+        r[1] |= {"study_ended_at": at(3, 2), "tested_at": at(10)}
+        self.assertIn("fixed method", h2([(a, r)])["broken"]["1"])
 
     def test_results_after_deadline_and_extra_pairs_ignored(self):
-        out = h2([pair(99, 30, 0)], now=DEADLINE + timedelta(days=9))
+        a, r = pair(0, 30, 0)
+        for row in r:
+            row["tested_at"] = at(101)
+        out = h2([(a, r)], now=DEADLINE + timedelta(days=9))
         self.assertEqual((out["results_after_deadline_ignored"], out["mean_gain"]), (2, -10))
         out = h2([pair(i, 15, 18) for i in range(30)] + [pair(30, 30, 0)])
         self.assertEqual((out["mean_gain"], out["extra_pairs_ignored"]), (-10, 1))
@@ -202,27 +243,27 @@ class H2(unittest.TestCase):
         for change in ({"study_minutes": "90"}, {"study_minutes": "44"}, {"tested_at": at(8)}, {"study_ended_at": at(0, 0.5)},
                        {"total": "31"}):
             out = h2([pair(0, 30, 0, **change)])
-            self.assertEqual((out["differences"], list(out["broken"]), out["ties"]), ({"p0": 0}, ["p0"], 0))
-        self.assertEqual(h2([pair(0, 0, 30, study_minutes="90")])["differences"], {"p0": -100})
+            self.assertEqual((out["differences"], list(out["broken"]), out["ties"]), ({"1": 0}, ["1"], 0))
+        self.assertEqual(h2([pair(0, 0, 30, study_minutes="90")])["differences"], {"1": -100})
 
     def test_equal_but_wrong_study_time_breaks_the_pair(self):
         a, r = pair(0, 30, 0)
         for row in r:
             row["study_minutes"] = "60"
-        self.assertEqual(h2([(a, r)])["broken"], {"p0": "study time was not 45 minutes for each topic"})
+        self.assertEqual(h2([(a, r)])["broken"], {"1": "study time was not 45 minutes for each topic"})
 
     def test_coin_flipped_before_tests_breaks_the_pair(self):
         a, r = pair(0, 30, 0)
         out = h2([(a | {"tests_written_at": at(0, 1)}, r)])      # before study, but after the coin
         self.assertEqual((out["differences"], out["broken"]),
-                         ({"p0": 0}, {"p0": "coin was flipped before the tests were written"}))
+                         ({"1": 0}, {"1": "coin was flipped before the tests were written"}))
 
     def test_repeated_topic_breaks_the_later_pair(self):
         a, r = pair(1, 30, 0)
         a["topic_1"] = r[0]["topic"] = "a0 "                     # pair 0 used "A0"
         out = h2([pair(0, 30, 0), (a, r)])
-        self.assertEqual(out["differences"], {"p0": 100, "p1": 0})
-        self.assertEqual(out["broken"], {"p1": "topic already used in an earlier pair"})
+        self.assertEqual(out["differences"], {"1": 100, "2": 0})
+        self.assertEqual(out["broken"], {"2": "topic already used in an earlier pair"})
 
     def test_finished_pairs_average_never_changes_the_verdict(self):
         key = "finished_pairs_only_mean_NOT_used_for_verdict"
@@ -231,9 +272,6 @@ class H2(unittest.TestCase):
         out = h2(pairs, now=DEADLINE + timedelta(days=1))
         self.assertEqual((out[key], out["verdict"]), (10, "fail"))
         self.assertIsNone(h2([], now=DEADLINE + timedelta(days=1))[key])
-
-    def test_deadline_is_fixed(self):
-        self.assertEqual(s.H2_DEADLINE.isoformat(), "2027-06-20T23:59:59+03:00")
 
     def test_impossible_results_rejected(self):
         for change in ({"pair_id": "zz"}, {"topic": "C"}, {"study_minutes": "0"}):
@@ -255,8 +293,8 @@ def h3(data, draws, unchanged=None):
 class H3(unittest.TestCase):
     def test_useful_signal_passes(self):
         out = h3(economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100), draws=500)
-        self.assertEqual((out["all_jobs"]["test_years"], out["verdict"]), (10, "pass"))
-        self.assertGreater(out["all_jobs"]["shortage"], out["all_jobs"]["random_95th_percentile"])
+        self.assertEqual((out["all_jobs"]["test_years"], out["verdict"]), (8, "pass"))
+        self.assertGreater(out["all_jobs"]["shortage"], out["all_jobs"]["random_99th_percentile"])
 
     def test_must_also_win_without_the_changed_jobs(self):
         # Only jobs 0 to 19 get steady pay rises. Without them, shortage ranks exactly like momentum.
@@ -279,13 +317,13 @@ class H3(unittest.TestCase):
     def test_too_few_unchanged_jobs_is_incomplete(self):
         data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
         out = h3(data, draws=20, unchanged={str(c) for c in range(20)})
-        self.assertEqual(out, {"all_jobs": {"test_years": 10}, "unchanged_jobs_only": {"test_years": 0},
+        self.assertEqual(out, {"all_jobs": {"test_years": 8}, "unchanged_jobs_only": {"test_years": 0},
                                "verdict": "incomplete"})
 
     def test_must_beat_momentum(self):
         # Wages do not move, so shortage ranks exactly like momentum
         out = h3(economy(lambda c: c / 1000, lambda c: 0), draws=500)
-        self.assertGreater(out["all_jobs"]["shortage"], out["all_jobs"]["random_95th_percentile"])
+        self.assertGreater(out["all_jobs"]["shortage"], out["all_jobs"]["random_99th_percentile"])
         self.assertEqual((out["all_jobs"]["shortage"], out["verdict"]), (out["all_jobs"]["momentum"], "fail"))
 
     def test_must_beat_random_rankings(self):
@@ -293,7 +331,7 @@ class H3(unittest.TestCase):
         data = {y: {c: (e * rng.uniform(.9, 1.1), w * rng.uniform(.9, 1.1)) for c, (e, w) in rows.items()}
                 for y, rows in level.items()}                       # noise every year, no trends
         out = h3(data, draws=500)
-        self.assertLess(out["all_jobs"]["shortage"], out["all_jobs"]["random_95th_percentile"])
+        self.assertLess(out["all_jobs"]["shortage"], out["all_jobs"]["random_99th_percentile"])
         self.assertEqual(out["verdict"], "fail")
 
     def test_same_shuffle_in_every_year(self):
@@ -314,7 +352,7 @@ class H3(unittest.TestCase):
         data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
         del data[2016]["5"]
         dropped = h3(data, draws=20)["all_jobs"]["occupations_dropped"]     # no outcome, then no score
-        self.assertEqual(dropped, {y: int(y in (2013, 2019)) for y in range(2013, 2023)})
+        self.assertEqual(dropped, {y: int(y in (2014, 2019)) for y in range(2013, 2021)})
 
     def test_needs_every_year_from_2010_to_2025(self):
         full = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
@@ -323,13 +361,13 @@ class H3(unittest.TestCase):
             self.assertEqual(out, {"missing_years": [year], "verdict": "incomplete"})
         self.assertEqual(len(h3({}, 20)["missing_years"]), 16)
         wider = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100, years=range(2005, 2030))
-        self.assertEqual(h3(wider, draws=20)["all_jobs"]["test_years"], 10)       # other years are ignored
+        self.assertEqual(h3(wider, draws=20)["all_jobs"]["test_years"], 8)        # other years are ignored
 
-    def test_needs_10_usable_test_years(self):
+    def test_needs_8_usable_test_years(self):
         data = economy(lambda c: c % 7 / 1000, lambda c: c % 11 / 100)
-        data[2025] = dict(list(data[2025].items())[:20])                # too few outcomes for 2022
+        data[2025] = dict(list(data[2025].items())[:20])                # too few outcomes for 2020
         self.assertEqual(h3(data, draws=20),
-                         {k: {"test_years": 9} for k in ("all_jobs", "unchanged_jobs_only")} | {"verdict": "incomplete"})
+                         {k: {"test_years": 7} for k in ("all_jobs", "unchanged_jobs_only")} | {"verdict": "incomplete"})
 
 
 class Load(unittest.TestCase):
@@ -449,10 +487,11 @@ class Files(unittest.TestCase):
                 s.main(["h1", "--root", d])
             head, rest = template.split("## H2 study plans")
             ledger = root / "human-model/ledger.md"
-            ledger.write_text(head.rstrip() + f"\n| {at(1, -1)} | t1 | x | 0.5 | m |\n\n## H2 study plans" + rest)
+            day = lambda d, h=0: (s.START + timedelta(days=d, hours=12 + h)).isoformat()
+            ledger.write_text(head.rstrip() + f"\n| {day(7, -1)} | t1 | logic | 0.5 | m |\n\n## H2 study plans" + rest)
             (root / "human-model/raw/tests.csv").write_text(
                 "entry_id,corrects,test_id,tested_at,skill,correct,total,conditions,note\n"
-                f"e0,,t0,{at(0)},x,8,20,,\ne1,,t1,{at(1)},x,10,20,,\n")
+                f"e0,,t0,{day(0)},logic,4,10,,\ne1,,t1,{day(7)},logic,5,10,,\n")
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 s.main(["h1", "--root", d])

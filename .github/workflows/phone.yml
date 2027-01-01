@@ -1,0 +1,65 @@
+# Phone logging (PLAN.md section 13). Runs code/phone.py when the owner replies, and twice a day.
+name: Phone
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "17 2 * * *"      # 05:17 in Kuwait: the morning message
+    - cron: "17 17 * * *"     # 20:17 in Kuwait: the evening question
+  workflow_dispatch:
+  pull_request:
+    paths: [code/**, protocol/**, human-model/ledger.md, .github/workflows/phone.yml]
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/world/sealed/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography==50.0.1
+      - run: python -m unittest discover -s code/tests
+
+  phone:
+    if: >-
+      github.event_name != 'pull_request' && !github.event.issue.pull_request &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.actor == github.repository_owner || github.actor == 'claude[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: phone            # one at a time; each run reads every new message, so a skipped run loses nothing
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/world/sealed/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography==50.0.1
+      - run: |
+          git config user.name "phone-log"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python code/phone.py run
+        env:
+          PHONE_KEY: ${{ secrets.PHONE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}

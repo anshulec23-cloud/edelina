@@ -1,6 +1,7 @@
 # Log templates
 
-Empty headers only. Once a stage is approved, the owner copies each file to the place below.
+Empty headers only. The phone program (PLAN.md section 13) creates and fills `tests.csv`, `daily.csv`, `h2_assignments.csv`, `h2_results.csv` and the skill-test rows of
+`profile_sessions.csv`. The owner copies the others to the place below once a stage is approved.
 
 | Template | Copy to | Written by |
 |---|---|---|
@@ -16,7 +17,7 @@ Empty headers only. Once a stage is approved, the owner copies each file to the 
 | `sealed-entry.md` | `world/sealed/entry-NN.md` | Map makers and the challenger (PLAN.md section 12) |
 | `wiki-claim.md` | `human-model/wiki/<claim>.md` | AI or owner |
 
-Predictions go straight into `human-model/ledger.md`.
+Predictions are sealed and sent as `protocol/phone/AI-STEPS.md` says. The program adds them to `human-model/ledger.md` after H1.
 
 For H3, the owner supplies the BLS OEWS national files (United States only) for **every year from 2010 to 2025**, saved as
 `oews_2010.csv` to `oews_2025.csv`. The same folder needs the
@@ -50,5 +51,5 @@ report is checked (weeks 7-8).
 - `tests_written_at` must not be later than `assigned_at`, the time of the coin flip. `study_minutes` is 45 for each topic.
 - `pass_mark` names an outside event, a number and a date. Leave out "carry on as now"; the scorer adds it.
 - `coin`: `heads` gives `topic_1` the AI-chosen method, `tails` gives it to `topic_2`.
-  The other topic gets the fixed method.
+  The other topic gets the fixed method. The program flips it, `pair_id` runs from 1 to 30, and no row may be corrected.
 - `p` runs from 0 to 1. `b` and `c` use one `money_unit` and one `period` for every direction.

@@ -140,6 +140,12 @@ class Files(unittest.TestCase):
         old, new = ((ROOT / "protocol" / f"PLAN-v{v}.md").read_text() for v in ("1.1", "1.4"))
         for n in (1, 2, 3, 4, 6, 7, 8):
             self.assertEqual(section(old, n), section(new, n), f"section {n}")
+
+    def test_version_1_5_leaves_the_question_maths_and_stop_rules_alone(self):
+        section = lambda text, n: text.split(f"\n## {n}. ")[1].split("\n## ")[0]
+        old, new = ((ROOT / "protocol" / f"PLAN-v{v}.md").read_text() for v in ("1.4", "1.5"))
+        for n in (1, 4, 7, 12):
+            self.assertEqual(section(old, n).strip(), section(new, n).strip(), f"section {n}")
         self.assertEqual((ROOT / "PLAN.md").read_text(), new)
 
 

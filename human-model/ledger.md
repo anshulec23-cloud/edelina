@@ -1,8 +1,8 @@
 # Ledger
 
-Append only. Record a prediction before its test: `recorded_at` is an ISO time with an
-offset, and `predicted` is a proportion from 0 to 1. The first prediction for a `test_id`
-stands. `code/scoring.py` reads the Predictions table, so keep its columns.
+Append only. H1 guesses are sealed by the phone program (PLAN.md section 13), which adds them here after the last H1 test. `recorded_at` is GitHub's
+time and `predicted` is a proportion from 0 to 1. The first prediction for a `test_id` in this file stands. `code/scoring.py` reads the Predictions and
+Tested skills tables, so keep their columns.
 
 ## Predictions
 
@@ -20,20 +20,30 @@ The coach writes its plan for the AI-method topic here before study starts.
 
 Named by the owner before the first test. They do not change later. Write each name in `raw/tests.csv` exactly as it is here.
 
-| listed_at | skill |
-|---|---|
-| 2026-12-31 | probability/statistics |
-| 2026-12-31 | logic |
-| 2026-12-31 | charts/data |
-| 2026-12-31 | Python |
-| 2026-12-31 | argument analysis |
-| 2026-12-31 | economics/finance |
-| 2026-12-31 | physics/engineering |
-| 2026-12-31 | biology/health |
+The owner accepted the limits on 2027-01-01. They keep the 16 skills and the 5 probe topics apart.
+
+| listed_at | skill | limits for the test writer |
+|---|---|---|
+| 2026-12-31 | probability/statistics | |
+| 2026-12-31 | logic | |
+| 2026-12-31 | charts/data | |
+| 2026-12-31 | Python | |
+| 2026-12-31 | argument analysis | |
+| 2026-12-31 | economics/finance | |
+| 2026-12-31 | physics/engineering | |
+| 2026-12-31 | biology/health | |
+| 2027-01-01 | algebra and calculus | no probability |
+| 2027-01-01 | chemistry | no biochemistry or thermodynamics |
+| 2027-01-01 | geography and earth science | |
+| 2027-01-01 | world history | no art |
+| 2027-01-01 | psychology | no language or statistics questions |
+| 2027-01-01 | computer networks | |
+| 2027-01-01 | agriculture and food | no nutrition, health or fibre crops (textiles) |
+| 2027-01-01 | logistics and operations | no pricing, finance or chart reading |
 
 ## Probe topics
 
-The owner lists all five before the first probe (PLAN.md section 11). None may be one of the 8 tested skills or be used in H2.
+The owner lists all five before the first probe (PLAN.md section 11). None may be one of the 16 tested skills or be used in H2.
 
 | listed_at | probe_id | topic | time of day | question type (before the probe) |
 |---|---|---|---|---|

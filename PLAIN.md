@@ -4,7 +4,9 @@ This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
 **Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Later versions:
 1.1 adds a profile of how you work, 1.2 allows a sealed map of the world's industries, 1.3 widens that map to
-100 or more niches and lets it rank them, and 1.4 (1 January 2027) fixes how the small learning trials are run. Week 1 starts on Monday 4 January 2027. No one has been measured and no real job data has been
+100 or more niches and lets it rank them, 1.4 (1 January 2027) fixes how the small learning trials are run, and 1.5 (same day) makes the
+three tests harder to fool and adds phone logging. Week 1 starts on Monday 4 January 2027 if phone logging works by 21:00 on 3 January, otherwise on 11 January
+with every later date a week later. No one has been measured and no real job data has been
 used. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea
@@ -21,24 +23,20 @@ exists. That fixing is called the **freeze**. Without it, it is easy to move the
 
 ## Question 1: can AI predict your scores?
 
-Before each test, the AI writes down the score it expects, such as 0.65 for 65%. Afterwards the guess is compared
-with the real mark. The gap is the **error**. This is done 40 times.
+Before each test, the AI writes down the score it expects, such as 0.65 for 65%, and seals it so you can't see it. Afterwards the guess is
+compared with the real mark. The gap is the **error**. This is done 80 times.
 
-You take one 20-question test a week in each of 8 skills, for 6 weeks. The skills are probability/statistics, logic, charts/data,
-Python, argument analysis, economics/finance, physics/engineering and biology/health. The first test in each skill only sets a starting
-point, so the other 5 weeks give 8 x 5 = 40 predictions. A missed test can be made up until 28 February 2027. Fewer than 40 by then
-means no result, which is not a pass. The study tests in question 2 do not count here.
+You take one 10-question test a week in each of 16 skills, for 6 weeks. The list is in `human-model/ledger.md`. The first test in each skill only
+sets a starting point, so the other 5 weeks give 16 x 5 = 80 predictions. A missed test can be made up until the end of week 8. Fewer than 80 by
+then means no result, which is not a pass.
 
-A low error alone proves little, because most people score close to what they scored before. So the AI must beat
-a simple formula that averages your earlier results and gives old ones less weight (the **Beta estimate**).
+A low error alone proves little, because most people score close to what they scored before. So the AI must beat **ten simple formulas**. Examples:
+repeat the last score; average your old marks; or average them and add a few points a week because people improve.
 
-**To pass:** the AI's average error is at least 10% smaller than the formula's, and also at least 10% smaller than simply
-repeating your last score. Luck must be an unlikely explanation for beating the formula.
+**To pass:** the AI's average error is at least 5% smaller than that of every one of the ten formulas, and luck is an unlikely explanation each time.
 
-- Example: the formula is wrong by 10 points on average. If repeating your last score is
-  wrong by 12, the AI must be wrong by 9 or less: it has to beat the better of the two.
-- **A fail does not mean the AI knows nothing.** In simulation, even an AI that knew your exact level failed
-  about 4 times in 10 when your level was steady.
+- In simulation, an AI that knew your exact level passed 84 to 98 times in 100, but only 46 if all your skills are nearly alike.
+- Ordinary formulas passed 0 to 6 times in 100. A formula tuned with hindsight passed up to 31 times.
 - If it fails, the AI's picture of you is not used for decisions.
 
 ## Question 2: does AI coaching help?
@@ -46,14 +44,16 @@ repeating your last score. Luck must be an unlikely explanation for beating the 
 You learn 60 topics, in 30 pairs of similar difficulty. The two topics share no content, and no topic is used twice. In each pair:
 
 1. A separate AI chat writes both tests, 30 questions each. You and the coach never see them early.
-2. Then a coin decides which topic gets the AI-chosen method. The other gets the fixed method: three 15-minute
+2. Then a program flips a coin that decides which topic gets the AI-chosen method. The other gets the fixed method: three 15-minute
    sessions on days 1, 3 and 5, mostly testing yourself.
 3. You study each topic for 45 minutes in total, with the same materials and tools. The AI may change only the order,
    explanations, practice questions and timing. It writes its plan down first.
 4. Seven days after your last session on a topic, you take its test without AI. For the fixed method that is day 12.
-5. A fresh chat marks both together, without knowing which method was used. You see no mark until both are done.
+5. A fresh chat finds test questions you had already practised, and these are left out. A program then marks both tests. You see no mark until both are done.
 
-**To pass:** the AI side wins by at least 5 percentage points on average, and luck is an unlikely explanation.
+**To pass:** the AI side wins by at least 5 percentage points on average, luck is an unlikely explanation, and no more than 3 pairs are unfinished.
+
+- **A pass is not proof.** Useless coaching passes about 2% of the time if all goes well, but up to about 10% if several things go wrong at once.
 
 - The coin matters. If you chose, you might give AI the easier topics.
 - If AI coaching truly adds 10 points, the rule spots it about 8 to 10 times in 10, depending on how well the
@@ -85,20 +85,21 @@ The signal is called **shortage**. It scores each job by how fast its employment
 three years. The idea is that when both rise, employers may be short of people. But it measures growth, so a pass does not prove a shortage.
 
 A **backtest** checks this on history: stand in an old year, pick the 20 top-scoring jobs, then see what happened
-over the next three years. It needs the US files for every year from 2010 to 2025. That allows 10 starting years, 2013 to 2022.
+later. The three years that count start two years after the pick, because each file mixes three years of surveys and would otherwise show a
+false trend. It needs the US files for every year from 2010 to 2025. That allows 8 starting years, 2013 to 2020.
 With fewer, there is no verdict.
 
 **To pass:** those 20 jobs must grow more than
 
 - the 20 picked by employment growth alone (**momentum**), and
-- 95% of 10,000 random picks.
+- 99% of 10,000 random picks.
 
 **They must do this twice:** once with all jobs, and once without the jobs whose codes were split, merged or changed. The US
-statistics office brought in new job definitions between 2019 and 2021. That can look like steady growth. In simulation, with 5% of jobs
-redefined, a useless signal passed 7% to 50% of the time without this second check and about 5% with it. How big
+statistics office brought in new job definitions between 2019 and 2021. That can look like steady growth. In an earlier simulation of the old rule,
+with 5% of jobs redefined, a useless signal passed 7% to 50% of the time without this second check and about 5% with it. How big
 the real effect is, nobody has measured here. The check will not catch every changed definition.
 
-Growth here means employment times typical pay, compared with the average job. Jobs without the same code in all three years needed are
+Growth here means employment times typical pay, compared with the average job. Jobs without the same code in all four years needed are
 left out and counted.
 
 **What a pass would not mean:**
@@ -124,7 +125,7 @@ changes nothing in the three questions above.
 | Persistence | How long you stay with a hard problem (10 minutes at most), and how many sessions you skip |
 
 A **probe** is one of these small learning trials. There are five, on five unfamiliar topics: music theory,
-contract law, art history, linguistics and textiles. They cannot be any of your 8 tested skills, and
+contract law, art history, linguistics and textiles. They cannot be any of your 16 tested skills, and
 you cannot use them again in question 2.
 
 You study all five the same way: 20 minutes reading one short text, then recalling it from memory and checking, with no AI help. One chat writes
@@ -195,13 +196,18 @@ and that is acceptable: you then use the fixed method.
 - **Four pass-rule flaws were found and fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
 - **Some details are undecided.** See `protocol/AMBIGUITIES.md`.
 
+## Logging on your phone
+
+You reply to messages in the GitHub app: `start`, then your letters, and three numbers in the evening. A program does the rest. The steps are in
+`protocol/phone/PHONE-STEPS.md`. Free hours and probes are still logged by hand.
+
 ## What is in the folders
 
 | Place | What it holds |
 |---|---|
 | `PLAN.md` | The full plan |
 | `protocol/` | Open questions, fixed rule flaws, change log and blank log sheets |
-| `human-model/raw/` | Your test results and daily logs. Only you write here. Empty now |
+| `human-model/raw/` | Your test results and daily logs. Only you and the phone program write here. Empty now |
 | `human-model/ledger.md` | AI predictions, probe topics, study plans, results and failures. Empty now |
 | `world/` | Job-market sources and directions. `world/sealed/` holds the map: do not open it yet |
 | `code/` | Programs that apply the pass rules, with tests |

@@ -1,5 +1,7 @@
 # Can a useless AI pass? Findings of 31 December 2026
 
+*About the rules up to version 1.4. Version 1.5 changed them. To repeat `attacks.py`, check out commit 84a8952.*
+
 **Yes, on all three tests.** H1 is the weakest: a simple formula can pass it without breaking a rule.
 H2 holds if the log is honest and pairs are well matched. H3 may pass because of how the job files are built.
 
