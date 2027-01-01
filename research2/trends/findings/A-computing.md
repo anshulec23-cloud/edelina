@@ -12,11 +12,11 @@ Written 2027-01-01. Searches run: about 55 web searches and 150 database counts.
 | Orders and funding, US | Relativity Networks: $40m follow-on order from an unnamed large cloud firm, and $22m raised | [DCD](https://www.datacenterdynamics.com/en/news/relativity-networks-completes-22m-raise-as-hollow-core-fiber-provider-secures-40m-hyperscaler-contract/), Aug 2026, `search` |
 | Users | Microsoft says it has met its goal of 15,000 km and that customer traffic runs on it. Not audited | [Microsoft](https://techcommunity.microsoft.com/blog/azurenetworkingblog/hollow-core-fiber-in-azure%E2%80%99s-network-delivering-in-2026-and-scaling-what%E2%80%99s-next/4582365), 2026, `search` |
 | Prices | Analyst estimate: $3,000-5,000 per fibre-km; about 10% of output is usable, against over 95% for normal fibre | [MapYourTech](https://mapyourtech.com/cost-per-kilometer-hollow-core-against-smf-builds/), mid-2026, `search` |
-| Papers | "hollow-core fiber": 228 (2024), 266 (2025), 299 (2026, incomplete). Per 100,000 articles: 3.8 each year. **Flat** | OpenAlex, title and abstract, type:article, `data` |
+| Papers | "hollow-core fiber": 228 (2024), 266 (2025), 299 (2026, incomplete). Per 100,000 articles: 3.8 each year, flat. In vetted journals it rose modestly: 5.9 (2023) to 7.6 (2026) | OpenAlex, title and abstract, type:article, `data` |
 
 **Compared with what.** Tiny. The 2026 shortfall of ordinary fibre alone is put at 180m fibre-km ([TrendForce](https://www.trendforce.com/presscenter/news/20261019-13275.html), 2026-10-19, `search`). Microsoft's 15,000 km is under 0.01% of that (the two kilometre counts may not match exactly).
 **Who disagrees.** MapYourTech's cost study: a joint costs about $150 against $15, so the premium pays only where delay or distance matters.
-**Best rival explanation.** It is one more piece of AI data-centre spending by a few giants, not a new general cable. The flat paper count shows this is buying, not a research wave.
+**Best rival explanation.** It is one more piece of AI data-centre spending by a few giants, not a new general cable. Papers rose only modestly, so this is mostly buying, not a research wave.
 **Test.** By 31 Dec 2027, at least one more publicly reported hollow-core purchase of $20m or more. **80%.** Basis: two in August 2026 alone; judgement.
 **Watch next.** Price per km, usable share of output, tenders by China Mobile and China Unicom.
 

@@ -4,6 +4,7 @@ Written 2027-01-01. Searches run: about 75, plus 12 OpenAlex counts, 12 GitHub c
 **Read this first.** Every news, government and company site I tried was blocked here. So all web evidence is `search` (a search summary, page not opened). Only OpenAlex, GitHub, FRED and the local Indeed file are `data`. Paper shares are per 100,000 journal articles; 2026 is incomplete.
 
 > **Corrected after the attack** (`../attack/G.md`). Chances marked "now" replace the scout's. Final grades are in `../attack/ANSWERS.md`.
+> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise quoted here kept its direction there, but most were smaller.
 
 ## G1. Governments are buying their own small imaging satellites faster, a few of them already in orbit
 **Claim.** Mid-sized states have bought imaging satellites for over ten years, but the pace and speed of delivery jumped from 2025, partly because rented pictures can be switched off. **Stage:** climbing. **Proposed grade:** A, cut to B by the attack.

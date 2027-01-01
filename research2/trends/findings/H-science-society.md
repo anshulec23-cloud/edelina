@@ -2,6 +2,7 @@
 Written 2027-01-01. Searches run: about 72 web searches and 60 database calls.
 
 > **Corrected after the attack** (`../attack/H.md`). Chances marked "now" replace the scout's. Final grades are in `../attack/ANSWERS.md`.
+> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise quoted here kept its direction there, but most were smaller.
 
 **Limit.** News and publisher sites could not be opened here, so every web row is `search` (a summary was seen, not the page). `data` rows are my own counts. 2026 paper counts are incomplete because indexing runs late. "Core journals" means OpenAlex's `is_core` filter.
 

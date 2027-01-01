@@ -24,3 +24,5 @@ All variants run will be reported. Windows overlap, so there are fewer independe
 ## Change after the first results were seen (2027-01-01)
 **What was seen.** R1 and R2 passed, R3 failed, R4 missed its rule narrowly. But S1 was polluted: several "booms" came from one upload site or one database. Example: 7,045 of 10,611 "relativity" articles in 2026 are self-uploads on Zenodo, and 13,992 of 16,738 "species distribution" articles are records from the Atlas of Living Australia.
 **Check added before it was run.** Repeat S1 and R1-R3 using only journals on OpenAlex's "core" list. The same pass rules apply. It was chosen after seeing the first results, so it can weaken a result but not add one.
+
+**Second change (2027-01-01), after the attack on X1.** OpenAlex switched to a rebuilt index in November 2025, so raw counts across that date are not alike. Every phrase count used in the findings was repeated in vetted journals (`recheck_papers.py`, `papers_core_recheck.csv`).

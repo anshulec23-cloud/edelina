@@ -2,6 +2,7 @@
 Written 2027-01-01. Searches run: about 60, plus 16 paper counts, 9 GitHub counts and 1 exchange-rate series.
 
 > **Corrected after the attack** (`../attack/D.md`). Chances marked "now" replace the scout's. Final grades are in `../attack/ANSWERS.md`.
+> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise quoted here kept its direction there, but most were smaller.
 
 **Read this first.** Most official and news sites were blocked, so most rows are `search` (a search summary, not the page). `full` and `data` rows are the strong ones. Paper counts are OpenAlex journal articles, shown per million articles that year. All-article totals: 5.49m (2023), 6.97m (2025), 7.94m (2026 so far). 2026 is incomplete and its mix may shift, so treat 2026 shares as rough.
 
@@ -87,7 +88,7 @@ Written 2027-01-01. Searches run: about 60, plus 16 paper counts, 9 GitHub count
 | Standard wording | Verisk, which writes model forms for US insurers, issued three optional generative-AI exclusions, effective January 2026 | [Independent Agent](https://www.independentagent.com/vu_resource/verisk-to-roll-out-new-general-liability-exclusions-for-generative-ai-exposures/). `search` |
 | Law due | EU no-fault product liability now names software; deadline 9 December 2026. Most member states were late | [Lexology](https://www.lexology.com/library/detail.aspx?g=22d3c294-134a-4e62-8592-142e5182743e), Dec 2026. `search` |
 | Funding | AIUC, which certifies and insures AI agents, raised a reported $40m in September 2026 | [Activant](https://activantcapital.com/research/who-owns-the-risk-layer-for-ai/), Oct 2026. `search` |
-| Papers | "AI agents" with "liability": 2 articles in 2023, 11 in 2025, 99 in 2026 (0.4, 1.6 and 12.5 per million) | OpenAlex. `data` |
+| Papers | "AI agents" with "liability": 2 articles in 2023, 11 in 2025, 99 in 2026. In vetted journals only 1, 7 and 23 | OpenAlex. `data` |
 
 **Compared with what.** Aon estimates that over 90% of AI exposure sits in policies that say nothing either way ([Aon](https://assets.aon.com/-/media/files/aon/reports/2026/aon-ai-fact-sheet-2026.pdf), 2026, `search`). No total of AI premiums was found.
 **Who disagrees.** The biggest brokers. Marsh told insurers it cannot support broad AI exclusions, and its chief executive says they are not widely applied ([InsurTech Voice](https://insurtechvoice.com/news/marsh-insurance-news/)). Aon and WTW agree ([The Insurer](https://www.theinsurer.com/ti/news/aon-and-wtw-add-to-broker-pressure-on-ai-exclusions-2026-10-08/), Oct 2026). `search`.

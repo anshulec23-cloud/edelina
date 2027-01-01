@@ -4,6 +4,7 @@ Written 2027-01-01. Searches run: about 80, plus 5 kinds of database pull.
 Most news, regulator and university sites are blocked here, so almost everything is `search` (a search summary seen, page not opened). `data` rows are my own pulls. Several rows rest on trade blogs; those are flagged.
 
 > **Corrected after the attack** (`../attack/F.md`). Chances marked "now" replace the scout's. Final grades are in `../attack/ANSWERS.md`.
+> **Paper counts.** OpenAlex rebuilt its index in November 2025, so raw counts before and after are not alike. Counts in vetted journals only are in `../data/papers_core_recheck.csv`. Every rise quoted here kept its direction there, but most were smaller.
 
 ---
 
