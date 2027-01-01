@@ -102,3 +102,6 @@ Twelve candidates are clearly not about AI (6-16 and 18). Number 17 is mixed and
 - **The cut-offs (4, 2,000, 60%, 50%, 2, 10,000, 3 times) are judgement [G].** They were not fitted to data. Publish the raw numbers so others can try different ones.
 - **One coder**, the same kind of AI that chose the topics. Ideally a second person codes "on topic" for 6 topics.
 - **24 topics is small.** With 18 tries, one or two could pass by luck.
+
+## Changes
+- **2027-01-01, before any YouTube data was seen.** Note only; no rule changed. General web research on these topics had already been seen when the rules were written (for example, that free grid protection videos exist). So the guesses above are informed, not blind.
