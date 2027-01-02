@@ -146,7 +146,14 @@ class Files(unittest.TestCase):
         old, new = ((ROOT / "protocol" / f"PLAN-v{v}.md").read_text() for v in ("1.4", "1.5"))
         for n in (1, 4, 7, 12):
             self.assertEqual(section(old, n).strip(), section(new, n).strip(), f"section {n}")
-        self.assertEqual((ROOT / "PLAN.md").read_text(), new)
+
+    def test_version_1_6_changes_only_the_split_of_probe_study(self):
+        old, new = ((ROOT / "protocol" / f"PLAN-v{v}.md").read_text().split("\n") for v in ("1.5", "1.6"))
+        changed = [(a, b) for a, b in zip(old, new, strict=True) if a != b]
+        self.assertEqual([b.split(" ")[0] for _, b in changed], ["Version", "**Probe"])
+        a, b = changed[1]
+        self.assertEqual(a.replace("20 minutes reading", "8 minutes reading").replace("then recalling", "then 12 minutes recalling"), b)
+        self.assertEqual((ROOT / "PLAN.md").read_text(), "\n".join(new))
 
 
 if __name__ == "__main__":

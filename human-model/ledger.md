@@ -53,7 +53,7 @@ The owner lists all five before the first probe (PLAN.md section 11). None may b
 | 2026-12-31 | p4 | linguistics | morning | |
 | 2026-12-31 | p5 | textiles | afternoon | |
 
-**Study method for all five probes** (set by the owner, 2027-01-01): 20 minutes reading one short written text, then recalling it from memory and checking. A chat that has not seen the questions
+**Study method for all five probes** (set by the owner, 2027-01-01): 8 minutes reading one short written text, then 12 minutes recalling it from memory and checking. A chat that has not seen the questions
 writes the text. No AI help during study.
 
 ## World map opened

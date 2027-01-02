@@ -1,7 +1,13 @@
 # Change log
 
-**Version 1.5 is frozen** and replaces version 1.4. Copies of each version are in this folder (`PLAN-v1.0.md` to
-`PLAN-v1.5.md`); never edit them.
+**Version 1.6 is frozen** and replaces version 1.5. Copies of each version are in this folder (`PLAN-v1.0.md` to
+`PLAN-v1.6.md`); never edit them.
+
+## 2027-01-01, version 1.6: how probe study time is split
+
+Requested by the owner; made by Claude (model version in the commit message). No data had been collected and no probe had been run.
+
+- Section 11: the 20 minutes of study are 8 minutes reading, then 12 minutes recalling from memory and checking, for all five probe topics. Nothing else in the plan changed.
 
 ## 2027-01-01, version 1.5: harder tests to fool, and phone logging
 
