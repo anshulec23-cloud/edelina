@@ -1,6 +1,6 @@
 # Ambiguities and assumptions
 
-For PLAN.md version 1.5, written 2026-12-31 and updated 2027-01-01 by Claude Opus 5.6. Nothing here changes
+For PLAN.md version 1.6, written 2026-12-31 and updated 2027-01-01 by Claude Opus 5.6. Nothing here changes
 the plan. "Current choice" is what the scaffold or `code/scoring.py` does until the owner decides.
 Simulated figures come from made-up data under stated assumptions; they are estimates.
 
@@ -23,7 +23,7 @@ Flaws found in the pass rules on 2026-12-31 are in `RULE_FLAWS.md`. The owner ap
 - The owner said the text is written without seeing the questions, but not where the questions come from. They are written from the finished text. Otherwise a test could ask about things the text
   leaves out, and a low gain would say nothing about learning.
 - So "learning speed" means points gained from reading and recalling one short text. It may not hold for lessons, videos or practice.
-- The plan does not split the 20 minutes between reading and recalling, or set the length of a text. *Suggested:* choose both before the first probe and keep them the same.
+- Settled in version 1.6: 8 minutes reading, then 12 minutes recalling and checking. The plan still does not set the length of a text. *Suggested:* choose it before the first probe, short enough to read in 8 minutes.
 
 ## Update for version 1.3: niches and rankings
 

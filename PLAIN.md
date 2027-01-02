@@ -2,12 +2,12 @@
 
 This explains `PLAN.md` for a beginner. If the two disagree, `PLAN.md` wins.
 
-**Status: nothing has started.** The plan was frozen as version 1.0 on 31 December 2026. Later versions:
+**Status: no test has been taken and nothing about you has been measured.** Market research was done early, against the plan's own order (see "Your profile"). The plan was frozen as version 1.0 on 31 December 2026. Later versions:
 1.1 adds a profile of how you work, 1.2 allows a sealed map of the world's industries, 1.3 widens that map to
 100 or more niches and lets it rank them, 1.4 (1 January 2027) fixes how the small learning trials are run, and 1.5 (same day) makes the
-three tests harder to fool and adds phone logging. Week 1 starts on Monday 4 January 2027 if phone logging works by 21:00 on 3 January, otherwise on 11 January
-with every later date a week later. No one has been measured and no real job data has been
-used. Every number below from a simulation is made up to test the rules, and is labelled.
+three tests harder to fool and adds phone logging, and 1.6 (same day) splits the study time in the small learning trials. Week 1 starts on Monday 4 January 2027 if phone logging works by 21:00 on 3 January, otherwise on 11 January
+with every later date a week later. Dates below assume
+4 January. No one has been measured, and the job-signal test has not been run on real data. Every number below from a simulation is made up to test the rules, and is labelled.
 
 ## The idea
 
@@ -128,7 +128,7 @@ A **probe** is one of these small learning trials. There are five, on five unfam
 contract law, art history, linguistics and textiles. They cannot be any of your 16 tested skills, and
 you cannot use them again in question 2.
 
-You study all five the same way: 20 minutes reading one short text, then recalling it from memory and checking, with no AI help. One chat writes
+You study all five the same way: 8 minutes reading one short text, then 12 minutes recalling it from memory and checking, with no AI help. One chat writes
 the text without seeing any questions. Another then writes 30 questions of one type from it and splits them at random into the three tests.
 
 At the end of week 6 (14 February 2027) an AI chat writes a report. Every claim shows its evidence, how sure it is and what would prove
@@ -137,12 +137,15 @@ it wrong. "High" confidence is not allowed, because six weeks is short.
 **How rough is it?** Five probes with 10-question tests can put your average learning speed about 20 points off either way, from
 question luck alone (an estimate, assuming scores near 65% and independent questions). Treat it as a hint, not a measurement.
 
-Market research starts only after you have checked the report, with one exception. AI agents may already make a **sealed map** of the
+**The plan's order:** market research starts only after you have checked the report, with one exception. AI agents may already make a **sealed map** of the
 world's industries and of at least 100 niches (narrow markets). The niches are scored 0-5 on seven measures, by rules fixed before the search
 (`protocol/world-research/RULES.md`). The top 30 are studied and the top 10 attacked by a separate agent. A high score means fast change and tight
 supply. It does not mean "good for you", and the map gives no advice.
 You, the coach and the profile chat do not open it until you have checked the report, because knowing what is in it could change what you
 choose, enjoy or score. The seal is a promise, not a lock.
+
+**What really happened.** The reports in `research/`, `research2/` and `research3/` were made before the profile, and on 2 January 2027 you chose to open the map early.
+Both are in the ledger under Failures. No pass rule changes. The cost is that your profile report must say: "these interests may come from what was read, not from the person".
 
 The report can suggest directions to look at, but it cannot choose one.
 
@@ -177,10 +180,11 @@ citizenship, money and time can still rule out an option.
 
 **Your limit is 10 hours a week for everything.** Estimated use, not counting time to set up tests:
 
-- Weeks 1-6: 8 skill tests a week. At 20 minutes each, about 2.7 hours. The profile adds at most 1 hour 50 minutes, so about 4.5 hours in all.
+- Weeks 1-6: 16 skill tests a week. At about 17 minutes each (1.5 minutes a question, plus 2 to open and send), that is about 4.5 hours. The profile adds at most 1 hour 50 minutes, so about 6.4 hours in all.
+  At 2 minutes a question it is about 7.7 hours.
 - Weeks 7-8: market research has 2 weeks instead of 4. The sealed map gives it a head start, but it must be checked again.
-- Weeks 9-23: 4 topics at 45 minutes and 4 tests at about 30 minutes, so about 5 hours a week, or 75 hours in all.
-  That leaves about 5 hours a week for all three directions.
+- Weeks 9-23: 4 topics at 45 minutes and 4 tests of 30 questions at about 45 minutes, so about 6 hours a week, or 90 hours in all.
+  That leaves about 4 hours a week for all three directions together. The 90-day test in `research2/FINAL.md` asks for 8, so it does not fit. Ways out are in `protocol/PROPOSALS.md`.
 
 Built-in brakes: university and work come first, and sleep averaging under 7 hours in a week means doing less. When time is
 short, cut direction work first, then study pairs. You can stop at any time, for any reason. Dropped pairs may make question 2 fail,
@@ -190,11 +194,12 @@ and that is acceptable: you then use the fixed method.
 
 - **You are one person.** Results are about you, not about people in general.
 - **You know which method you are using.** Your expectations can affect the result.
-- **The 10 starting years overlap.** They hold only about 4 separate three-year periods, so the job test is weaker than
-  "10 years" sounds.
+- **The 8 starting years overlap.** They hold only about 3 separate three-year periods, so the job test is weaker than
+  "8 years" sounds.
 - **Passing all three questions would not prove the whole idea.** It would not show that AI can pick and deliver a good career.
 - **Four pass-rule flaws were found and fixed.** `protocol/RULE_FLAWS.md` explains what was wrong and what you chose.
-- **Some details are undecided.** See `protocol/AMBIGUITIES.md`.
+- **The repository is public, but the plan says to keep it private.** Your sleep, study hours and marks would be visible to anyone. Only you can change this, in the repository's settings.
+- **Some details are undecided.** See `protocol/AMBIGUITIES.md` and `protocol/PROPOSALS.md`.
 
 ## Logging on your phone
 
@@ -206,11 +211,16 @@ You reply to messages in the GitHub app: `start`, then your letters, and three n
 | Place | What it holds |
 |---|---|
 | `PLAN.md` | The full plan |
-| `protocol/` | Open questions, fixed rule flaws, change log and blank log sheets |
+| `protocol/` | Open questions, proposals waiting for you, fixed rule flaws, change log and blank log sheets |
 | `human-model/raw/` | Your test results and daily logs. Only you and the phone program write here. Empty now |
-| `human-model/ledger.md` | AI predictions, probe topics, study plans, results and failures. Empty now |
-| `world/` | Job-market sources and directions. `world/sealed/` holds the map: do not open it yet |
+| `human-model/ledger.md` | Your 16 skills, probe topics, failures, and later the AI predictions, study plans and results |
+| `world/` | Job-market sources and directions. `world/sealed/` holds the map |
 | `code/` | Programs that apply the pass rules, with tests |
+| `research/`, `research2/`, `research3/` | Market research, made early. Start with `research3/ONE-PAGE.md`, which sums up all three |
+| `brain/` | `research/` and `research2/` as a clickable map |
+| `labs/` | Two lessons, on chips and power electronics. Using them before your last weekly test could move your scores |
+| `audit/` | Attempts to cheat the pass rules, and what they found |
+| `phone/` | Made by the phone program when you start it. Not there yet |
 
 To check the programs on made-up data: `python -m unittest discover -s code/tests`
 

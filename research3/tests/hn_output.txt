@@ -1,0 +1,23 @@
+All stories per month: [25066, 22442, 120626, 24074, 25259, 23833, 25523, 25433, 25340, 26620, 25237, 27342, 341777, 375088, 413321, 29599, 28632, 212712, 677479, 288445, 996454, 1335839, 1989091, 4007029]
+All stories, every month (bad counts)      11092261 stories   30230 with 100+    0.3%  (0.3-0.3)
+Months used: 13
+All stories, plausible months only           334400 stories   15702 with 100+    4.7%  (4.6-4.8)
+Bet 1, open chips                               398 stories      28 with 100+    7.0%  (4.9-10.0)
+   of these, YouTube links                       25 stories       1 with 100+    4.0%  (0.7-19.5)
+   stories per phrase: tiny tapeout 8, verilog 50, fpga 229, asic 51, chip design 71
+Bet 2, power electronics                         44 stories       0 with 100+    0.0%  (0.0-8.0)
+   of these, YouTube links                        3 stories       0 with 100+    0.0%  (0.0-56.2)
+   stories per phrase: power electronics 5, power supply 29, buck converter 0, inverter 9, gallium nitride 1
+Bet 3, faster AI                                836 stories      47 with 100+    5.6%  (4.3-7.4)
+   of these, YouTube links                       11 stories       0 with 100+    0.0%  (0.0-25.9)
+   stories per phrase: vllm 215, gpu kernel 34, cuda 448, nanogpt 23, inference engine 136
+Bet 4, robot motors                             145 stories      19 with 100+   13.1%  (8.6-19.6)
+   of these, YouTube links                        2 stories       1 with 100+   50.0%  (9.5-90.5)
+   stories per phrase: brushless motor 0, motor controller 1, robot arm 28, actuator 15, servo 101
+Bet 5, specifications                           455 stories      29 with 100+    6.4%  (4.5-9.0)
+   of these, YouTube links                        7 stories       0 with 100+    0.0%  (0.0-35.4)
+   stories per phrase: formal verification 132, lean 4 149, theorem prover 39, tla+ 81, formally verified 75
+Comparison: from scratch                       1047 stories      82 with 100+    7.8%  (6.4-9.6)
+   of these, YouTube links                       96 stories       3 with 100+    3.1%  (1.1-8.8)
+   stories per phrase: from scratch 1047
+Added later: bet 4 without 'servo'               44 stories       2 with 100+    4.5%  (1.3-15.1)

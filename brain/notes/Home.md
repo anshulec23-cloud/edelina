@@ -2,7 +2,7 @@
 
 273 notes and 333 links, made from `research/` and `research2/` on 2 January 2027.
 
-Your plan puts market research after the profile report due 14 February 2027. Reading this sooner breaks that order.
+Your plan puts market research after the profile report due at the end of week 6: 14 February 2027, or 21 February if week 1 starts on 11 January. Reading this sooner breaks that order.
 
 Start with [[Bet 1 - Open chips, really made|Bet 1]] and [[Bet 2 - Power electronics, measured|Bet 2]].
 

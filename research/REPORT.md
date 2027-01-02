@@ -2,7 +2,7 @@
 
 Written 1 January 2027. Nothing here is investment advice.
 
-> **Before you read.** `PLAN.md` section 11 says market research starts only after you have checked your profile report, due by 14 February 2027. Reading this first could change what you choose in your free hours, and could lift your economics and finance scores. The safest choice is to stop here until then. If you read on, write the date in `human-model/ledger.md` under Failures. This research could not do that for you, because it was told to write only in `research/`.
+> **Before you read.** `PLAN.md` section 11 says market research starts only after you have checked your profile report, due by 14 February 2027. Reading this first could change what you choose in your free hours, and could lift your economics and finance scores. The safest choice is to stop here until then. If you read on, write the date in `human-model/ledger.md` under Failures. This research could not do that for you, because it was told to write only in `research/`. <br><br>**Note, 2 January 2027.** Two parts of section 12 are out of date. `../research2/FINAL.md` dropped energy forecasting, because general AI models now match trained ones. The chip costs €395 with its board, not about €370.
 
 **Labels.** **[F]** is a reported fact. **[E]** is someone's estimate or forecast. **[G]** is a guess. Most late-2026 numbers were seen only in search summaries, because the original sites were blocked here. Every source, date and reading mark is in the batch files named in each section.
 

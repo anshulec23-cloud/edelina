@@ -1,7 +1,23 @@
 # Change log
 
-**Version 1.5 is frozen** and replaces version 1.4. Copies of each version are in this folder (`PLAN-v1.0.md` to
-`PLAN-v1.5.md`); never edit them.
+**Version 1.6 is frozen** and replaces version 1.5. Copies of each version are in this folder (`PLAN-v1.0.md` to
+`PLAN-v1.6.md`); never edit them.
+
+## 2027-01-02, documents corrected; the plan stays at version 1.6
+
+Requested by the owner; made by Claude (model version in the commit message). **No pass rule and no word of the plan changed.** No data had been collected.
+
+- Version 1.6 (8 minutes reading, 12 recalling) was waiting in an unmerged pull request. It is now in the live plan.
+- Ledger: the owner's choice to open the map early, and the market research done before the profile, are logged under Failures.
+- `PLAIN.md`: 16 tests a week instead of 8, 8 starting years instead of 10, longer hours for study pairs, all folders listed, and the early research stated.
+- Dated correction notes in `research/REPORT.md`, `research2/FINAL.md`, `research2/money/REPORT.md` and `research2/skills/REPORT.md`. Small fixes in `phone/`, `DRAFT-FIXES.md` and `brain/`.
+- New: `PROPOSALS.md` (not applied) and `research3/`.
+
+## 2027-01-01, version 1.6: how probe study time is split
+
+Requested by the owner; made by Claude (model version in the commit message). No data had been collected and no probe had been run.
+
+- Section 11: the 20 minutes of study are 8 minutes reading, then 12 minutes recalling from memory and checking, for all five probe topics. Nothing else in the plan changed.
 
 ## 2027-01-01, version 1.5: harder tests to fool, and phone logging
 

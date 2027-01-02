@@ -196,7 +196,7 @@ for n in nodes:
         s += ["## Links", ""] + [f"- {wiki(o)}: {'(guess) ' if l['guess'] else ''}{l['why']} ([source]({line_url(l['at'])}))" for l, o in mine] + [""]
     s += ["## Sources", ""] + [f"- [{a['p']}, line {a['l']}]({line_url(a)})" for a in n["at"]] + [f"- [{w['t']}]({w['u']}), cited by the report" for w in n["web"]]
     open(os.path.join(d, fname(n["title"]) + ".md"), "w", encoding="utf-8").write("\n".join(s) + "\n")
-s = ["# Home", "", f"{len(nodes)} notes and {len(D.LINKS)} links, made from `research/` and `research2/` on 2 January 2027.", "", "Your plan puts market research after the profile report due 14 February 2027. Reading this sooner breaks that order.", "", "Start with [[Bet 1 - Open chips, really made|Bet 1]] and [[Bet 2 - Power electronics, measured|Bet 2]].", "",
+s = ["# Home", "", f"{len(nodes)} notes and {len(D.LINKS)} links, made from `research/` and `research2/` on 2 January 2027.", "", "Your plan puts market research after the profile report due at the end of week 6: 14 February 2027, or 21 February if week 1 starts on 11 January. Reading this sooner breaks that order.", "", "Start with [[Bet 1 - Open chips, really made|Bet 1]] and [[Bet 2 - Power electronics, measured|Bet 2]].", "",
      "**Evidence:** strong, medium, weak, guess or untested, points against, or topic (not graded). Each note says why. Search `tag:#evidence/strong` to filter.", ""]
 for k, label in KINDS:
     s += [f"## {label}", ""] + [f"- {wiki(n['id'])} ({EV[n['ev']].lower()})" for n in nodes if n["kind"] == k] + [""]
@@ -207,7 +207,7 @@ SHAPE = {"bet": ('(["', '"])'), "field": ('("', '")'), "skill": ('["', '"]'), "c
 STYLE = ["classDef strong fill:#0e3d7e,stroke:#0e3d7e,color:#fff", "classDef medium fill:#1b64be,stroke:#1b64be,color:#fff", "classDef weak fill:#cce3fd,stroke:#2370cd,color:#111",
          "classDef guess fill:#fff,stroke:#666,color:#111,stroke-dasharray:4 3", "classDef against fill:#b3282a,stroke:#b3282a,color:#fff", "classDef topic fill:#e4e4e4,stroke:#777,color:#111"]
 s = ["# Map", "", "Small pictures of the second brain, for reading on a phone. Made from `research/` and `research2/` on 2 January 2027. Every line is a link in the data, with a source in `brain.html` and in `notes/`.", "",
-     "Your plan puts market research after the profile report due 14 February 2027. Reading this sooner breaks that order.", "",
+     "Your plan puts market research after the profile report due at the end of week 6: 14 February 2027, or 21 February if week 1 starts on 11 January. Reading this sooner breaks that order.", "",
      "**Colour shows evidence:** dark blue is strong, mid blue is medium, pale blue is weak, white with a dashed edge is a guess or untested, red means evidence points against, grey is a topic. A dotted line is a guess.", ""]
 for title, sub, mids in D.MAPS:
     s += [f"## {title}", "", sub, "", "```mermaid", '%%{init: {"flowchart": {"nodeSpacing": 14, "rankSpacing": 26, "padding": 7}}}%%', "flowchart LR"]

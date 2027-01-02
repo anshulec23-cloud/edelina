@@ -1,6 +1,6 @@
 # PLAN.md: Project Blank Canvas
 
-Version 1.5, frozen on 2027-01-01 at the owner's instruction. It replaces version 1.4, changes the rules of H1, H2 and H3 after an audit (sections 3 and 6) and adds phone logging (section 13). No data had been collected.
+Version 1.6, frozen on 2027-01-01 at the owner's instruction. It replaces version 1.5 and changes one detail in section 11: how the 20 minutes of probe study are split. No data had been collected.
 
 ## 1. Question
 Can AI learn how one person works, study the economy, choose a direction and help that person get there, with evidence for each step?
@@ -121,7 +121,7 @@ It describes how the subject works. It has no pass rule and changes nothing in H
 
 **Probes.** One in each of weeks 1-5, with retests in weeks 2-6. Each takes 40 minutes: test (5), study (20), test (5), hard problem (10). The retest takes 5. The owner lists five unfamiliar, unlike topics in the ledger before the first probe. A probe topic cannot be repeated, reused in H2, or overlap the 16 tested skills. A separate chat writes the tests and the hard problem for each topic. No answers or marks are shown until after the retest. Probes rotate between morning, afternoon and evening.
 
-**Probe study.** The same for all five topics: 20 minutes reading one short written text, then recalling it from memory and checking against the text. The five texts are about the same length. A chat that has not seen the questions writes the text, and the subject first sees it when study starts. No other material and no AI help during study.
+**Probe study.** The same for all five topics: 8 minutes reading one short written text, then 12 minutes recalling it from memory and checking against the text. The five texts are about the same length. A chat that has not seen the questions writes the text, and the subject first sees it when study starts. No other material and no AI help during study.
 
 **Probe tests.** The test-writing chat gets the finished text and writes 30 questions on it as one pool, all of one question type, which is recorded in the ledger before the probe. It replaces questions that answer each other, then splits the pool into three 10-question tests by a random draw, not by choice.
 

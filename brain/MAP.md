@@ -2,7 +2,7 @@
 
 Small pictures of the second brain, for reading on a phone. Made from `research/` and `research2/` on 2 January 2027. Every line is a link in the data, with a source in `brain.html` and in `notes/`.
 
-Your plan puts market research after the profile report due 14 February 2027. Reading this sooner breaks that order.
+Your plan puts market research after the profile report due at the end of week 6: 14 February 2027, or 21 February if week 1 starts on 11 January. Reading this sooner breaks that order.
 
 **Colour shows evidence:** dark blue is strong, mid blue is medium, pale blue is weak, white with a dashed edge is a guess or untested, red means evidence points against, grey is a topic. A dotted line is a guess.
 
