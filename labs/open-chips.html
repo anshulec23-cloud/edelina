@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open chips lesson</title>
+<meta name="claude:search" content="An interactive beginner lesson on how digital chips work and how they are tested. You guess first, then run six small simulations: a gate made of switches, a rippling adder, a clock that is too fast, random testing, a hunt for ten planted bugs, and defects on a wafer. Cobalt blue with pink and yellow chip-layout colours. Also: chip verification explainer, digital logic simulator.">
+<style>/* Red Hat Display, SIL Open Font License 1.1 */@font-face{font-family:"Red Hat Display";font-weight:800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1330);--ink:light-dark(#12152b,#f1f2ff);--dim:light-dark(#50557a,#b4b9e0);--soft:light-dark(#eef0ff,#191f49);--line:light-dark(#c6cbee,#3b4380);--one:light-dark(#1f3bd1,#8fa2ff);--onone:light-dark(#fff,#0f1330);--bad:light-dark(#c9250f,#ff8a76);--onbad:light-dark(#fff,#2b0802);--hero:light-dark(#1f3bd1,#1a2fa6);--pink:#ff9ccb;--yel:#ffdb57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(27px,4vw,38px);margin-bottom:14px;text-wrap:balance}h3{font-size:20px;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit}
+.band{padding:clamp(36px,6vw,72px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+.tint{background:var(--soft)}
+.hero{background:var(--hero);color:#fff}.hero .in{display:grid;gap:28px;align-items:center}
+.hero svg{width:100%;max-width:460px;display:block;margin:auto}
+.hero p{font-size:18px}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:6px}
+nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid #ffffff80;border-radius:8px;text-decoration:none;font-size:15px}
+nav a.done{background:#fff;color:#1a2fa6}
+.work{display:grid;gap:22px;margin-top:22px}
+@media(min-width:780px){.hero .in{grid-template-columns:1fr 1fr}.work{grid-template-columns:1.1fr 1fr;align-items:start}.sim{position:sticky;top:16px}}
+.sim{margin:0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.sim svg,.sim canvas{display:block;width:100%;height:auto}
+.q{font-weight:700;font-size:19px;line-height:1.35}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--one);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--one);outline-offset:2px}
+.hero a:focus-visible{outline-color:#fff}
+button.go,button[aria-pressed=true]{background:var(--one);color:var(--onone)}
+button:disabled{cursor:default;opacity:.6}
+.guess{display:grid;gap:10px}.guess .q{margin:0 0 4px}.guess button{text-align:start}
+.guess button.pick{background:var(--ink);color:var(--bg);border-color:var(--ink);opacity:1}
+.guess .skip{border-color:transparent;background:none;text-decoration:underline;padding-inline:0;color:var(--dim)}
+.guess.done .skip,.guess.done button:not(.pick){display:none}
+.after{margin-top:16px}.verdict{font-weight:700;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ctl{display:block;margin:0 0 16px}.ctl span{display:flex;justify-content:space-between;gap:12px;font-weight:600}.ctl output{font-variant-numeric:tabular-nums;text-align:end}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--one);touch-action:pan-y}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.check input{width:24px;height:24px;flex:none;accent-color:var(--one)}
+.out{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:16px;max-width:none}.out b{color:var(--ink)}
+.big{font-size:38px;font-variant-numeric:tabular-nums}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}.pair small{display:block;font-size:14px;color:var(--dim);line-height:1.35}
+.bits{display:grid;grid-template-columns:44px repeat(9,minmax(0,1fr));gap:3px;align-items:center;font-variant-numeric:tabular-nums}
+.bits>*{text-align:center;font-size:14px}.bits .n{text-align:start;font-weight:600;font-size:13px}
+.bit{min-height:40px;padding:0;border:1.5px solid var(--one);border-radius:5px;font-weight:700;font-size:17px!important;display:grid;place-items:center;background:var(--bg);color:var(--ink)}
+button.bit{min-height:44px}.bit.on{background:var(--one);color:var(--onone)}.c{font-size:13px;min-height:26px;border-radius:4px;display:grid;place-items:center;color:var(--dim)}.c.on{background:var(--yel);color:#12152b;font-weight:700}
+.lane{margin:0 0 16px}.lane b{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}.lane i{display:block;height:18px;margin-top:4px;background:var(--one);border-radius:0 4px 4px 0}.lane.bad i{background:var(--bad)}
+.lanes{position:relative}.lane b{position:relative;z-index:1}.lane b span{background:var(--bg)}.edge{position:absolute;top:0;bottom:0;border-left:3px solid var(--ink)}
+ol.bugs{list-style:none;margin:0;padding:0;display:grid;gap:6px}ol.bugs li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1.3}
+ol.bugs li::before{content:"?";width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--dim);font-weight:700}
+ol.bugs li.got{border-color:var(--bad)}ol.bugs li.got::before{content:"✕";background:var(--bad);color:var(--onbad);border:0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:center}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
+.tint pre{background:var(--bg)}
+.two{display:grid;gap:26px}@media(min-width:780px){.two{grid-template-columns:1fr 1fr}}
+.end li{margin-bottom:8px}.end ol,.end ul{padding-inline-start:22px;margin:0 0 14px}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink)}
+.lev{transition:transform .35s}
+@media(prefers-reduced-motion:reduce){.lev{transition:none}}
+@media(max-width:779px){.work{display:block}.sim{margin-bottom:22px}}
+@media(max-width:779px) and (min-height:561px){
+.live .sim:not(.tall),.live .split>.pin{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 8px 12px -8px #0006}
+.live .sim>svg,.live .sim>canvas{max-height:36vh;object-fit:contain}.live .cells{max-width:34vh}
+.live .split{display:contents}.live .split>*{margin-bottom:16px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="in">
+<div>
+<h1>Can you catch ten bugs hidden in a chip?</h1>
+<p style="margin-top:16px">Six small experiments take you from one switch to a working chip. You need no background. Guess first each time. Being wrong is fine: it shows you where to look.</p>
+<nav aria-label="Steps" id="nav"><a href="#s1">Switch</a><a href="#s2">Add</a><a href="#s3">Clock</a><a href="#s4">Luck</a><a href="#s5">Hunt</a><a href="#s6">Make</a></nav>
+</div>
+<svg id="die" viewBox="0 0 400 400" role="img" aria-label="Drawing of a chip seen from above, with eight adder blocks lighting up in turn"></svg>
+</div></header>
+
+<main>
+<section class="band" id="s1"><div class="in">
+<h2>A chip is a lot of tiny switches</h2>
+<p>A wire in a chip carries one of two values. <b>1</b> means it is joined to power. <b>0</b> means it is joined to ground. A <b>transistor</b> is a switch that another wire opens or closes.</p>
+<p>Here are four of them. The two top switches close when their input is <b>0</b>. The two bottom switches close when their input is <b>1</b>. The output takes the value of whichever side it is joined to.</p>
+<div class="work">
+<figure class="sim"><svg id="gate" viewBox="0 0 340 330" role="img" aria-label="Four switches between power and ground"></svg></figure>
+<div>
+<div class="guess" data-right="0" role="group" aria-labelledby="q1"><p class="q" id="q1">Both inputs are 0 now, and the output is 1. You set both inputs to 1. What is the output?</p>
+<button>0</button><button>1</button><button>Nothing: it is joined to neither side</button></div>
+<div class="after" hidden><p class="verdict"></p>
+<p>Both bottom switches closed, so the output is joined to ground. This is a <b>NAND gate</b>. Its output is 0 only when both inputs are 1. Any digital circuit can be built from NAND gates alone.</p>
+<p>Tap the inputs to fill in the table.</p>
+<div class="row"><button id="inA"></button><button id="inB"></button></div>
+<table><thead><tr><th>A</th><th>B</th><th>Output</th></tr></thead><tbody id="truth"></tbody></table></div>
+</div></div>
+<p class="out"><b>What this leaves out:</b> real transistors are not perfect switches. They leak a little when off, take time to change, and use energy each time they do. Voltages between 0 and 1 exist for a moment.</p>
+</div></section>
+
+<section class="band tint" id="s2"><div class="in">
+<h2>Nine gates add one digit, and the carry has to walk</h2>
+<p>Chips count with 1s and 0s. The eight columns are worth 128, 64, 32, 16, 8, 4, 2 and 1. So 00000101 is 4 + 1 = 5. Adding works as on paper: when a column overflows, it passes a <b>carry</b> to the next one on the left.</p>
+<p>Each column here is nine NAND gates. Every gate needs one <b>step</b> to react, so a column must wait for the carry from its neighbour.</p>
+<div class="work">
+<figure class="sim"><div class="bits" id="bits"></div>
+<div class="pair" style="margin:16px 0 0"><div><span class="big" id="now">0</span><small>on the output wires at step <b id="stp">0</b></small></div><div><span class="big" id="true">0</span><small>the right answer</small></div></div></figure>
+<div>
+<div class="guess" data-right="2" role="group" aria-labelledby="q2"><p class="q" id="q2">All wires start at 0. Which sum takes the most steps to come out right?</p>
+<button>3 + 4</button><button>170 + 85</button><button>255 + 1</button></div>
+<div class="after" hidden><p class="verdict"></p>
+<p id="t2"></p>
+<label class="ctl" for="step"><span>Step through time <output id="stepo"></output></span><input type="range" id="step" min="0" max="22" value="0"></label>
+<div class="row"><button id="play">Play again</button><button data-sum="3,4">3 + 4</button><button data-sum="170,85">170 + 85</button><button data-sum="255,1">255 + 1</button></div>
+<p>Tap any A or B digit to try your own sum. Watch the output pass through wrong answers on the way.</p></div>
+</div></div>
+<p class="out"><b>What this leaves out:</b> every gate takes the same time here. Real gates differ by type, load, heat and voltage, and long wires add delay. Real chips also use cleverer adders that send carries ahead. Each run starts from 0 + 0.</p>
+</div></section>
+
+<section class="band" id="s3"><div class="in">
+<h2>The clock does not wait for the right answer</h2>
+<p>A chip keeps time with a <b>clock</b>. At every tick, small memory cells copy whatever is on the wires. A faster clock means more sums a second, but less time for the carry to walk.</p>
+<p>We pretend that one gate step takes 0.1 nanoseconds (a nanosecond is a billionth of a second). The bars show how long each sum needs. The upright line is the tick.</p>
+<div class="work">
+<figure class="sim"><div class="lanes" id="lanes"></div></figure>
+<div>
+<div class="guess" data-right="1" role="group" aria-labelledby="q3"><p class="q" id="q3">The tick comes a little before 255 + 1 is ready. What does the chip do?</p>
+<button>It waits, and the sum is late</button><button>It stores a wrong number and carries on</button><button>It stops and reports an error</button></div>
+<div class="after" hidden><p class="verdict"></p>
+<p>Nothing warns you. Worse, the easy sums still come out right. If your tests only use easy sums, they all pass and the chip is still broken.</p>
+<label class="ctl" for="mhz"><span>Clock speed <output id="mhzo"></output></span><input type="range" id="mhz" min="300" max="3000" step="10" value="600"></label>
+<p id="t3" aria-live="polite"></p></div>
+</div></div>
+<p class="out"><b>What this leaves out:</b> memory cells need the value to be steady for a moment before and after the tick. Clocks also arrive slightly unevenly. Real tools do not try sums one by one: they add up the delay of every path and report the slowest, like the last bar. That can be cautious: it may count a path that no sum ever uses.</p>
+</div></section>
+
+<section class="band tint" id="s4"><div class="in">
+<h2>Random tests repeat themselves</h2>
+<p>Our adder takes two numbers from 0 to 255. That makes 256 × 256 = <b>65,536</b> possible pairs. Each dot in the square is one pair. Suppose a bug shows up for exactly one of them, marked by the ring.</p>
+<div class="work">
+<figure class="sim"><canvas id="sq" width="512" height="512" role="img" aria-label="Square of 65,536 input pairs, filled in where a test landed"></canvas></figure>
+<div>
+<div class="guess" data-right="1" role="group" aria-labelledby="q4"><p class="q" id="q4">You run 65,536 tests, each a random pair. What is the chance that you hit the bug?</p>
+<button>100%: one test for every pair</button><button>About 63%</button><button>About 10%</button></div>
+<div class="after" hidden><p class="verdict"></p>
+<p>Random tests land on some pairs twice and miss others. With as many tests as pairs, about 37% of the square stays empty. Each pair has the same chance of being missed.</p>
+<div class="pair"><div><span class="big" id="cov"></span><small>of pairs tested in this run</small></div><div><span class="big" id="hit"></span><small id="hits"></small></div></div>
+<label class="ctl" for="n4"><span>Number of random tests <output id="n4o"></output></span><input type="range" id="n4" min="6" max="19" step="1" value="16"></label>
+<div class="row"><button id="again">Run again</button><button id="hundred">Do 100 runs</button></div>
+<p id="t4" aria-live="polite"></p>
+<p><b>Why not test every pair?</b> Here you can. But two 32-bit numbers make 2<sup>64</sup> pairs. At a billion tests a second that takes about <b id="yrs"></b> years.</p></div>
+</div></div>
+<p class="out"><b>What this leaves out:</b> real bugs are rarely one lonely pair, and many need a certain order of events. Test teams also steer random tests towards likely trouble instead of picking evenly.</p>
+</div></section>
+
+<section class="band" id="s5"><div class="in">
+<h2>Ten bugs are hidden. Find them.</h2>
+<p>The design is now a <b>clipping adder</b>: add A and B, but never go above 255. So 200 + 100 gives 255. We made ten copies and hid one bug in each. A test feeds in a pair and compares the output with the right answer.</p>
+<p>You have two kinds of test. <b>Random</b> tests pick any pair. <b>Hand-picked</b> tests use values near the edges: 0, 1, 127, 128, 254 and 255, each against each other. That makes 36 tests.</p>
+<div class="work">
+<figure class="sim tall"><ol class="bugs" id="bugs"></ol></figure>
+<div>
+<div class="guess" data-right="1" role="group" aria-labelledby="q5"><p class="q" id="q5">Which finds more of the ten bugs?</p>
+<button>1,000 random tests</button><button>36 hand-picked tests</button><button>About the same</button></div>
+<div class="after" hidden><p class="verdict"></p>
+<div class="pair"><div><span class="big" id="r1k"></span><small>found by 1,000 random tests</small></div><div><span class="big" id="r36"></span><small>found by 36 hand-picked tests</small></div></div>
+<p>Designers slip at edges, so edges are where to look. But this is a fair warning too: we planted these bugs, so the edge values suit them. Two bugs are still hiding. Build your own test plan.</p>
+<label class="ctl" for="rn"><span>Random tests <output id="rno"></output></span><input type="range" id="rn" min="0" max="5" value="0"></label>
+<p class="q" style="font-size:17px;margin-bottom:8px">Hand-picked values</p><div class="row" id="vals"></div>
+<label class="check"><input type="checkbox" id="all">Every pair, once each</label>
+<label class="check"><input type="checkbox" id="formal">Every pair, from every state the chip can reach</label>
+<div class="row" style="margin-top:12px"><button id="run" class="go">Run my tests</button><button id="tell">Reveal the hidden ones</button></div>
+<p id="t5" aria-live="polite"></p></div>
+</div></div>
+<p>The last tick box is the idea behind <b>formal checking</b>, which the free tool SymbiYosys does. It covers every input and every <b>state</b>, meaning everything the chip can remember. Real tools reason with logic instead of trying each case, which is how they cope with much larger designs.</p>
+<p class="out"><b>What this leaves out:</b> it assumes you know the right answer for every input. In real work that is often the hard part. A real chip also has far more states than this one, so formal checks often cover only the first so many clock ticks, and can run out of time.</p>
+</div></section>
+
+<section class="band tint" id="s6"><div class="in">
+<h2>Then a factory makes it, with specks of dirt</h2>
+<p>Chips are made side by side on a round slice of silicon called a <b>wafer</b>. Tiny specks and scratches land at random. In this model, one speck on a chip kills it.</p>
+<div class="work">
+<figure class="sim"><canvas id="waf" width="640" height="640" role="img" aria-label="Wafer with good and dead chips"></canvas></figure>
+<div>
+<div class="guess" data-right="2" role="group" aria-labelledby="q6"><p class="q" id="q6">You make the chip twice as wide and twice as tall, so four times the area. How many good chips do you get from one wafer?</p>
+<button>About half as many</button><button>About a quarter as many</button><button>Far fewer than a quarter</button></div>
+<div class="after" hidden><p class="verdict"></p>
+<p id="t6a"></p>
+<div class="pair"><div><span class="big" id="good"></span><small id="goods"></small></div><div><span class="big" id="yld"></span><small>good on average, from the formula</small></div></div>
+<label class="ctl" for="side"><span>Chip width and height <output id="sideo"></output></span><input type="range" id="side" min="5" max="25" value="10"></label>
+<label class="ctl" for="d0"><span>Specks per square centimetre <output id="d0o"></output></span><input type="range" id="d0" min="0" max="1" step="0.05" value="0.5"></label>
+<label class="check"><input type="checkbox" id="dbug">Add one bug to the design</label>
+<div class="row" style="margin-top:12px"><button id="wagain">Make another wafer</button></div>
+<p id="t6" aria-live="polite"></p></div>
+</div></div>
+<p>On a shared run such as Tiny Tapeout, one tile is <a href="https://tinytapeout.com/faq/">about 0.16 × 0.1 mm</a>. Specks would rarely hit something so small, so your real risk is a bug in the design. That is why testing comes before making.</p>
+<p class="out"><b>What this leaves out:</b> real specks come in clusters, not all of them kill, and big chips carry spare parts. The model also ignores the gaps cut between chips. The speck rates are examples, not any factory's numbers.</p>
+</div></section>
+
+<section class="band end" id="next"><div class="in">
+<h2>Now do it for real</h2>
+<p id="score"></p>
+<div class="two"><div>
+<h3>The clipping adder, in Verilog</h3>
+<p>Verilog is a language for describing circuits. This is the whole correct design from the bug hunt.</p>
+<pre><code id="vlog">`timescale 1ns/1ps
+module satadd (
+  input  [7:0] a,
+  input  [7:0] b,
+  output [7:0] y
+);
+  wire [8:0] s = a + b;            // 9 bits, so the carry is kept
+  assign y = s[8] ? 8'd255 : s[7:0];
+endmodule</code></pre><div class="row"><button data-copy="vlog">Copy</button></div></div>
+<div><h3>The test, in Python with cocotb</h3>
+<p>The edge values first, then 1,000 random pairs.</p>
+<pre><code id="coco">import random
+import cocotb
+from cocotb.triggers import Timer
+
+EDGE = [0, 1, 127, 128, 254, 255]
+
+@cocotb.test()
+async def clips_at_255(dut):
+    pairs = [(a, b) for a in EDGE for b in EDGE]
+    pairs += [(random.randrange(256), random.randrange(256))
+              for _ in range(1000)]
+    for a, b in pairs:
+        dut.a.value = a
+        dut.b.value = b
+        await Timer(1, "ns")
+        want = min(a + b, 255)
+        got = int(dut.y.value)
+        assert got == want, f"{a}+{b}: got {got}, want {want}"</code></pre><div class="row"><button data-copy="coco">Copy</button></div></div></div>
+<h3>How this fits the 90-day test</h3>
+<ul>
+<li><b>The skill check</b> is this hunt on your own design: someone else hides 10 bugs, and you must catch at least 8, including one that AI-only tests miss.</li>
+<li><b>Eight out of ten here proves nothing yet.</b> You saw the edge values first. Hide your own bug in the code above and ask a friend to find it.</li>
+<li><b>Starts 1 March 2027.</b> These pages are practice, not the start of the test.</li>
+</ul>
+<div class="row"><button id="reset">Clear my guesses and start again</button></div>
+</div></section>
+</main>
+
+<script id="model">
+// Pure maths, no page access. tests/chips.test.mjs reads this block out of the page and checks it.
+const M = (() => {
+  const nand = (a, b) => (a & b) ^ 1;
+
+  // --- 8-bit ripple adder, nine NAND gates a column, every gate one step late ---
+  const BITS = 8;
+  const bitsOf = v => Array.from({length: BITS}, (_, i) => v >> i & 1);
+  // gate order in a column: n1..n7, sum, carry out
+  function tick(st, a, b) {
+    return st.map((g, i) => {
+      const c = i ? st[i - 1][8] : 0, [n1, n2, n3, n4, n5, n6, n7] = g;
+      return [nand(a[i], b[i]), nand(a[i], n1), nand(b[i], n1), nand(n2, n3), nand(n4, c),
+              nand(n4, n5), nand(c, n5), nand(n6, n7), nand(n1, n5)];
+    });
+  }
+  const same = (x, y) => x.every((g, i) => g.every((v, j) => v === y[i][j]));
+  const read = st => st.reduce((t, g, i) => t + (g[7] << i), st[BITS - 1][8] << BITS);
+  function settle(st, a, b) { for (let k = 0; k < 200; k++) { const n = tick(st, a, b); if (same(n, st)) return st; st = n; } throw Error('never settles'); }
+  // Everything that happens after the inputs change from (a0,b0) to (a,b).
+  function trace(a, b, a0 = 0, b0 = 0) {
+    let st = settle(Array.from({length: BITS}, () => Array(9).fill(0)), bitsOf(a0), bitsOf(b0));
+    const A = bitsOf(a), B = bitsOf(b), snap = s => ({value: read(s), sum: s.map(g => g[7]), carry: s.map(g => g[8])});
+    const steps = [snap(st)];
+    for (;;) { const n = tick(st, A, B); if (same(n, st)) break; st = n; steps.push(snap(st)); }
+    let ready = steps.length - 1;
+    while (ready > 0 && steps[ready - 1].value === a + b) ready--;
+    return {steps, ready};           // ready = first step from which the answer stays right
+  }
+  // Slowest path, found by adding up delays, not by trying sums.
+  function slowest() {
+    let c = 0, worst = 0;
+    for (let i = 0; i < BITS; i++) {
+      const n1 = 1, n2 = 2, n4 = n2 + 1, n5 = Math.max(n4, c) + 1, n6 = Math.max(n4, n5) + 1, n7 = Math.max(c, n5) + 1;
+      const s = Math.max(n6, n7) + 1; c = Math.max(n1, n5) + 1; worst = Math.max(worst, s, c);
+    }
+    return worst;
+  }
+  const STEP_NS = 0.1;
+  function captured(tr, mhz) { const k = Math.floor(1000 / mhz / STEP_NS + 1e-9); return tr.steps[Math.min(k, tr.steps.length - 1)].value; }
+
+  // --- random testing ---
+  function rng(seed) { let s = seed >>> 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const PAIRS = 65536;
+  const pHit = (hits, n, pairs = PAIRS) => 1 - (1 - hits / pairs) ** n;
+  const yearsFor = (bits, perSecond) => 2 ** bits / perSecond / (365.25 * 86400);
+
+  // --- the clipping adder and ten broken copies ---
+  const right = (a, b) => Math.min(a + b, 255);
+  const clip = v => Math.min(v, 255);
+  const BUGS = [
+    {name: 'Wraps round past 255 instead of clipping', f: (a, b) => a + b & 255},
+    {name: 'Ignores the top digit of B', f: (a, b) => clip(a + (b & 127))},
+    {name: 'Loses the carry from column 4 to column 5', f: (a, b) => clip(((a & 15) + (b & 15) & 15) + ((a >> 4) + (b >> 4) << 4))},
+    {name: 'Gives 0 when A equals B', f: (a, b) => a === b ? 0 : right(a, b)},
+    {name: 'Clips from 257 up, so 256 becomes 0', f: (a, b) => a + b === 256 ? 0 : right(a, b)},
+    {name: '255 + 255 gives 254', f: (a, b) => a === 255 && b === 255 ? 254 : right(a, b)},
+    {name: '0 + 0 gives 1', f: (a, b) => a + b === 0 ? 1 : right(a, b)},
+    {name: '128 + 127 gives 127', f: (a, b) => a === 128 && b === 127 ? 127 : right(a, b)},
+    {name: 'Left-over debug code: 173 + 58 gives 0', f: (a, b) => a === 173 && b === 58 ? 0 : right(a, b)},
+    {name: 'After 0 + 0 twice in a row, the next answer is 0', f: (a, b, s) => s === 2 ? 0 : right(a, b), next: (s, a, b) => a + b === 0 ? Math.min(s + 1, 2) : 0},
+  ];
+  // Feed a list of pairs to one copy, in order, starting from reset. Returns the first failure or null.
+  function runTests(bug, tests) {
+    let s = 0, n = 0;
+    for (const [a, b] of tests) { n++; const got = bug.f(a, b, s); if (got !== right(a, b)) return {a, b, got, want: right(a, b), n}; if (bug.next) s = bug.next(s, a, b); }
+    return null;
+  }
+  const edges = vs => vs.flatMap(a => vs.map(b => [a, b]));
+  const randoms = (n, r) => Array.from({length: n}, () => [r() * 256 | 0, r() * 256 | 0]);
+  function* every() { for (let a = 0; a < 256; a++) for (let b = 0; b < 256; b++) yield [a, b]; }
+  // Visit every state that can be reached from reset and try every pair in each.
+  function explore(bug) {
+    const path = new Map([[0, []]]), todo = [0]; let checks = 0;
+    for (const s of todo) for (const [a, b] of every()) {
+      checks++; const got = bug.f(a, b, s);
+      if (got !== right(a, b)) return {a, b, got, want: right(a, b), before: path.get(s), checks, states: path.size};
+      const t = bug.next ? bug.next(s, a, b) : 0;
+      if (!path.has(t)) { path.set(t, [...path.get(s), [a, b]]); todo.push(t); }
+    }
+    return {ok: true, checks, states: path.size};
+  }
+
+  // --- wafer ---
+  const WAFER_MM = 200;
+  function dies(side) {
+    const R = WAFER_MM / 2, k = Math.ceil(R / side), out = [];
+    for (let i = -k; i < k; i++) for (let j = -k; j < k; j++) {
+      const x = i * side, y = j * side;
+      if (Math.max(Math.hypot(x, y), Math.hypot(x + side, y), Math.hypot(x, y + side), Math.hypot(x + side, y + side)) <= R) out.push([x, y]);
+    }
+    return out;
+  }
+  const yieldOf = (side, perCm2) => Math.exp(-(side * side / 100) * perCm2);
+  function specks(perCm2, r) {
+    const want = perCm2 * 4 * WAFER_MM ** 2 / 400; let n = 0, t = -Math.log(1 - r());   // Poisson count
+    while (t < want) { n++; t -= Math.log(1 - r()); }
+    return Array.from({length: n}, () => [(r() - .5) * WAFER_MM, (r() - .5) * WAFER_MM]).filter(([x, y]) => Math.hypot(x, y) <= WAFER_MM / 2);
+  }
+  function wafer(side, perCm2, r) {
+    const d = dies(side), sp = specks(perCm2, r), dead = new Set(), at = new Map(d.map(([x, y], i) => [x / side + ',' + y / side, i]));
+    for (const [x, y] of sp) { const i = at.get(Math.floor(x / side) + ',' + Math.floor(y / side)); if (i !== undefined) dead.add(i); }
+    return {dies: d, specks: sp, dead};
+  }
+  return {nand, trace, slowest, captured, STEP_NS, rng, PAIRS, pHit, yearsFor, right, BUGS, runTests, edges, randoms, every, explore, WAFER_MM, dies, yieldOf, specks, wafer};
+})();
+</script>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = n => n.toLocaleString('en-US'), rnd = () => M.rng(Math.random() * 2 ** 32);
+const css = v => { const e = document.createElement('i'); e.style.color = `var(${v})`; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+const KEY = 'labs-open-chips-1';
+let S = {g: {}, v: {}};
+const load = d => { if (d && d.g && d.v) S = {g: {...d.g}, v: {...d.v}}; };
+try { load(JSON.parse(localStorage.getItem(KEY))); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const sims = {};
+
+// ---------- guess first ----------
+function reveal(id, pick, fresh) {
+  const sec = $('#' + id), g = sec.querySelector('.guess'), btn = [...g.querySelectorAll('button:not(.skip)')], right = +g.dataset.right;
+  g.classList.add('done'); sec.querySelector('.work').classList.add('live'); btn.forEach((b, i) => { b.disabled = true; b.classList.toggle('pick', i === (pick < 0 ? right : pick)); });
+  const a = btn[right].textContent, v = sec.querySelector('.verdict');
+  v.textContent = pick < 0 ? 'Answer: ' + a + '.' : pick === right ? 'You guessed right.' : 'Not this time. Answer: ' + a + '.';
+  sec.querySelector('.after').hidden = false; $(`#nav a[href="#${id}"]`).classList.add('done');
+  sims[id].open(fresh); score();
+}
+function score() {
+  const all = Object.values(S.g), did = all.filter(p => p >= 0).length;
+  const ok = Object.entries(S.g).filter(([k, p]) => p === +$('#' + k + ' .guess').dataset.right).length;
+  $('#score').textContent = !all.length ? 'Your guesses will be counted here.' : `You guessed ${did} of 6, and ${ok} ${ok === 1 ? 'was' : 'were'} right. Go back to the ones you missed tomorrow and explain the answer aloud.`;
+}
+const wire = (id, fn) => { const e = $('#' + id), k = e.type === 'checkbox' ? 'checked' : 'value'; if (id in S.v) e[k] = S.v[id]; e.addEventListener('input', () => { S.v[id] = e[k]; save(); fn(true); }); return e; };
+
+function start(hot) {
+load(hot);
+window.claude?.hot?.snapshot(() => S);
+
+// ---------- picture of a chip ----------
+{
+  const r = M.rng(7); let h = '<rect x="6" y="6" width="388" height="388" rx="6" fill="#12207a"/>';
+  for (let i = 1; i < 10; i++) for (const [x, y] of [[28 + i * 32, 16], [28 + i * 32, 360], [16, 28 + i * 32], [360, 28 + i * 32]]) h += `<rect x="${x}" y="${y}" width="24" height="24" rx="3" fill="#ffdb57"/>`;
+  for (let y = 56; y < 340; y += 18) { if (y > 145 && y < 245) continue; for (let x = 56; x < 336;) { const w = Math.min(8 + r() * 26, 344 - x), c = ['#ff9ccb', '#ff6aae', '#8fa2ff', '#c9d1ff'][r() * 4 | 0]; h += `<rect x="${x}" y="${y}" width="${w - 2}" height="14" fill="${c}"/>`; x += w; } }
+  for (let i = 0; i < 8; i++) h += `<g><rect data-d="${i}" x="${308 - i * 36}" y="158" width="33" height="84" rx="3" fill="#2c49e8" stroke="#fff" stroke-width="1.5"/><text data-t="${i}" x="${324.5 - i * 36}" y="209" text-anchor="middle" font-size="26" font-weight="700" style="fill:#fff">0</text></g>`;
+  $('#die').innerHTML = h;
+  let tr = M.trace(255, 1), k = 0;
+  const paint = () => { const s = tr.steps[Math.min(k, tr.steps.length - 1)]; s.carry.forEach((c, i) => { const on = s.sum[i]; $(`[data-d="${i}"]`).setAttribute('fill', c ? '#ffdb57' : on ? '#fff' : '#2c49e8'); const t = $(`[data-t="${i}"]`); t.textContent = on; t.style.fill = c || on ? '#12207a' : '#fff'; }); };
+  k = 9; paint();
+  if (!still) { let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).observe($('#die')); setInterval(() => { if (!seen || document.hidden) return; k = (k + 1) % (tr.steps.length + 8); paint(); }, 160); }
+}
+
+// ---------- 1 gate ----------
+{
+  let A = 0, B = 0; const seen = new Map([['00', 1]]);
+  const lever = (x, y, on, name) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/><circle cx="${x}" cy="${y + 44}" r="4" fill="var(--ink)"/><g class="lev" data-l="${name}" style="transform-origin:${x}px ${y + 44}px;transform:rotate(${on ? 0 : -32}deg)"><path d="M${x} ${y + 44}V${y}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g>`;
+  const draw = () => {
+    const o = M.nand(A, B), w = (d, on, c) => `<path d="${d}" fill="none" stroke="${on ? c : 'var(--line)'}" stroke-width="4"/>`, P = 'var(--one)', G = 'var(--ink)';
+    $('#gate').innerHTML = `<rect x="20" y="10" width="220" height="26" rx="4" fill="var(--one)"/><text x="130" y="28" text-anchor="middle" font-size="15" style="fill:var(--onone)">Power (1)</text>
+    ${w('M70 36V60', 1, P)}${w('M190 36V60', 1, P)}${w('M70 104V130H190V104', o, P)}${w('M130 130V160', 1, o ? P : G)}${w('M130 130H262', 1, o ? P : G)}
+    ${w('M130 204V226', !o, G)}${w('M130 270V292', 1, G)}
+    ${lever(70, 60, !A, 'pa')}${lever(190, 60, !B, 'pb')}${lever(130, 160, A, 'na')}${lever(130, 226, B, 'nb')}
+    <rect x="20" y="292" width="220" height="26" rx="4" fill="var(--ink)"/><text x="130" y="310" text-anchor="middle" font-size="15" style="fill:var(--bg)">Ground (0)</text>
+    <text x="84" y="88" font-size="15">A = ${A}</text><text x="204" y="88" font-size="15">B = ${B}</text><text x="146" y="188" font-size="15">A = ${A}</text><text x="146" y="254" font-size="15">B = ${B}</text>
+    <circle cx="288" cy="130" r="27" fill="${o ? 'var(--one)' : 'var(--bg)'}" stroke="var(--one)" stroke-width="3"/><text x="288" y="139" text-anchor="middle" font-size="26" font-weight="700" style="fill:${o ? 'var(--onone)' : 'var(--ink)'}">${o}</text><text x="288" y="180" text-anchor="middle" font-size="15">Output</text>`;
+    $('#inA').textContent = 'A = ' + A; $('#inB').textContent = 'B = ' + B; $('#inA').setAttribute('aria-pressed', !!A); $('#inB').setAttribute('aria-pressed', !!B);
+    $('#truth').innerHTML = ['00', '01', '10', '11'].map(k => `<tr${k === '' + A + B ? ' style="font-weight:700;background:var(--soft)"' : ''}><td>${k[0]}</td><td>${k[1]}</td><td>${seen.has(k) ? seen.get(k) : '?'}</td></tr>`).join('');
+  };
+  const set = (a, b) => { A = a; B = b; seen.set('' + a + b, M.nand(a, b)); draw(); };
+  $('#inA').onclick = () => set(A ^ 1, B); $('#inB').onclick = () => set(A, B ^ 1);
+  draw(); sims.s1 = {open: () => set(1, 1)};
+}
+
+// ---------- 2 adder ----------
+{
+  let a = 255, b = 1, k = 0, tr = M.trace(a, b), timer, open = false;
+  const bitRow = (v, n) => `<span class="n">${n}</span><span></span>` + [7, 6, 5, 4, 3, 2, 1, 0].map(i => `<button class="bit ${v >> i & 1 ? 'on' : ''}" data-in="${n},${i}" ${open ? '' : 'disabled'} aria-label="${n}, digit worth ${1 << i}: ${v >> i & 1}">${v >> i & 1}</button>`).join('');
+  const draw = () => {
+    const s = tr.steps[Math.min(k, tr.steps.length - 1)], ix = [7, 6, 5, 4, 3, 2, 1, 0], focus = document.activeElement?.dataset?.in;
+    $('#bits').innerHTML = '<span class="n">worth</span><span>256</span>' + ix.map(i => `<span>${1 << i}</span>`).join('') + bitRow(a, 'A') + bitRow(b, 'B')
+      + '<span class="n">carry</span>' + ix.map(i => `<span class="c ${s.carry[i] ? 'on' : ''}">${s.carry[i] ? '←1' : '·'}</span>`).join('') + '<span></span>'
+      + `<span class="n">sum</span><span class="bit ${s.carry[7] ? 'on' : ''}">${s.carry[7]}</span>` + ix.map(i => `<span class="bit ${s.sum[i] ? 'on' : ''}">${s.sum[i]}</span>`).join('');
+    if (focus) $(`[data-in="${focus}"]`)?.focus();
+    $('#now').textContent = s.value; $('#now').style.color = s.value === a + b ? '' : 'var(--bad)'; $('#true').textContent = open ? a + b : '?'; $('#stp').textContent = k;
+    $('#step').max = tr.steps.length - 1; $('#step').value = k; $('#stepo').textContent = `step ${k} of ${tr.steps.length - 1}`;
+  };
+  const play = () => { clearInterval(timer); if (still) { k = tr.steps.length - 1; return draw(); } k = 0; draw(); timer = setInterval(() => { if (k >= tr.steps.length - 1) return clearInterval(timer); k++; draw(); }, 280); };
+  const set = (x, y) => { a = x; b = y; tr = M.trace(a, b); play(); };
+  $('#step').oninput = e => { clearInterval(timer); k = +e.target.value; draw(); };
+  $('#play').onclick = play; $$('[data-sum]').forEach(e => e.onclick = () => set(...e.dataset.sum.split(',').map(Number)));
+  $('#bits').onclick = e => { const d = e.target.dataset.in; if (!d) return; const [n, i] = d.split(','); n === 'A' ? set(a ^ 1 << i, b) : set(a, b ^ 1 << i); };
+  const R = (x, y) => M.trace(x, y).ready;
+  $('#t2').textContent = `255 + 1 needs ${R(255, 1)} steps, because the carry walks through all eight columns. 170 + 85 needs ${R(170, 85)}: no column overflows. 3 + 4 needs ${R(3, 4)}. Size does not matter. The length of the walk does.`;
+  a = b = 0; tr = M.trace(0, 0); draw();
+  sims.s2 = {open: f => { open = true; a = 255; b = 1; tr = M.trace(a, b); if (f) play(); else { k = tr.steps.length - 1; draw(); } }};
+}
+
+// ---------- 3 clock ----------
+{
+  const sums = [[3, 4], [170, 85], [255, 1]].map(([x, y]) => ({n: `${x} + ${y}`, want: x + y, tr: M.trace(x, y)})), worst = M.slowest(), full = 3.4; let open = false;
+  const draw = () => {
+    const mhz = +$('#mhz').value, T = 1000 / mhz;
+    $('#mhzo').textContent = `${fmt(mhz)} MHz, a tick every ${T.toFixed(2)} ns`;
+    const rows = sums.map(s => { const got = M.captured(s.tr, mhz), ok = got === s.want; return {n: s.n, t: s.tr.ready * M.STEP_NS, r: open ? (ok ? `stored ${got} ✓` : `stored ${got} ✕, not ${s.want}`) : '', bad: open && !ok}; });
+    const w = worst * M.STEP_NS;
+    rows.push({n: 'Slowest path of any kind', t: w, r: open ? (w <= T + 1e-9 ? 'in time ✓' : 'too slow ✕') : '', bad: open && w > T + 1e-9});
+    $('#lanes').innerHTML = rows.map(r => `<div class="lane ${r.bad ? 'bad' : ''}"><b><span>${r.n}: ${r.t.toFixed(1)} ns</span><span>${r.r}</span></b><i style="width:${r.t / full * 100}%"></i></div>`).join('') + (open ? `<div class="edge" style="left:${T / full * 100}%"></div>` : '');
+    const bad = rows.slice(0, 3).filter(r => r.bad).length;
+    $('#t3').textContent = bad === 0 ? (rows[3].bad ? 'All three sums pass, but the slowest path is not proven safe. A real tool would refuse this speed.' : 'Safe: even the slowest path is ready. Push the clock faster.') : bad === 3 ? 'Now everything is wrong. This broken chip is easy to spot.' : `${3 - bad} of 3 sums still pass. Tests on only those would call this chip fine.`;
+  };
+  wire('mhz', draw); draw(); sims.s3 = {open: () => { open = true; draw(); }};
+}
+
+// ---------- 4 luck ----------
+{
+  const c = $('#sq'), x = c.getContext('2d'), BUG = 173 * 256 + 58; let open = false, seen = new Uint8Array(M.PAIRS), run = 0;
+  const paint = () => { x.fillStyle = css('--soft'); x.fillRect(0, 0, 512, 512); x.fillStyle = css('--one'); for (let i = 0; i < M.PAIRS; i++) if (seen[i]) x.fillRect((i >> 8) * 2, (i & 255) * 2, 2, 2);
+    const X = (BUG >> 8) * 2 + 1, Y = (BUG & 255) * 2 + 1; x.beginPath(); x.arc(X, Y, 15, 0, 7); x.lineWidth = 9; x.strokeStyle = css('--bg'); x.stroke(); x.lineWidth = 5; x.strokeStyle = css('--bad'); x.stroke(); };
+  const go = () => {
+    const N = 2 ** $('#n4').value, r = rnd(), id = ++run; $('#n4o').textContent = fmt(N); seen = new Uint8Array(M.PAIRS); let done = 0;
+    const end = () => { let n = 0; for (const v of seen) n += v; $('#cov').textContent = (n / M.PAIRS * 100).toFixed(n / M.PAIRS < .01 ? 1 : 0) + '%'; $('#hit').textContent = seen[BUG] ? 'Hit' : 'Missed'; $('#hits').textContent = 'the bug in this run'; $('#t4').textContent = `The formula says ${N} tests hit it ${(M.pHit(1, N) * 100).toFixed(M.pHit(1, N) < .1 ? 1 : 0)}% of the time.`.replace(N, fmt(N)); };
+    const part = () => { if (id !== run) return; const to = still ? N : Math.min(N, done + Math.ceil(N / 30)); for (; done < to; done++) seen[r() * M.PAIRS | 0] = 1; paint(); done < N ? requestAnimationFrame(part) : end(); };
+    $('#cov').textContent = $('#hit').textContent = '…'; part();
+  };
+  $('#again').onclick = go; wire('n4', go);
+  $('#hundred').onclick = () => { const N = 2 ** $('#n4').value, r = rnd(); let hit = 0; for (let j = 0; j < 100; j++) for (let i = 0; i < N; i++) if ((r() * M.PAIRS | 0) === BUG) { hit++; break; } $('#t4').textContent = `${hit} of 100 runs hit the bug. The formula expects about ${(M.pHit(1, N) * 100).toFixed(0)}.`; };
+  $('#yrs').textContent = fmt(Math.round(M.yearsFor(64, 1e9)));
+  paint(); sims.s4 = {open: () => { open = true; go(); }, paint};
+}
+
+// ---------- 5 hunt ----------
+{
+  const RN = [0, 10, 100, 1000, 10000, 100000], VALS = [0, 1, 2, 127, 128, 170, 254, 255], EDGE = [0, 1, 127, 128, 254, 255];
+  let on = new Set(S.v.vals || EDGE), res = Array(10).fill(null), told = false;
+  const show = () => $('#bugs').innerHTML = res.map((r, i) => `<li class="${r ? 'got' : ''}"><span>${r ? `<b>Bug ${i + 1}.</b> ${M.BUGS[i].name}. <span style="color:var(--dim)">Caught by ${r.before?.length ? 'starting with ' + r.before.map(p => p.join(' + ')).join(', then ') + ', then ' : ''}${r.a} + ${r.b}: got ${r.got}, not ${r.want}</span>` : `<b>Bug ${i + 1}.</b> ${told ? M.BUGS[i].name + '. <i>Missed</i>' : 'Still hidden'}`}</span></li>`).join('');
+  const lab = () => { $('#rno').textContent = fmt(RN[$('#rn').value]); $('#vals').innerHTML = VALS.map(v => `<button data-v="${v}" aria-pressed="${on.has(v)}">${v}</button>`).join(''); };
+  const run = () => {
+    const ed = M.edges([...on].sort((p, q) => p - q)), ra = M.randoms(RN[$('#rn').value], rnd()), all = $('#all').checked, fo = $('#formal').checked; told = false;
+    res = M.BUGS.map(b => { let r = M.runTests(b, ed) || M.runTests(b, ra); if (!r && all) r = M.runTests(b, M.every()); if (!r && fo) { r = M.explore(b); if (r.ok) r = null; } return r; });
+    show(); const n = res.filter(Boolean).length, t = ed.length + ra.length + (all ? M.PAIRS : 0);
+    $('#t5').textContent = `Caught ${n} of 10 with ${fmt(t)} ${t === 1 ? 'test' : 'tests'}${fo ? ' plus the every-state check' : ''}. ${n < 10 ? 'Missed: ' + res.map((r, i) => r ? 0 : i + 1).filter(Boolean).join(', ') + '. ' : ''}` + (n === 10 ? 'The last bug needed the chip to remember something, so no list of single pairs was sure to find it.' : n === 9 && all ? 'Every pair was tried, and one bug is still there. What could a list of single pairs never show?' : n >= 8 ? 'Good enough for the 90-day skill check, but not for a factory.' : 'Try other values, or more tests.');
+  };
+  $('#vals').onclick = e => { const v = e.target.dataset.v; if (!v) return; on.has(+v) ? on.delete(+v) : on.add(+v); S.v.vals = [...on]; save(); lab(); $(`[data-v="${v}"]`).focus(); };
+  wire('rn', lab); wire('all', () => {}); wire('formal', () => {}); $('#run').onclick = run; $('#tell').onclick = () => { told = true; show(); };
+  lab(); show();
+  sims.s5 = {open: () => { const c = t => M.BUGS.filter(b => M.runTests(b, t)).length; $('#r1k').textContent = c(M.randoms(1000, rnd())) + ' of 10'; const e = M.edges(EDGE); $('#r36').textContent = c(e) + ' of 10'; res = M.BUGS.map(b => M.runTests(b, e)); show(); $('#t5').textContent = 'The list shows what the 36 hand-picked tests caught.'; }};
+}
+
+// ---------- 6 wafer ----------
+{
+  const c = $('#waf'), x = c.getContext('2d'); let w, seed = 11, open = false;
+  const paint = () => {
+    const k = 620 / M.WAFER_MM, side = +$('#side').value, bug = $('#dbug').checked; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 640, 640); x.translate(320, 320);
+    x.beginPath(); x.arc(0, 0, 314, 0, 7); x.fillStyle = css('--soft'); x.fill(); x.lineWidth = 2; x.strokeStyle = css('--line'); x.stroke();
+    const good = css('--one'), dead = css('--bg'), bad = css('--bad'); x.lineWidth = 2; x.strokeStyle = bad;
+    w.dies.forEach(([dx, dy], i) => { const d = bug || (open && w.dead.has(i)), X = dx * k + 1.5, Y = dy * k + 1.5, L = side * k - 3; x.fillStyle = d ? dead : good; x.fillRect(X, Y, L, L); if (d) { x.strokeRect(X + 1, Y + 1, L - 2, L - 2); if (bug) { x.beginPath(); x.moveTo(X, Y); x.lineTo(X + L, Y + L); x.stroke(); } } });
+    if (open) { x.fillStyle = css('--ink'); for (const [sx, sy] of w.specks) { x.beginPath(); x.arc(sx * k, sy * k, 3.5, 0, 7); x.fill(); } }
+  };
+  const go = () => {
+    const side = +$('#side').value, d0 = +$('#d0').value, bug = $('#dbug').checked; w = M.wafer(side, d0, M.rng(seed)); paint();
+    const g = bug ? 0 : w.dies.length - w.dead.size; $('#sideo').textContent = side + ' mm'; $('#d0o').textContent = d0.toFixed(2);
+    $('#good').textContent = g; $('#goods').textContent = `good chips out of ${w.dies.length} on this wafer`; $('#yld').textContent = bug ? '0%' : (M.yieldOf(side, d0) * 100).toFixed(0) + '%';
+    $('#t6').textContent = bug ? 'A speck kills one chip. A design bug is copied into every chip, so a cleaner factory cannot help.' : 'Blue chips work. Outlined chips were hit by a speck.';
+  };
+  const e10 = M.dies(10).length * M.yieldOf(10, .5), e20 = M.dies(20).length * M.yieldOf(20, .5);
+  $('#t6a').textContent = `With half a speck per square centimetre, a wafer gives about ${Math.round(e10)} good chips at 10 mm but only about ${Math.round(e20)} at 20 mm. Fewer chips fit, and each is a bigger target.`;
+  wire('side', go); wire('d0', go); wire('dbug', go); $('#wagain').onclick = () => { seed = Math.random() * 1e9 | 0; go(); };
+  go(); sims.s6 = {open: f => { open = true; if (f) { $('#side').value = 20; S.v.side = '20'; save(); } go(); }, paint};
+}
+
+// ---------- page ----------
+$$('.guess').forEach(g => { const id = g.closest('section').id; g.insertAdjacentHTML('beforeend', '<button class="skip">Show me without guessing</button>');
+  g.onclick = e => { const b = e.target.closest('button'); if (!b || g.classList.contains('done')) return; const p = b.className === 'skip' ? -1 : [...g.querySelectorAll('button')].indexOf(b); S.g[id] = p; save(); reveal(id, p, true); }; });
+for (const [id, p] of Object.entries(S.g)) if (sims[id]) reveal(id, p, false);
+score();
+$$('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text to copy it'; } });
+$('#reset').onclick = () => { S.g = {}; S.v = {}; save(); location.hash = ''; location.reload(); };
+const recolour = () => { sims.s4.paint(); sims.s6.paint(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour); new MutationObserver(recolour).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
