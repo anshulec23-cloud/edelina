@@ -1,0 +1,56 @@
+saved adverts 3470, priced 2777, over $174,000: 1036 (37.3%)
+  albedo                       adverts   13  US-person words   13  clearance words    6
+  amperesand                   adverts   59  US-person words    0  clearance words    0
+  antora                       adverts   40  US-person words    0  clearance words    0
+  arborenergy                  adverts   26  US-person words    1  clearance words    0
+  astranis                     adverts  143  US-person words  143  clearance words    8
+  capellaspace                 adverts   15  US-person words   15  clearance words    1
+  chaosindustries              adverts  178  US-person words   62  clearance words  117
+  divergent                    adverts  141  US-person words    7  clearance words    4
+  epirus                       adverts   43  US-person words   43  clearance words   16
+  fervoenergy                  adverts   59  US-person words    0  clearance words    0
+  gridmaticinc                 adverts   10  US-person words    0  clearance words    0
+  group14                      adverts   11  US-person words    0  clearance words    0
+  hawkeye360                   adverts   32  US-person words    1  clearance words    5
+  hubblenetwork                adverts   17  US-person words   17  clearance words    0
+  ionq                         adverts  117  US-person words  117  clearance words    8
+  k2spacecorporation           adverts  251  US-person words  251  clearance words   32
+  katalyst                     adverts   40  US-person words   40  clearance words    3
+  lightmatter                  adverts   76  US-person words    0  clearance words    0
+  muonspace                    adverts  105  US-person words  105  clearance words   25
+  nerostechnologies            adverts  104  US-person words   14  clearance words   14
+  nyiso                        adverts   17  US-person words    0  clearance words    0
+  peakenergy                   adverts   28  US-person words    0  clearance words    0
+  phaidra                      adverts    8  US-person words    0  clearance words    0
+  planetlabs                   adverts  113  US-person words   50  clearance words   18
+  pluspower                    adverts    1  US-person words    0  clearance words    0
+  quaise                       adverts   10  US-person words    0  clearance words    0
+  relativity                   adverts  333  US-person words   12  clearance words    8
+  rocketlab                    adverts  570  US-person words  570  clearance words  167
+  rondoenergy                  adverts    6  US-person words    1  clearance words    0
+  stokespacetechnologies       adverts   79  US-person words   79  clearance words    1
+  submer                       adverts    7  US-person words    0  clearance words    0
+  tenstorrent                  adverts  140  US-person words    0  clearance words    0
+  trueanomalyinc               adverts  189  US-person words  189  clearance words   99
+  ursamajor                    adverts  121  US-person words  121  clearance words  121
+  vannevarlabs                 adverts   33  US-person words   16  clearance words   29
+  vardaspace                   adverts  117  US-person words  117  clearance words   13
+  vast                         adverts  202  US-person words   11  clearance words    7
+  verse                        adverts    6  US-person words    0  clearance words    0
+  yesenergy                    adverts    9  US-person words    0  clearance words    0
+live adverts 3469: US-person words 1995 (58%), clearance words 702 (20%)
+over the line: 635 of 1035 carry US-person words
+336414 missiles [('2015', 10.9), ('2016', 12.7), ('2017', 13.1), ('2018', 16.2), ('2019', 18.8), ('2020', 22.3), ('2021', 18.1), ('2022', 21.6), ('2023', 26.9), ('2024', 27.8), ('2025', 33.2), ('2026', 47.7)]
+   top 5 in FY2026, $bn: [('LOCKHEED MARTIN CORPORATION', 16.1), ('RAYTHEON COMPANY', 11.7), ('NORTHROP GRUMMAN SYSTEMS CORP', 3.8), ('LOCKHEED MARTIN CORPORATION', 2.9), ('LOCKHEED MARTIN CORPORATION', 2.6)]
+334511 radar/navigation [('2015', 9.7), ('2016', 11.8), ('2017', 12.4), ('2018', 13.2), ('2019', 14.7), ('2020', 16.6), ('2021', 13.2), ('2022', 13.9), ('2023', 17.0), ('2024', 16.8), ('2025', 18.4), ('2026', 23.5)]
+   top 5 in FY2026, $bn: [('RAYTHEON COMPANY', 3.5), ('RAYTHEON COMPANY', 2.7), ('LOCKHEED MARTIN CORPORATION', 1.5), ('LOCKHEED MARTIN CORPORATION', 1.2), ('NORTHROP GRUMMAN SYSTEMS CORPORATION', 1.0)]
+336611 ships [('2015', 14.7), ('2016', 15.9), ('2017', 18.5), ('2018', 21.0), ('2019', 22.8), ('2020', 31.2), ('2021', 20.8), ('2022', 22.3), ('2023', 26.9), ('2024', 24.2), ('2025', 37.3), ('2026', 49.7)]
+   top 5 in FY2026, $bn: [('ELECTRIC BOAT CORPORATION', 15.9), ('HUNTINGTON INGALLS INCORPORATED', 4.7), ('HUNTINGTON INGALLS INCORPORATED', 4.4), ('DAVIE DEFENSE INC.', 3.5), ('NATIONAL STEEL AND SHIPBUILDING COMPANY', 3.2)]
+3344 chips [('2015', 1.7), ('2016', 1.9), ('2017', 1.9), ('2018', 2.6), ('2019', 2.4), ('2020', 1.8), ('2021', 1.8), ('2022', 1.7), ('2023', 2.2), ('2024', 2.2), ('2025', 2.8), ('2026', 3.5)]
+   top 5 in FY2026, $bn: [('FAIRWINDS TECHNOLOGIES LLC', 0.6), ('RAYTHEON COMPANY', 0.3), ('SUPPLYCORE LLC', 0.2), ('NORTHROP GRUMMAN SYSTEMS CORPORATION', 0.2), ('ATLANTIC DIVING SUPPLY, INC.', 0.2)]
+332993 ammunition [('2015', 1.9), ('2016', 3.5), ('2017', 3.1), ('2018', 4.7), ('2019', 3.6), ('2020', 3.5), ('2021', 3.7), ('2022', 3.8), ('2023', 8.0), ('2024', 9.1), ('2025', 9.1), ('2026', 8.4)]
+   top 5 in FY2026, $bn: [('THE BOEING COMPANY', 2.1), ('RAYTHEON COMPANY', 1.1), ('NORTHROP GRUMMAN SYSTEMS CORPORATION', 0.8), ('GENERAL DYNAMICS OTS (WILKES BARRE), LLC', 0.4), ('AMTEC CORPORATION', 0.3)]
+332992 small ammunition [('2015', 0.6), ('2016', 0.4), ('2017', 0.6), ('2018', 0.7), ('2019', 0.7), ('2020', 0.7), ('2021', 0.7), ('2022', 0.8), ('2023', 0.9), ('2024', 1.3), ('2025', 1.3), ('2026', 0.9)]
+   top 5 in FY2026, $bn: [('OLIN WINCHESTER LLC', 0.7), ('THE KINETIC GROUP SALES LLC', 0.1), ('OLIN WINCHESTER, LLC', 0.1), ('HORNADY MANUFACTURING COMPANY', 0.0), ('OCR GLOBAL INC.', 0.0)]
+336412 engines [('2015', 4.6), ('2016', 6.3), ('2017', 4.7), ('2018', 8.5), ('2019', 11.2), ('2020', 9.8), ('2021', 7.3), ('2022', 11.4), ('2023', 13.9), ('2024', 8.9), ('2025', 12.4), ('2026', 12.8)]
+   top 5 in FY2026, $bn: [('RTX CORPORATION', 7.0), ('GENERAL ELECTRIC COMPANY', 1.7), ('ROLLS-ROYCE CORPORATION', 1.2), ('GENERAL ELECTRIC COMPANY', 0.5), ('BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS INTEGRATION INC.', 0.5)]
