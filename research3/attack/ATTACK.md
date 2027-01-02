@@ -4,8 +4,8 @@
 
 | # | Attack | Serious? | What was done |
 |---|---|---|---|
-| 1 | **Visa facts were never opened.** I tried 20 sources again for this attack. Every one was blocked here | Critical | Every row is marked [S]. The top of the section says to check the official page. No row is called confirmed |
-| 2 | **The best numbers come from sellers** of visa help (Edgewater, Manifest, Ellis, Global Citizen) | Major | Said in METHOD.md. The UK refusal count (2,661 of 3,240 = 82.1%) adds up, and a second firm reports a similar picture. Both may copy one government reply |
+| 1 | **Visa facts were never opened.** I tried 20 sources for this attack. Every one was blocked here | Critical | You then allowed 12 sites, and I opened the official UK, Dutch and US pages. Every figure checked there held. Two things changed: the UK refusal count is newer and worse, and the Dutch route also accepts a Dutch bachelor's or an Erasmus Mundus master's. Germany and the US visa bulletin refused automated visitors and stay [S] |
+| 2 | **The best numbers come from sellers** of visa help (Edgewater, Manifest, Ellis, Global Citizen) | Major | Said in METHOD.md. Two firms quote different Home Office replies: 82% for 2025, and 85% in the newest count. They cover different periods, so they do not conflict, but neither original reply was seen |
 | 3 | **"91% of O-1 approved" invites a wrong reading** | Major | The table now says "Not your odds" and why |
 | 4 | **The first draft assumed Indian nationality**, because the plan uses rupees | Major | Removed. Passport and birthplace are listed as unknown |
 | 5 | **Bet 4 first came out as the best topic** (13.1% reached 100 points) | Critical | Read by eye: 15 of the 17 popular "servo" stories were about a web browser engine. Rejected |
@@ -19,6 +19,6 @@
 | 13 | **"Your project fails by planning" is an opinion about you** from three days of files | Fair | Marked [G]. The file counts are facts |
 | 14 | **The UCL deadline is six days away.** Listing it may tempt you into a rushed application | Minor | Apply only if you already have a proposal and referees. Otherwise skip it |
 
-**Claims that survived only because nothing contradicted them:** the Dutch and German 2027 pay lines, Canada's 547, Singapore's S$6,000. Each rests on one or two summaries.
+**Claims that survived only because nothing contradicted them:** the German 2027 pay line, Canada's 547, Singapore's S$6,000. Each rests on one or two summaries.
 
-**What would break the report fastest:** opening the Dutch, German, UK and US official pages.
+**What would break the report fastest:** an official German page with other figures, or one US ruling on the H-1B fee.

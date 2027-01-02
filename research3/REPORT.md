@@ -4,7 +4,7 @@
 
 ## The short answer
 
-1. **Visas.** The easiest routes follow a degree, not fame. A UK, Dutch or German degree gives time to look for work. "Talent" visas are a poor first plan: the UK's digital technology route refused about 82% in 2025 [S].
+1. **Visas.** The easiest routes follow a degree, not fame. A UK, Dutch or German degree gives time to look for work. "Talent" visas are a poor first plan: the UK's digital technology route refused about 85% in the latest count [O].
 2. **Your passport and country of birth matter, and I don't know either.** US defence, some US chip work, US green-card queues and US government fellowships all depend on them.
 3. **Money.** The best-funded open door is a paid PhD place, not a grant. One date is near: University College London closes on **8 January 2027**.
 4. **Communities.** Join one project with a steady weekly rhythm. A quick first reply predicts who stays. Discords and followers are not the point.
@@ -28,11 +28,11 @@ Living in Kuwait gives no citizenship anywhere else.
 
 | Country | Easiest route for a new graduate | Numbers | Main risk |
 |---|---|---|---|
-| **UK** | Graduate visa after a UK degree | **18 months** if you apply from 1 January 2027, down from 2 years; 3 years after a PhD [[S](https://www.salford.ac.uk/askus/immigration-and-visas/changes-to-graduate-visas-from-1-january-2027)] | The sponsored job after it needs about £33,400 for new entrants, £41,700 otherwise [S] |
-| **Netherlands** | One "orientation year" after a Dutch master's, or one from a top-200 university, within 3 years [[S](https://findlawyer.nl/orientation-year-visa-netherlands/)] | Afterwards a lower pay line: €3,241 a month in 2027, against €4,523 for other under-30s [[S](https://www.envoyglobal.com/news-alert/netherlands-increases-highly-skilled-migrant-and-eu-blue-card-salary-thresholds-for-2027/)] | One year only |
+| **UK** | Graduate visa after a UK degree | **18 months** if you apply from 1 January 2027, down from 2 years; 3 years after a PhD [[O](https://www.gov.uk/graduate-visa)] | The sponsored job after it must pay £41,700 or the job's going rate. Recent graduates: at least £33,400 and 70% of the going rate [[O](https://www.gov.uk/skilled-worker-visa/when-you-can-be-paid-less)] |
+| **Netherlands** | One "orientation year", within 3 years of a Dutch bachelor's or master's, an Erasmus Mundus master's, or a master's or PhD from a top-200 university abroad [[O](https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year)] | Lower pay line for recent graduates: €3,241 a month in 2027, against €4,523 for other under-30s [[O](https://ind.nl/en/required-amounts-income-requirements)] | One year only. A bachelor's from outside the Netherlands does not count |
 | **Germany** | Opportunity Card, to look for work | 11,497 visas by June 2025 [[S](https://www.iwkoeln.de/en/studies/jeannette-michaelle-nintcheu-skilled-immigration-via-the-opportunity-card.html)]. Blue Card pay line €48,108.60 in 2027 for recent graduates [[S](https://www.gradgermany.com/blog/eu-blue-card-salary-threshold-germany-2027-eur53100-standard-eur4810860-for-graduates)] | I found no data on how many found a job. About €1,091 a month of savings must be shown |
 | **Canada** | Points system | 600 engineers and scientists invited on 26 November 2026, lowest score 547 [[S](https://immigration.ca/canada-invites-600-stem-workers-express-entry-crs-547-november-26-2026/)] | 547 is very hard without Canadian study or work [G] |
-| **US** | Student visa, then a work-permission period (OPT) | A proposed rule would charge **$70,000** for the first OPT [[S](https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees)]. Not final | Rules can change while you study |
+| **US** | Student visa, then a work-permission period (OPT) | A proposed rule would charge **$70,000** for the first OPT [[O](https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees)]. Not final; comments closed on 9 November with 8,768 received | Rules can change while you study |
 | **Singapore** | Employment Pass, needs a job offer | Minimum S$6,000 a month from January 2027 [[S](https://eiglaw.com/?p=14301)] | Few beginners earn that [G] |
 | **UAE** | Golden visa for engineers or top graduates | Conditions differ by source; a seller of visa advice says about AED 30,000 a month [[S](https://www.globalcitizensolutions.com/uae-golden-visa-for-engineers/)] | Not confirmed by an official page |
 
@@ -40,20 +40,20 @@ Living in Kuwait gives no citizenship anywhere else.
 
 | Route | Result | Read it like this |
 |---|---|---|
-| UK Global Talent, digital technology | 2,661 of 3,240 refused in 2025; about 91% in January-July 2026 [[S](https://edgewaterlegal.com/insight/tech-nation-refusing-almost-90-of-global-talent-endorsement-applications/)] | Poor. Academic and research routes are separate, and the one for university jobs was widened in April 2026 [[S](https://www.bristol.ac.uk/hr/uk-visas-and-immigration-information/global-talent-visa/)] |
-| US O-1 (extraordinary ability) | 91.0% approved, October 2025-June 2026 [[S](https://manifestlaw.com/blog/uscis-q3-fy2026-approval-data-09-09-2026)] | **Not your odds.** Lawyers file mostly strong cases, and an employer or agent must file |
-| US EB-1A (green card, extraordinary ability) | Fell to 32.2% by April-June 2026 [same, S] | Falling fast |
-| US EB-2 national interest | 35.7%, then 55.3% three quarters later [same, S] | Unstable |
+| UK Global Talent, digital technology | Latest count: 4,080 of 4,781 refused (85%), against about 70% a year before [[O](https://otb.legal/insights/global-talent-refusal-rates/), a law firm quoting the Home Office]. Another firm reports 82% for 2025 and 91% for January-July 2026 [S] | Poor. The firm also says AI chatbots often suggest this route to people who do not qualify. Academic and research routes are separate, and the one for university jobs was widened in April 2026 [[S](https://www.bristol.ac.uk/hr/uk-visas-and-immigration-information/global-talent-visa/)] |
+| US O-1 (extraordinary ability) | 91.0% approved, October 2025-June 2026 [[O](https://manifestlaw.com/blog/uscis-q3-fy2026-approval-data-09-09-2026), a law firm using government data] | **Not your odds.** Lawyers file mostly strong cases, and an employer or agent must file [[O](https://www.uscis.gov/working-in-the-united-states/temporary-workers/o-1-visa-individuals-with-extraordinary-ability-or-achievement)] |
+| US EB-1A (green card, extraordinary ability) | Fell from 74.7% to 32.2% in six quarters, to April-June 2026 [same, O] | Falling fast |
+| US EB-2 national interest | 35.7%, then 55.3% three quarters later [same, O] | Unstable |
 
-**US queues.** In January 2027 the EB-2 line for people born in India had reached people who applied before **1 March 2014** [[S](https://www.murthy.com/2026/12/22/january-2027-visa-bulletin/)]. The queue goes by birthplace, not passport. If you were born in Kuwait, you would normally be outside the India line [G: check with a lawyer].
+**US queues.** In January 2027 the EB-2 line for people born in India had reached people who applied before **1 March 2014** [[S](https://www.murthy.com/2026/12/22/january-2027-visa-bulletin/)]. The queue usually goes by country of birth, not passport, and a couple may sometimes use the better of their two birthplaces [[O](https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-6)]. So someone born in Kuwait would normally be outside the India line, whatever their passport [G: check with a lawyer].
 
-**H-1B work visa.** The $100,000 fee was **not being collected** on 18 December 2026, because courts blocked it. The government extended it on paper to September 2027. One other court sided with the government, and appeals continue [[S](https://www.ellis.com/resources/h1b-100k-fee-extended-2027), [S](https://www.fragomen.com/insights/united-states-president-trump-extends-dollar100000-h-1b-fee-but-policy-currently-vacated-by-court-order.html)]. Do not plan around either outcome.
+**H-1B work visa.** The $100,000 fee is **blocked by a court order**. The US immigration agency says it will comply, and will collect the fee if the order is lifted [[O](https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations), opened 2 January 2027]. The government extended it on paper to September 2027. One other court sided with the government, and appeals continue [[S](https://www.ellis.com/resources/h1b-100k-fee-extended-2027), [S](https://www.fragomen.com/insights/united-states-president-trump-extends-dollar100000-h-1b-fee-but-policy-currently-vacated-by-court-order.html)]. Do not plan around either outcome.
 
 ### What this does to the five bets
 
 | Bet | Limit |
 |---|---|
-| 1. Chips | Some US chip technology is export-controlled. Access depends on citizenship or permanent residence, and the employer may need a licence [[S](https://www.buchalter.com/insights/foreign-talent-domestic-risk-deemed-export-issues-in-tech-hiring/)]. Open-source chips are public, so this matters less there [G] |
+| 1. Chips | Some US chip technology is export-controlled. Showing it to a foreigner counts as exporting it to their latest country of citizenship or permanent residence. Published technology is outside these rules, which favours open chips [[O](https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734)] |
 | 2. Power electronics | Least limited of the five [G]. Grid *operators* may screen staff |
 | 3. Faster AI | Open code is open to all. Advanced hardware jobs can meet export rules |
 | 4. Robot motors | Military buyers are closed to most foreigners |
@@ -88,6 +88,7 @@ Living in Kuwait gives no citizenship anywhere else.
 | **MagNet Challenge 2** (bet 2) | 2023: 40 teams, undergraduates too | $10,000 first prizes in 2023 | Listed for 2027, no dates | [[S](https://minjiechen.github.io/assets/data/apec26-keynote.pdf)] |
 | **Summer of Code** | Most countries | 7.5% got in, 2026 | 15-30 March 2027 | Earlier report |
 | **IEEE chip design contest (PICO)** | Teams | Sign-up closed in June in 2025 | 2027 not announced | [[S](https://sscs.ieee.org/technical-committees/tc-ose/sscs-pico-design-contest/)] |
+| **Hack Club** | Ages 13-18 only | - | Too late for a final-year student | [[O](https://hackclub.com/)] |
 | **Awesome Foundation** | Anyone | $1,000, monthly | Always open | [S] |
 
 - **Nothing was found for Kuwait.** I searched for the Kuwait Foundation for the Advancement of Sciences (KFAS) and found no open student grant. That is a gap in my search, not proof.
@@ -188,7 +189,7 @@ So drop the *mentor* if you like. Keep two humans: **one outside judge** of the 
 
 ## 7. Gaps
 
-- No official visa page was opened. Japan, South Korea, Taiwan, Australia and the Gulf were barely searched.
+- Official pages were opened for the UK, the Netherlands and parts of the US rules. Germany's page and the US visa bulletin refuse automated visitors, so those rows, Canada, Singapore and the UAE rest on summaries. Japan, South Korea, Taiwan, Australia and the Gulf were barely searched.
 - No admission rates for the funded places above.
 - Nothing measured how many people a community *harmed*, or how many left silently.
 - The YouTube test has still not been run.

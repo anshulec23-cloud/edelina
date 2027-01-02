@@ -17,7 +17,7 @@
 | | How: test yourself, spread it out, get marked by someone else | Strong | You still have to do it |
 | **Getting noticed** | Supervised research helps most for graduate school. One open project for a long time beats many small fixes | Medium | Keener people choose both |
 | | Videos: "from scratch" stories do better than usual with programmers (7.8% against 4.7%) | Weak | One site. No demand shown for your topics |
-| **Limits** | Study abroad is the easiest way in. "Talent" visas mostly are not: the UK technology route refused about 82% in 2025 | Medium | Search summaries only. Your passport and birthplace are unknown |
+| **Limits** | Study abroad is the easiest way in. "Talent" visas mostly are not: the UK technology route refused about 85% in the latest count | Strong for the UK and the Netherlands, weak elsewhere | Your passport and birthplace are unknown |
 
 ## One-year target
 
