@@ -38,7 +38,7 @@ Written 2027-01-01. Labels [F]/[E]/[G], marks `full`/`abstract`/`search` and lev
 ### Coding contests
 | Route | Entrants and levels | Who notices, and evidence |
 |---|---|---|
-| **Codeforces** (open to all) | 2024 user count: median 1143; rating 1900 = top 6%; 2400 = top 0.8%; 3000 = top 0.07% ([post](https://codeforces.com/topic/127427/en5), `search`) [E]. I found no full 2026 table | Trading firms and some start-ups. **L2.** No firm was found that publishes a rating cut-off |
+| **Codeforces** (open to all) | 2024 user count: median 1143; rating 1900 = top 6%; 2400 = top 0.8%; 3000 = top 0.07% ([post](https://codeforces.com/topic/127427/en5), `search`) [E]. **Live check, 2 January 2027, official data [F]: 2.95% of recently active users are at 1900 or more and 0.38% at 2400 or more** (4.55% and 0.70% ever reached them). See `tests/LIVE-CHECKS.md` | Trading firms and some start-ups. **L2.** No firm was found that publishes a rating cut-off |
 | **ICPC** (university teams) | 73,083 students at 3,424 universities in 103 countries in 2024-25, including workshops and outreach ([fact sheet](https://icpc.global/static/media/ICPC-Fact-Sheet-2025.38e5ecab.pdf), `search`) [F]. About 140 teams of three reach the finals (background knowledge, not checked), so roughly 0.6% | Trading firms. **L2** |
 | **IICPC CodeFest** (current undergraduates and master's students, any country) | Organiser says 15,000+ students for up to 90 final seats = 0.6% | Finalists enter hiring processes at Jane Street, Citadel, Optiver, HRT, IMC, Jump and Rubrik ([post](https://codeforces.com/blog/entry/159985), `search`). **L2.** A commenter says firms still hire only people who would have got in anyway |
 | **IOI** (school pupils in national teams) | A few per country per year | Cognition's three founders are IOI gold medallists. In March 2024 it said its team of 10 held [10 golds](https://en.wikipedia.org/wiki/Cognition_AI) (`search`). **L1**: a firm describing its team is not a hiring reason |
@@ -147,7 +147,7 @@ Shares count different things (teams, students, registrations), so do not rank b
 
 | Route | Share reaching the noticed level | Who notices | Highest level found | AI damage so far | Verdict |
 |---|---|---|---|---|---|
-| Codeforces | 6% reach 1900; 0.8% reach 2400 (2024). The noticed level is a guess [G] | Trading firms, some start-ups | L2; one weak comparison study | High for online ratings | Good training; weak as proof alone |
+| Codeforces | About 3% of users are at 1900 or more, 0.4% at 2400 (January 2027). The noticed level is a guess [G] | Trading firms, some start-ups | L2; one weak comparison study | High for online ratings | Good training; weak as proof alone |
 | ICPC, CodeFest | About 0.6% reach finals | Trading-firm sponsors | L2 | Low in supervised rounds | **Worth it for current students** |
 | IMO, IOI | Well under 1% of those who try [G] | Universities, trading firms, founders | L4, no medal effect found; L2 for admission | Low: supervised | Strong but only for pupils; no extra medal effect was found |
 | Putnam | Top 500 = 11.5% | Graduate schools, by reputation | L1 | Low: supervised | Plausible, unproven |

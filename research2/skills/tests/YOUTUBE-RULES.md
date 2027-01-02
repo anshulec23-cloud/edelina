@@ -116,3 +116,4 @@ Twelve candidates are clearly not about AI (6-16 and 18). Number 17 is mixed and
   8. **Second run** at least 7 days after the first. Until then every verdict is marked "one run only".
   9. **What this test can find** is topics that are searched for and served by old or off-topic videos. It cannot tell a hidden need from a topic nobody wants.
   10. **If an automated on-topic check is used**, its word list is fixed and committed before the searches are run.
+- **2027-01-02.** Search suggestions (S) were collected once; see `LIVE-CHECKS.md`. No search results or channel pages were opened: `robots.txt` forbids automated visits to `/results` and `/feeds/videos.xml`, so the "stop and report" rule applied. **If a free key for YouTube's official data service is supplied**, the test may use it instead, which changes the "no API key" line above. All topics, searches, measures and cut-offs stay the same.

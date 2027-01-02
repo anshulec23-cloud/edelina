@@ -138,6 +138,7 @@ Levels follow `METHOD.md`: L1 someone claims it, L2 an employer or school says i
 **No study was found on whether a YouTube channel raises the chance of a technical job, a university place or customers.** The video is better treated as a window onto checkable work than as the proof itself [G].
 
 ## 6. Ranked content gaps
+**Live check, 2 January 2027.** 14 of 18 candidate topics have at least four search suggestions. Four do not, so they cannot be "unmet" under the fixed rules: ship officer oral exams, replicating papers, medical device submissions, and grid protection in Hindi. The rest of the YouTube test was not run (`tests/LIVE-CHECKS.md`).
 **Yes** = evidence found. **Part** = mixed or indirect. **No** = evidence against. **?** = nothing found. Where the rival has no link, it is from background knowledge, not checked. Order is judgement [G].
 
 | # | Gap | 1. Looked for | 2. Weak supply | 3. Small channels won | Verdict | Main rival | How this could be wrong |
