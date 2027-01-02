@@ -18,7 +18,7 @@ A separate model call without tools or files writes the questions. A second mode
 skill are written together and dealt out at random, so no week is harder by design. Only counts are printed. Run it again if a skill fails.
 
 ## Guess chat (H1)
-Runs one command **every morning** in weeks 1-8, before the 05:17 message, because a guess counts only after the latest mark in that skill and before the test is sent:
+Runs one command **every morning** in weeks 2-8 (week 1 needs no guess), before the 05:17 message, because a guess counts only after the latest mark in that skill and before the test is sent:
 
     python code/phone.py guess
 

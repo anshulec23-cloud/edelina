@@ -8,7 +8,7 @@ tags: [project, evidence/guess]
 
 1 March to 30 May 2027, about 4 hours a week. Write a one-page specification, design a small block, hide 10 bugs and see if your tests catch 8. Pass: a maintainer merges a fix or confirms a bug by day 90. Stop if there is no clean layout by day 45.
 
-**Evidence: Guess or untested.** A plan, not evidence. The pass marks are judgement.
+**Evidence: Guess or untested.** A plan, not evidence. The pass marks are judgement. Two such tests plus the study pairs need about 14 hours a week, over the plan's limit of 10.
 
 ## Links
 

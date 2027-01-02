@@ -2,7 +2,7 @@
 
 Written 1 January 2027. This follows `research/REPORT.md`.
 
-> **Before you read.** `PLAN.md` section 11 says market research starts only after you have checked your profile report, due by 14 February 2027. Reading this first could change what you choose in your free hours. The safest choice is to stop here until then. If you read on, write the date in `human-model/ledger.md` under Failures. This research could not do that for you, because it was told to write only in `research2/skills/`.
+> **Before you read.** `PLAN.md` section 11 says market research starts only after you have checked your profile report, due by 14 February 2027. Reading this first could change what you choose in your free hours. The safest choice is to stop here until then. If you read on, write the date in `human-model/ledger.md` under Failures. This research could not do that for you, because it was told to write only in `research2/skills/`. <br><br>**Note, 2 January 2027.** `../FINAL.md` later bet on chip testing and power electronics. Section 3 here puts chip verification under "evidence against or mixed" and power electronics under "not tested". Both stand: the bets rest on work that outsiders can judge, not on a proven shortage.
 
 **Labels.** **[F]** reported fact. **[E]** estimate. **[G]** guess. **Most facts here were seen only in search summaries**, because the original sites were blocked. Every source, date and reading mark is in the batch files.
 

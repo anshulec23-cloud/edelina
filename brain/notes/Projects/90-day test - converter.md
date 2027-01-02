@@ -8,7 +8,7 @@ tags: [project, evidence/guess]
 
 1 March to 30 May 2027, about 4 hours a week. Publish predicted losses first, build a 12 V to 5 V converter, measure at 10 loads. Pass: an engineer you do not know uses or corrects the data in writing. No oscilloscope by day 14: do the data half only.
 
-**Evidence: Guess or untested.** A plan, not evidence. The pass marks are judgement.
+**Evidence: Guess or untested.** A plan, not evidence. The pass marks are judgement. Two such tests plus the study pairs need about 14 hours a week, over the plan's limit of 10.
 
 ## Links
 

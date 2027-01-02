@@ -190,7 +190,7 @@ with unchanged codes was not simulated, so real pass rates for a good signal wil
 
 ## 6. What you do on your phone
 
-Everything happens in one place: the GitHub app, as messages ("issues") in this private repository.
+Everything happens in one place: the GitHub app, as messages ("issues") in this repository. (Correction, 2 January 2027: it is public, not private.)
 
 | When | You do | Your time |
 |---|---|---|

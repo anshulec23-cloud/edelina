@@ -70,7 +70,7 @@ Bets 1, 3 and 5 partly rise and fall together with AI spending. Bets 2 and 4 spr
 
 ## 90-day test of bets 1 and 2
 
-**Start 1 March, end 30 May 2027.** [PLAN.md](../PLAN.md) says directions are chosen only after the 14 February profile report, and tested from week 9. Starting now would break your own rule. If week 1 slips to 11 January, move everything 7 days. Limits: about 4 hours a week on each bet, videos included, inside the plan's 10 hours; total loss under 4,000 rupees. These can be two of the plan's three directions, but a third would mean fewer hours on each. The test ends one week after the plan's week 20.
+**Start 1 March, end 30 May 2027.** [PLAN.md](../PLAN.md) says directions are chosen only after the 14 February profile report, and tested from week 9. Starting now would break your own rule. If week 1 slips to 11 January, move everything 7 days. Limits: about 4 hours a week on each bet, videos included, inside the plan's 10 hours; total loss under 4,000 rupees. These can be two of the plan's three directions, but a third would mean fewer hours on each. The test ends one week after the plan's week 20. <br><br>**Corrections, 2 January 2027.** This test clashes with the plan in three ways, left as written until you decide (`../protocol/PROPOSALS.md`). (1) The hours do not fit: two bets at 4 hours plus about 6 hours of study pairs is 14 a week, not "inside the plan's 10 hours". (2) The plan asks for three unlike directions, and this has two. (3) The dates assume a 4 January start; with 11 January they are 8 March to 6 June.
 
 | | Bet 1: chip | Bet 2: converter |
 |---|---|---|

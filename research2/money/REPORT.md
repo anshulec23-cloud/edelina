@@ -2,7 +2,7 @@
 
 Written 1 January 2027. Builds on `research/`. Nothing here is investment advice.
 
-> **Before you read.** `PLAN.md` section 11 says market research starts only after you have checked your profile report, due by 14 February 2027. Reading this first could change what you choose in your free hours, and could lift your economics and finance scores. The safest choice is to stop here until then. If you read on, write the date in `human-model/ledger.md` under Failures. This work could not do that for you, because it was told to write only in `research2/money/`.
+> **Before you read.** `PLAN.md` section 11 says market research starts only after you have checked your profile report, due by 14 February 2027. Reading this first could change what you choose in your free hours, and could lift your economics and finance scores. The safest choice is to stop here until then. If you read on, write the date in `human-model/ledger.md` under Failures. This work could not do that for you, because it was told to write only in `research2/money/`. <br><br>**Correction, 2 January 2027.** 58% of the live adverts behind this report (1,995 of 3,469) use US-person, US-citizen or arms-export wording. At Muon Space it is 105 of 105, at True Anomaly 189 of 189. If you are not a US citizen or green-card holder, much of lists B and C is probably closed to you. The count is in `../final/ATTACK.md`.
 
 **Labels.** **[F]** reported fact. **[E]** estimate or my own sum. **[G]** judgement. Many figures were seen only in search summaries. The US spending test, the live job counts and the contract figures were opened and counted directly. Sources are in the batch files named in each section.
 

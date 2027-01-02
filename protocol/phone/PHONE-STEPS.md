@@ -2,7 +2,7 @@
 
 ## Once, before 21:00 on 3 January (about 10 minutes)
 
-1. Merge the version 1.5 pull request.
+1. Merge the version 1.5 pull request. *(Done on 1 January.)*
 2. Install the **GitHub** app, sign in and allow notifications.
 3. In your phone's **browser**, open the repository. Go to **Settings → Secrets and variables → Actions → New repository secret**.
    - Name: `PHONE_KEY`

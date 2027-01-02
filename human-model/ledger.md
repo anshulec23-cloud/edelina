@@ -62,6 +62,10 @@ The owner fills this in after checking the profile report (PLAN.md section 12).
 
 | report_checked_on | map_opened_on |
 |---|---|
+| not checked: the report is not due until the end of week 6 | 2027-01-02, by the owner's choice |
+
+Note, 2027-01-02. The owner chose to open the map before the profile report, and asked for it to be recorded here. The chat that wrote this row has read none of it, because
+`.claude/settings.json` still blocks `world/sealed/`. Whether the owner has read any file is not known to that chat. If so, the owner adds which files and when.
 
 ## Results
 
@@ -72,3 +76,5 @@ The owner fills this in after checking the profile report (PLAN.md section 12).
 
 | date | what failed | consequence under PLAN.md | model_version |
 |---|---|---|---|
+| 2027-01-02 | The owner chose to open the sealed world map before the profile report was checked (section 12) | The profile report names this as another possible explanation, above all for free-hour choices, economics/finance, and the industry topics among the skills and probes (agriculture, logistics, textiles). No H1, H2 or H3 rule changes. No data had been collected | see the commit |
+| 2027-01-02 | Market research was done before the profile report (section 11): `research/` and `research2/` on 1 and 2 January, `brain/` and `labs/` on 2 January, `research3/` on 2 January at the owner's request. The first two were not logged when they were made. The dates on which the owner read them are not known | The profile report names this as another possible explanation for free-hour choices and for economics/finance, physics/engineering, logic and probability/statistics scores. Directions are still chosen only after the report | see the commit |
